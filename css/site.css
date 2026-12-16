@@ -72,10 +72,7 @@ h1 { font-size: clamp(2.9rem, min(6.3vw, 11.5svh), 6rem); line-height: 0.9; }
 .celular { position: relative; justify-self: center; width: min(310px, 38svh); aspect-ratio: 9 / 18.6; padding: 12px; border-radius: 44px; background: var(--preto); box-shadow: 0 40px 50px -20px rgb(80 30 0 / 0.55); overflow: hidden; }
 .tela { position: absolute; inset: 12px; border-radius: 33px; padding: 30px 20px 20px; background: var(--carvao); color: var(--branco); display: flex; flex-direction: column; gap: 10px; font-size: 0.84rem;  }
 .tela strong { font: 900 2rem/0.92 var(--display); text-transform: uppercase; margin: 10px 0 4px; }
-.contato { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; border-radius: 8px; background: #2b2926; font-weight: 700; }
-.contato small { display: block; font-weight: 500; color: var(--suave); }
 .tela .procura { padding: 10px 12px; border: 2px solid var(--linha); border-radius: 6px; color: var(--suave); }
-.contato em { width: 34px; height: 34px; border-radius: 6px; background: #25d366 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306210f' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M4 20l1.4-4A8 8 0 1 1 8.500 19z'/%3E%3C/svg%3E") center / 20px no-repeat; }
 
 /* --- Lista -------------------------------------------------------------------- */
 
@@ -89,29 +86,8 @@ h1 { font-size: clamp(2.9rem, min(6.3vw, 11.5svh), 6rem); line-height: 0.9; }
 .pecas .pecas-bonus { display: flex; flex-direction: column; justify-content: flex-end; background: var(--laranja); }
 .pecas-bonus p { color: var(--preto); }
 
-/* --- Conta ---------------------------------------------------------------------- */
-
-.conta { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px 7vw; align-items: center; padding: var(--vao) var(--borda); }
-.conta h2 { font-size: clamp(2.5rem, 5vw, 4.4rem); }
-.conta-texto > p { margin-top: 20px; color: var(--suave); max-width: 30em; }
-.reguas { display: grid; gap: 26px; margin-top: 38px; }
-.reguas > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
-.reguas label { font-weight: 600; }
-.reguas output { font: 900 1.9rem/1 var(--display); color: var(--laranja); }
-.reguas input { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: grab; --cheio: 50%; }
-.reguas input::-webkit-slider-runnable-track { height: 8px; background: linear-gradient(90deg, var(--laranja) var(--cheio), var(--linha) var(--cheio)); }
-.reguas input::-moz-range-track { height: 8px; background: linear-gradient(90deg, var(--laranja) var(--cheio), var(--linha) var(--cheio)); }
-/* O botao da regua e o anel do simbolo. */
-.reguas input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -13px; border-radius: 50%; background: var(--preto); border: 9px solid var(--branco); }
-.reguas input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--preto); border: 9px solid var(--branco); }
-.conta-valor { font: 900 clamp(5rem, 11vw, 10rem)/0.8 var(--display); color: var(--laranja); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.conta-valor small { font-size: 0.3em; vertical-align: 1.35em; margin-right: 0.12em; }
-.conta-frase { margin-top: 26px; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 600; line-height: 1.4; max-width: 24em; min-height: 4.4em; }
-.conta-nota { margin-top: 14px; color: var(--suave); font-size: 0.9rem; max-width: 36em; }
-
 /* --- Como ---------------------------------------------------------------------- */
 
-.conta { padding-bottom: 0; }
 .como { padding: var(--vao) var(--borda); }
 .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 4vw; margin-top: 32px; counter-reset: passo; }
 .passos li { counter-increment: passo; padding-top: 18px; border-top: 3px solid var(--laranja); }
@@ -170,7 +146,7 @@ h1 { font-size: clamp(2.9rem, min(6.3vw, 11.5svh), 6rem); line-height: 0.9; }
 @media (max-width: 860px) {
   .menu { display: none; }
   .topo-acoes { gap: 14px; font-size: 0.88rem; }
-  .hero, .conta, .loja, .duvidas { grid-template-columns: 1fr; }
+  .hero, .loja, .duvidas { grid-template-columns: 1fr; }
   .hero { min-height: 0; padding-top: calc(var(--topo) + 28px); padding-bottom: 0; }
   .hero .btn, .lista > .btn { width: 100%; }
   h1 { font-size: clamp(2.7rem, 12.6vw, 5.2rem); }
@@ -180,8 +156,6 @@ h1 { font-size: clamp(2.9rem, min(6.3vw, 11.5svh), 6rem); line-height: 0.9; }
   .pecas svg { height: 104px; }
   .pecas h3 { font-size: 1.5rem; }
   .passos { grid-template-columns: 1fr; }
-  .conta-valor { font-size: 25vw; }
-  .conta-frase { min-height: 0; }
   .duvidas details p { padding-right: 0; }
   .rodape { padding-bottom: 110px; }
 

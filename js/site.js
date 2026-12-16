@@ -14,35 +14,6 @@ for (const el of $$("[data-loja]")) {
 // O botao do topo leva ate a oferta; os outros abrem o pagamento.
 for (const el of $$("main [data-comprar], .barra-compra [data-comprar]")) el.href = COMPRAR;
 
-// --- Conta do atravessador ---------------------------------------------------
-
-const reais = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
-const precoLista = Number(LOJA.preco.replace(/\./g, "").replace(",", "."));
-const regua = { hoje: $("#rHoje"), direto: $("#rDireto"), pecas: $("#rPecas") };
-
-function fazerConta() {
-  for (const r of Object.values(regua)) {
-    r.style.setProperty("--cheio", ((r.value - r.min) / (r.max - r.min)) * 100 + "%");
-  }
-  const hoje = +regua.hoje.value, direto = +regua.direto.value, pecas = +regua.pecas.value;
-  $("#oHoje").textContent = "R$ " + hoje;
-  $("#oDireto").textContent = "R$ " + direto;
-  $("#oPecas").textContent = pecas;
-
-  const porPeca = Math.max(0, hoje - direto);
-  const simbolo = document.createElement("small");
-  simbolo.textContent = "R$";
-  $("#contaValor").replaceChildren(simbolo, reais(porPeca * pecas));
-
-  const paga = Math.ceil(precoLista / porPeca);
-  $("#contaFrase").textContent = porPeca
-    ? `por mês a mais na sua margem. Com essa diferença, a lista se paga em ${paga} ${paga === 1 ? "peça vendida" : "peças vendidas"}.`
-    : "Com esses números não tem diferença. Baixe o preço direto para ver quanto sobra.";
-}
-$("#reguas").addEventListener("input", fazerConta);
-$("#reguas").addEventListener("submit", (e) => e.preventDefault());
-fazerConta();
-
 // --- Barra de compra no celular: depois do hero, e some na oferta ------------
 
 const barra = $("#barraCompra");
