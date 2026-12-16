@@ -17,8 +17,6 @@ Abra http://localhost:4310. O banco fica na memória, com fornecedores inventado
 
 `npm test`, na mesma pasta, testa a compra inteira, o reembolso e as permissões do banco.
 
-As animações nascem ligadas, mesmo com os efeitos do Windows desligados. Nesse caso aparece um botão no topo para desligar. Para todos, o botão também fica no rodapé.
-
 ## Onde mudar cada coisa
 
 | O quê | Onde |

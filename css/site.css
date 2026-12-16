@@ -1,8 +1,5 @@
 /* Pagina de venda. Identidade dos cartazes da O.N Conceito: laranja chapado,
-   preto, concreto, letra condensada pesada e o simbolo (quadro, triangulo, anel).
-
-   html.movimento = animacoes ligadas (secoes presas no scroll)
-   html.parado    = mesma pagina, tudo visivel e sem nada preso */
+   preto, concreto, letra condensada pesada e o simbolo (quadro, triangulo, anel). */
 
 :root {
   --laranja: #ff7a0f;
@@ -16,14 +13,13 @@
   --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
   --corpo: "Montserrat", system-ui, sans-serif;
   --topo: 62px;
+  --vao: clamp(56px, 8vw, 104px);
   --borda: clamp(18px, 4.5vw, 72px);
   --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.42' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 0 0 0 3.5'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--preto); scroll-padding-top: var(--topo); scrollbar-color: var(--laranja) var(--preto); }
-html.parado { scroll-behavior: auto; }
-html.lenis, html.lenis body { height: auto; }
+html { background: var(--preto); scroll-behavior: smooth; scroll-padding-top: var(--topo); scrollbar-color: var(--laranja) var(--preto); }
 body { font: 500 1.05rem/1.55 var(--corpo); color: var(--branco); background: var(--preto); overflow-x: clip; }
 ul, ol { list-style: none; }
 a { color: inherit; text-underline-offset: 4px; }
@@ -34,7 +30,7 @@ img, svg { display: block; }
 ::selection { background: var(--preto); color: var(--laranja); }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: 0.92; text-wrap: balance; }
-h2 { font-size: clamp(3rem, 8.4vw, 7.4rem); letter-spacing: -0.005em; }
+h2 { font-size: clamp(2.5rem, 5vw, 4.4rem); letter-spacing: -0.005em; }
 
 /* Desgaste de cartaz impresso, so nos fundos claros e laranja. */
 .textura { position: relative; isolation: isolate; }
@@ -64,74 +60,39 @@ h2 { font-size: clamp(3rem, 8.4vw, 7.4rem); letter-spacing: -0.005em; }
 .menu a, .entrar { text-decoration: none; padding: 10px 0; }
 .menu a:hover, .entrar:hover { color: var(--laranja); }
 .topo-acoes { display: flex; align-items: center; gap: 20px; font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
-.progresso { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--laranja); transform: scaleX(0); transform-origin: 0 50%; }
 
 /* --- Hero ----------------------------------------------------------------- */
 
-.palco { position: relative; }
-.hero { --h: min(14.3vw, 31svh); min-height: max(100svh, 560px); padding: calc(var(--topo) + 2svh) var(--borda) 5svh; display: flex; align-items: center; overflow: hidden; background: linear-gradient(160deg, #ff8a22, var(--laranja) 45%, var(--laranja-fundo)); color: var(--preto); }
-.hero::before { opacity: 0.22; }
-.hero-laje { position: absolute; inset: 0; z-index: -1; background: var(--concreto); clip-path: polygon(78% 0, 100% 0, 100% 100%, 58% 100%); }
-.hero-laje::before { opacity: 0.3; z-index: 0; }
-.hero-riscos { position: absolute; z-index: -1; top: 15%; right: 0; width: 46vw; height: 26px; background: repeating-linear-gradient(115deg, var(--preto) 0 7px, transparent 7px 20px); }
-.hero-moldura { position: absolute; z-index: -1; right: 4vw; bottom: -40px; width: 26vw; height: 44svh; border: 3px solid var(--laranja); border-radius: 26px; }
-.hero-peca { position: absolute; z-index: 0; top: calc(var(--topo) - 14px); right: 2.5vw; width: min(39vw, 80svh); }
-.hero-peca svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 26px 22px rgb(0 0 0 / 0.28)); }
-.pendura { transform-origin: 50% 2%; will-change: transform; }
+.hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px 5vw; align-items: center; min-height: min(100svh, 860px); padding: calc(var(--topo) + 36px) var(--borda) 48px; background: linear-gradient(160deg, #ff8a22, var(--laranja) 45%, var(--laranja-fundo)); color: var(--preto); overflow: hidden; }
+h1 { font-size: clamp(2.9rem, min(6.3vw, 11.5svh), 6rem); line-height: 0.9; }
+.hero-sub { max-width: 32em; margin-top: 20px; font-weight: 600; font-size: clamp(1.02rem, 1.35vw, 1.22rem); }
+.hero-preco { display: flex; align-items: center; gap: 16px; margin: 24px 0 20px; font-weight: 700; line-height: 1.35; }
+.hero-preco b { font: 900 clamp(3.4rem, 5.4vw, 4.8rem)/0.85 var(--display); white-space: nowrap; }
+.hero-nota { margin-top: 14px; font-size: 0.92rem; font-weight: 600; }
+.celular { position: relative; justify-self: center; width: min(310px, 38svh); aspect-ratio: 9 / 18.6; padding: 12px; border-radius: 44px; background: var(--preto); box-shadow: 0 40px 50px -20px rgb(80 30 0 / 0.55); overflow: hidden; }
+.tela { position: absolute; inset: 12px; border-radius: 33px; padding: 30px 20px 20px; background: var(--carvao); color: var(--branco); display: flex; flex-direction: column; gap: 10px; font-size: 0.84rem;  }
+.tela strong { font: 900 2rem/0.92 var(--display); text-transform: uppercase; margin: 10px 0 4px; }
+.contato { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; border-radius: 8px; background: #2b2926; font-weight: 700; }
+.contato small { display: block; font-weight: 500; color: var(--suave); }
+.tela .procura { padding: 10px 12px; border: 2px solid var(--linha); border-radius: 6px; color: var(--suave); }
+.contato em { width: 34px; height: 34px; border-radius: 6px; background: #25d366 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306210f' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M4 20l1.4-4A8 8 0 1 1 8.500 19z'/%3E%3C/svg%3E") center / 20px no-repeat; }
 
-.hero-texto { position: relative; z-index: 1; }
-h1 { font-size: var(--h); line-height: 0.84; letter-spacing: -0.01em; }
-h1 .l1, h1 .l2 { display: block; white-space: nowrap; }
-h1 .l2 { display: flex; align-items: center; gap: 0.12em; margin-top: 0.05em; }
-/* A caixa preta com contorno claro do cartaz "BEM VINDO". */
-.caixa-on { position: relative; display: inline-flex; align-items: center; gap: 0.03em; padding: 0.04em 0.13em 0.07em 0.1em; background: var(--preto); color: var(--branco); }
-.caixa-on::after { content: ""; position: absolute; inset: -0.045em; border: max(2px, 0.013em) solid var(--branco); }
-#anel { width: 0.76em; height: 0.76em; overflow: visible; }
-#anel circle, .anel-portal circle { fill: none; stroke: var(--branco); }
-#anel circle { stroke-width: 21; }
-.hero-sub { max-width: 33em; margin-top: 4svh; font-weight: 600; font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.45; }
-.hero-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 3svh; }
-.ligar-movimento { display: none; background: var(--concreto); border: 0; border-radius: 6px; padding: 12px 16px; font-weight: 700; font-size: 0.9rem; }
-.parado .ligar-movimento, .pede-menos .ligar-movimento { display: block; }
+/* --- Lista -------------------------------------------------------------------- */
 
-/* --- Portal ---------------------------------------------------------------- */
-
-.portal { position: relative; display: grid; place-items: center; min-height: 80svh; padding: 90px var(--borda); background: var(--preto); overflow: hidden; }
-.manifesto { position: relative; max-width: 15em; font: 900 clamp(2.9rem, 8.6vw, 8.4rem)/0.9 var(--display); text-transform: uppercase; text-align: center; text-wrap: balance; }
-.manifesto .forte { color: var(--laranja); }
-.fileiras { position: absolute; inset: -20% 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5vw; padding: 0 2vw; color: #211f1d; font: 800 clamp(0.9rem, 1.3vw, 1.2rem)/2.5 var(--corpo); white-space: nowrap; overflow: hidden; }
-.anel-portal { display: none; }
-
-.movimento .palco { height: 100svh; min-height: 560px; overflow: hidden; }
-.movimento .hero { height: 100%; min-height: 0; }
-.movimento .portal { position: absolute; inset: 0; clip-path: circle(0); }
-.movimento .anel-portal { display: block; position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
-
-/* --- Arara ------------------------------------------------------------------- */
-
-.arara { background: var(--concreto); color: var(--preto); padding: 90px 0 70px; overflow: hidden; }
-.arara-cabeca { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 60px; padding: 0 var(--borda); }
-.arara-cabeca p { max-width: 22em; font-weight: 600; }
-.arara h2 { font-size: min(clamp(3rem, 8.4vw, 7.4rem), 13svh); }
-.arara-janela { position: relative; margin-top: 4svh; overflow-x: auto; scrollbar-color: var(--laranja) transparent; }
-.arara-cano { position: sticky; left: 0; height: 12px; background: linear-gradient(#55514b, var(--preto) 60%); }
-.arara-trilho { display: flex; width: max-content; padding: 0 var(--borda); margin-top: -16px; gap: clamp(10px, 3.4vw, 60px); }
-.arara-trilho li { width: min(38svh, 74vw); flex: none; }
-.arara-trilho svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 16px 12px rgb(0 0 0 / 0.2)); }
-.etiqueta-p { position: relative; width: 78%; margin: -8% 0 14px 24%; padding: 16px 18px 16px 48px; background: var(--laranja); color: var(--preto); rotate: -3deg; clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 74%, 0 26%); }
-li:nth-child(even) .etiqueta-p { rotate: 2.5deg; margin-left: 6%; background: var(--preto); color: var(--branco); }
-.etiqueta-p::before { content: ""; position: absolute; left: 18px; top: 50%; translate: 0 -50%; width: 14px; height: 14px; border-radius: 50%; background: var(--concreto); }
-.etiqueta-p h3 { font-size: clamp(1.8rem, 4.4svh, 2.8rem); }
-.etiqueta-p p { margin-top: 5px; font-size: 0.92rem; font-weight: 600; line-height: 1.3; }
-
-.movimento .arara { height: 100svh; min-height: 560px; padding: calc(var(--topo) + 3.5svh) 0 0; display: flex; flex-direction: column; }
-.movimento .arara-janela { flex: 1; overflow: visible; }
-.movimento .arara-trilho { will-change: transform; }
+.lista { background: var(--concreto); color: var(--preto); padding: var(--vao) var(--borda); }
+.apoio { margin-top: 14px; max-width: 36em; font-weight: 600; }
+.pecas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 34px 0; }
+.pecas li { padding: 20px; background: var(--branco); border-radius: 8px; }
+.pecas svg { height: 150px; width: auto; margin: 0 auto 14px; }
+.pecas h3 { font-size: 1.8rem; }
+.pecas p { margin-top: 4px; font-size: 0.94rem; font-weight: 600; line-height: 1.4; color: #4d4843; }
+.pecas .pecas-bonus { display: flex; flex-direction: column; justify-content: flex-end; background: var(--laranja); }
+.pecas-bonus p { color: var(--preto); }
 
 /* --- Conta ---------------------------------------------------------------------- */
 
-.conta { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px 7vw; align-items: center; padding: clamp(90px, 15vh, 170px) var(--borda); }
-.conta h2 { font-size: clamp(2.8rem, 5.6vw, 5.4rem); }
+.conta { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px 7vw; align-items: center; padding: var(--vao) var(--borda); }
+.conta h2 { font-size: clamp(2.5rem, 5vw, 4.4rem); }
 .conta-texto > p { margin-top: 20px; color: var(--suave); max-width: 30em; }
 .reguas { display: grid; gap: 26px; margin-top: 38px; }
 .reguas > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
@@ -143,79 +104,31 @@ li:nth-child(even) .etiqueta-p { rotate: 2.5deg; margin-left: 6%; background: va
 /* O botao da regua e o anel do simbolo. */
 .reguas input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -13px; border-radius: 50%; background: var(--preto); border: 9px solid var(--branco); }
 .reguas input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--preto); border: 9px solid var(--branco); }
-.conta-valor { font: 900 clamp(5.4rem, 15.5vw, 15rem)/0.8 var(--display); color: var(--laranja); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.conta-valor { font: 900 clamp(5rem, 11vw, 10rem)/0.8 var(--display); color: var(--laranja); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .conta-valor small { font-size: 0.3em; vertical-align: 1.35em; margin-right: 0.12em; }
 .conta-frase { margin-top: 26px; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 600; line-height: 1.4; max-width: 24em; min-height: 4.4em; }
 .conta-nota { margin-top: 14px; color: var(--suave); font-size: 0.9rem; max-width: 36em; }
 
-/* --- Como funciona ----------------------------------------------------------------- */
+/* --- Como ---------------------------------------------------------------------- */
 
-.como { background: var(--laranja); color: var(--preto); padding: clamp(80px, 13vh, 150px) var(--borda) 40px; }
-.como-corpo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6vw; }
-.passos li { min-height: 82svh; display: flex; flex-direction: column; justify-content: center; transition: opacity 0.3s; }
-.passos h3 { font-size: clamp(3.2rem, 7.4vw, 7rem); }
-.passos p { margin-top: 18px; max-width: 26em; font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 600; }
-.movimento .passos li:not(.ativo) { opacity: 0.28; }
-.celular-area { position: sticky; top: var(--topo); height: calc(100svh - var(--topo)); display: grid; place-items: center; }
-.celular { position: relative; width: min(330px, 40svh); aspect-ratio: 9 / 18.6; padding: 12px; border-radius: 44px; background: var(--preto); box-shadow: 0 40px 50px -20px rgb(80 30 0 / 0.55); overflow: hidden; }
-.tela { position: absolute; inset: 12px; border-radius: 33px; padding: 30px 20px 20px; background: var(--carvao); color: var(--branco); display: flex; flex-direction: column; gap: 10px; font-size: 0.84rem; transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1); }
-.tela strong { font: 900 2rem/0.92 var(--display); text-transform: uppercase; margin: 10px 0 4px; }
-.tela i { font-style: normal; color: var(--suave); font-size: 0.78rem; }
-.tela b { padding: 10px 12px; border: 2px solid var(--linha); border-radius: 6px; font-weight: 600; margin-top: -5px; }
-.falso-btn { margin-top: auto; padding: 13px; text-align: center; border-radius: 6px; background: var(--laranja); color: var(--preto); font-weight: 800; }
-.tela-1 { align-items: stretch; }
-.visto { width: 54%; margin: 24% auto 8%; overflow: visible; }
-.visto circle, .visto path { fill: none; stroke: var(--laranja); stroke-width: 11; }
-.visto path { stroke: var(--branco); }
-.tela-1 strong { text-align: center; }
-.contato { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; border-radius: 8px; background: #2b2926; font-weight: 700; }
-.contato small { display: block; font-weight: 500; color: var(--suave); }
-.tela .procura { padding: 10px 12px; border: 2px solid var(--linha); border-radius: 6px; color: var(--suave); }
-.contato em { width: 34px; height: 34px; border-radius: 6px; background: #25d366 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306210f' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M4 20l1.4-4A8 8 0 1 1 8.500 19z'/%3E%3C/svg%3E") center / 20px no-repeat; }
-.tela-2 { transform: translateY(105%); }
-.tela-3 { transform: translateY(105%); }
-.celular[data-passo="2"] .tela-2, .celular[data-passo="3"] .tela-2, .celular[data-passo="3"] .tela-3 { transform: none; }
-.parado .tela { transition: none; }
-
-/* --- Bonus ------------------------------------------------------------------------ */
-
-.bonus { padding: clamp(90px, 15vh, 170px) 0; overflow: hidden; }
-.bonus h2 { padding: 0 var(--borda); font-size: clamp(2.4rem, 4.8vw, 4.4rem); max-width: 16em; }
-.bonus ul { margin-top: 50px; }
-.bonus li { padding: 26px var(--borda) 30px; border-top: 3px solid var(--linha); transition: background-color 0.2s, color 0.2s; }
-.bonus li:last-child { border-bottom: 3px solid var(--linha); }
-.bonus h3 { font-size: clamp(3.7rem, 14.5vw, 14rem); line-height: 0.82; white-space: nowrap; color: var(--laranja); width: max-content; }
-.bonus p { margin-top: 18px; font-weight: 600; max-width: 34em; }
-@media (hover: hover) {
-  .bonus li:hover { background: var(--laranja); color: var(--preto); }
-  .bonus li:hover h3 { color: var(--preto); }
-}
-
-/* --- Loja ---------------------------------------------------------------------------- */
-
-.loja { background: var(--concreto); color: var(--preto); display: grid; grid-template-columns: 1fr 1.15fr; gap: 50px 8vw; align-items: center; padding: clamp(90px, 15vh, 170px) var(--borda); overflow: hidden; }
-.loja-simbolo { width: 100%; max-width: 560px; overflow: visible; }
-.s-quadro { fill: none; stroke: var(--laranja); stroke-width: 5; stroke-dasharray: 1 2; stroke-linecap: square; }
-.s-tri { fill: var(--laranja); }
-.s-n, .s-ponto { fill: var(--preto); }
-.s-anel { fill: none; stroke: var(--preto); stroke-width: 6; }
-.loja h2 { font-size: clamp(2.8rem, 6vw, 5.8rem); }
-.loja-texto > p { margin-top: 22px; max-width: 34em; font-weight: 600; }
-.loja dl { margin-top: 30px; }
-.loja dl > div { display: grid; grid-template-columns: 130px 1fr; gap: 14px; padding: 13px 0; border-top: 2px solid #c9c6c2; }
-.loja dt { color: #5b5650; }
-.loja dd { font-weight: 700; }
+.conta { padding-bottom: 0; }
+.como { padding: var(--vao) var(--borda); }
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 4vw; margin-top: 32px; counter-reset: passo; }
+.passos li { counter-increment: passo; padding-top: 18px; border-top: 3px solid var(--laranja); }
+.passos h3 { font-size: 2rem; }
+.passos h3::before { content: counter(passo) ". "; color: var(--laranja); }
+.passos p { margin-top: 10px; color: var(--suave); }
 
 /* --- Oferta ---------------------------------------------------------------------------- */
 
-.oferta { background: linear-gradient(200deg, #ff8a22, var(--laranja) 50%, var(--laranja-fundo)); color: var(--preto); padding: 0 var(--borda) clamp(90px, 14vh, 150px); overflow: hidden; }
+.oferta { background: linear-gradient(200deg, #ff8a22, var(--laranja) 50%, var(--laranja-fundo)); color: var(--preto); padding: 0 var(--borda) var(--vao); overflow: hidden; }
 .oferta::before { opacity: 0.22; }
 .etiqueta { width: min(100%, 560px); margin: 0 auto; transform-origin: 50% 0; }
 .fio { display: block; width: 4px; height: 126px; margin: 0 auto -62px; background: var(--branco); position: relative; z-index: 1; }
 .etiqueta-papel { position: relative; padding: 108px clamp(24px, 6vw, 50px) 36px; background: var(--preto); color: var(--branco); clip-path: polygon(22% 0, 78% 0, 100% 92px, 100% 100%, 0 100%, 0 92px); }
 .etiqueta-papel::before { content: ""; position: absolute; top: 32px; left: 50%; translate: -50% 0; width: 46px; height: 46px; border-radius: 50%; border: 9px solid var(--laranja); }
 .etiqueta h2 { font-size: clamp(2.3rem, 7vw, 3.5rem); text-align: center; }
-.preco { display: flex; justify-content: center; margin-top: 16px; font: 900 clamp(6.2rem, 25vw, 11rem)/0.82 var(--display); color: var(--laranja); letter-spacing: -0.02em; }
+.preco { display: flex; justify-content: center; margin-top: 16px; font: 900 clamp(6rem, 24vw, 9.5rem)/0.82 var(--display); color: var(--laranja); letter-spacing: -0.02em; }
 .preco small { font-size: 0.26em; margin: 0.2em 0.2em 0 0; letter-spacing: 0; }
 .parcelas { margin-top: 30px; text-align: center; font-weight: 600; text-wrap: balance; }
 .etiqueta ul { margin: 28px 0; }
@@ -223,9 +136,19 @@ li:nth-child(even) .etiqueta-p { rotate: 2.5deg; margin-left: 6%; background: va
 .etiqueta li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 15px; height: 15px; background: var(--laranja); clip-path: polygon(0 0, 100% 100%, 0 100%); }
 .garantia { margin-top: 16px; font-size: 0.92rem; text-align: center; color: var(--suave); }
 
+.etiqueta.chegou { animation: balanca 1.6s ease-out; }
+@keyframes balanca { 0% { rotate: -5deg; } 30% { rotate: 3deg; } 55% { rotate: -1.6deg; } 78% { rotate: 0.7deg; } 100% { rotate: 0deg; } }
+
+/* --- Loja ------------------------------------------------------------------------- */
+
+.loja { background: var(--concreto); color: var(--preto); display: grid; grid-template-columns: 1fr 1.1fr; gap: 30px 6vw; align-items: center; padding: var(--vao) var(--borda); }
+.loja dl > div { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 13px 0; border-top: 2px solid #c9c6c2; }
+.loja dt { color: #5b5650; }
+.loja dd { font-weight: 700; }
+
 /* --- Duvidas e rodape ---------------------------------------------------------------------- */
 
-.duvidas { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px 6vw; padding: clamp(90px, 15vh, 170px) var(--borda); align-items: start; }
+.duvidas { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px 6vw; padding: var(--vao) var(--borda); align-items: start; }
 .duvidas details { border-top: 2px solid var(--linha); }
 .duvidas details:last-child { border-bottom: 2px solid var(--linha); }
 .duvidas summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-size: 1.15rem; font-weight: 700; cursor: pointer; list-style: none; }
@@ -236,7 +159,6 @@ li:nth-child(even) .etiqueta-p { rotate: 2.5deg; margin-left: 6%; background: va
 .duvidas details p { padding: 0 50px 26px 0; color: var(--suave); max-width: 40em; }
 
 .rodape { padding: 0 var(--borda) 34px; overflow: hidden; }
-.rodape-on { font: 900 46vw/0.7 var(--display); color: var(--carvao); text-align: center; letter-spacing: -0.02em; padding-top: 0.06em; }
 .rodape-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 34px; }
 .rodape nav { display: flex; flex-wrap: wrap; gap: 6px 28px; font-weight: 600; }
 .rodape nav a, .rodape nav button { padding: 10px 0; background: none; border: 0; text-decoration: none; font-weight: 600; }
@@ -248,38 +170,18 @@ li:nth-child(even) .etiqueta-p { rotate: 2.5deg; margin-left: 6%; background: va
 @media (max-width: 860px) {
   .menu { display: none; }
   .topo-acoes { gap: 14px; font-size: 0.88rem; }
-
-  .hero { --h: min(24.4vw, 19svh); align-items: flex-start; padding-top: calc(var(--topo) + 4svh); }
-  .hero-laje { clip-path: polygon(0 88%, 100% 56%, 100% 100%, 0 100%); }
-  .hero-riscos { top: auto; bottom: 36%; width: 34vw; height: 18px; }
-  .hero-moldura { width: 60vw; height: 22svh; right: -30px; }
-  /* A camiseta ocupa o que sobra embaixo do texto, cortada pela dobra. */
-  .hero-peca { top: auto; bottom: -13svh; right: 50%; translate: 50% 0; width: min(88vw, 47svh); }
-  .hero-sub { margin-top: 2.6svh; font-size: 1rem; }
-  .hero-acoes { margin-top: 2.2svh; }
-  .btn-preto { padding: 17px 28px; }
-
-  .fileiras { grid-template-columns: repeat(2, 1fr); }
-  .arara-cabeca { display: block; }
-  .arara-cabeca p { margin-top: 12px; }
-  .arara-trilho li { width: min(40svh, 72vw); }
-
-  .conta, .loja, .duvidas { grid-template-columns: 1fr; }
-  .conta-valor { font-size: 29vw; }
-  .loja-simbolo { max-width: 62vw; }
-
-  /* Celular preso em cima, os passos rolam por baixo dele. */
-  .como { padding-bottom: 0; }
-  .como::before { display: none; }
-  .como-corpo { display: flex; flex-direction: column-reverse; gap: 0; }
-  .celular-area { top: var(--topo); height: 50svh; z-index: 1; place-items: start center; padding-top: 26px; overflow: hidden; background: var(--laranja); margin: 0 calc(var(--borda) * -1); }
-  .celular { width: min(270px, 70vw); }
-  .passos li { min-height: 46svh; justify-content: flex-start; padding-top: 5svh; }
-  .passos p { margin-top: 12px; }
-  .falso-btn { margin-top: 10px; }
-  .visto { margin: 12% auto 2%; width: 38%; }
-  .tela { padding-top: 24px; }
-
+  .hero, .conta, .loja, .duvidas { grid-template-columns: 1fr; }
+  .hero { min-height: 0; padding-top: calc(var(--topo) + 28px); padding-bottom: 0; }
+  .hero .btn, .lista > .btn { width: 100%; }
+  h1 { font-size: clamp(2.7rem, 12.6vw, 5.2rem); }
+  .hero .celular { width: min(270px, 74vw); margin-bottom: -190px; }
+  .pecas { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pecas li { padding: 14px; }
+  .pecas svg { height: 104px; }
+  .pecas h3 { font-size: 1.5rem; }
+  .passos { grid-template-columns: 1fr; }
+  .conta-valor { font-size: 25vw; }
+  .conta-frase { min-height: 0; }
   .duvidas details p { padding-right: 0; }
   .rodape { padding-bottom: 110px; }
 

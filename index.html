@@ -13,22 +13,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/site.css" />
 
-    <script>
-      // Antes da primeira pintura: decide se a pagina nasce com movimento.
-      // Nasce ligada para todos, porque muito Windows vem com os efeitos
-      // desligados. Quem pediu menos movimento no sistema (classe pede-menos)
-      // ve logo no topo o botao de desligar.
-      (function () {
-        var escolha = null;
-        try { escolha = localStorage.getItem("onconceito:movimento"); } catch (e) {}
-        var raiz = document.documentElement.classList;
-        raiz.add(escolha === "off" ? "parado" : "movimento");
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.add("pede-menos");
-      })();
-    </script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
     <script type="module" src="js/site.js"></script>
   </head>
 
@@ -119,66 +103,47 @@
       </nav>
       <div class="topo-acoes">
         <a class="entrar" href="login.html">Já comprei</a>
-        <a class="btn btn-p" data-comprar href="#oferta">Quero a lista</a>
+        <a class="btn btn-p" data-comprar href="#oferta">Comprar</a>
       </div>
-      <span class="progresso" aria-hidden="true"></span>
     </header>
 
     <main id="conteudo">
-      <div class="palco" id="topo">
-        <section class="hero textura">
-          <div class="hero-laje textura" aria-hidden="true"></div>
-          <div class="hero-riscos" aria-hidden="true"></div>
-          <div class="hero-moldura" aria-hidden="true"></div>
-
-          <div class="hero-peca" aria-hidden="true">
-            <div class="pendura">
-              <svg viewBox="0 0 300 360" style="--pano:#141312;--costura:#3b3835">
-                <use href="#p-camiseta" />
-                <use href="#simbolo" x="106" y="122" width="88" height="85" />
-              </svg>
-            </div>
-          </div>
-
-          <div class="hero-texto">
-            <h1 aria-label="Bota sua loja ON">
-              <span class="l1" aria-hidden="true">Bota sua</span>
-              <span class="l2" aria-hidden="true"><span>loja</span>
-                <span class="caixa-on"><svg id="anel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" /></svg><span>N</span></span>
-              </span>
-            </h1>
-            <p class="hero-sub">Os fornecedores que abastecem a O.N Conceito, com o WhatsApp de cada um. Você compra direto no atacado, sem atravessador.</p>
-            <div class="hero-acoes">
-              <a class="btn btn-preto" data-comprar href="#oferta">Quero a lista</a>
-              <button class="ligar-movimento" type="button" data-movimento>Desligar animações</button>
-            </div>
-          </div>
-        </section>
-
-        <section class="portal" aria-label="De onde vem a lista">
-          <div class="fileiras" aria-hidden="true"></div>
-          <p class="manifesto">Os mesmos fornecedores que abastecem a nossa loja agora abastecem a sua.</p>
-        </section>
-        <svg class="anel-portal" aria-hidden="true"><circle /></svg>
-      </div>
-
-      <section class="arara textura" id="lista">
-        <div class="arara-cabeca">
-          <h2>Tem de tudo na arara</h2>
-          <p>Contatos separados por tipo de peça. Abriu a categoria, chamou no WhatsApp.</p>
+      <section class="hero textura" id="topo">
+        <div class="hero-texto">
+          <h1>Fornecedores de moda masculina direto no seu WhatsApp</h1>
+          <p class="hero-sub">A lista que abastece a O.N Conceito. Compre no atacado, sem atravessador, e venda com mais margem.</p>
+          <p class="hero-preco"><b>R$ <span data-loja="preco">497</span></b> <span>ou <span data-loja="parcelas">12x de R$ 48,73</span><br />Pagamento único</span></p>
+          <a class="btn btn-preto" data-comprar href="#oferta">Comprar a lista</a>
+          <p class="hero-nota">Acesso liberado após a aprovação. Sete dias para pedir o dinheiro de volta.</p>
         </div>
-        <div class="arara-janela" tabindex="0" role="region" aria-label="Categorias da lista">
-          <div class="arara-cano" aria-hidden="true"></div>
-          <ul class="arara-trilho">
-            <li><div class="pendura"><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#141312;--costura:#3b3835"><use href="#p-camiseta" /><use href="#simbolo" x="122" y="128" width="56" height="54" /></svg><div class="etiqueta-p"><h3>Camisetas</h3><p>Oversized, street e básica</p></div></div></li>
-            <li><div class="pendura"><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#ff7a0f;--costura:#b94f00;--detalhe:#141312"><use href="#p-polo" /></svg><div class="etiqueta-p"><h3>Polos</h3><p>Piquet e dry</p></div></div></li>
-            <li><div class="pendura"><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#36332f;--costura:#15130f;--detalhe:#ff7a0f"><use href="#p-bermuda" /></svg><div class="etiqueta-p"><h3>Bermudas</h3><p>Cargo, moletom e tactel</p></div></div></li>
-            <li><div class="pendura"><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#141312;--costura:#4a4641"><use href="#p-calca" /></svg><div class="etiqueta-p"><h3>Calças</h3><p>Jeans, jogger e cargo</p></div></div></li>
-            <li><div class="pendura"><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#ff7a0f;--costura:#b94f00;--detalhe:#141312;--fundo-capuz:#3a1a00"><use href="#p-moletom" /></svg><div class="etiqueta-p"><h3>Frio</h3><p>Moletom, jaqueta e conjunto</p></div></div></li>
-            <li><div class="pendura"><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#141312;--costura:#57524c;--detalhe:#ff7a0f"><use href="#p-tenis" /></svg><div class="etiqueta-p"><h3>Calçados</h3><p>Tênis, chinelo e chuteira</p></div></div></li>
-            <li><div class="pendura"><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#36332f;--costura:#15130f;--detalhe:#ff7a0f"><use href="#p-bag" /></svg><div class="etiqueta-p"><h3>Acessórios</h3><p>Bag, boné e óculos</p></div></div></li>
-          </ul>
+        <div class="celular" aria-hidden="true">
+              <div class="tela">
+                <img src="img/logo.svg" width="92" height="30" alt="" />
+                <strong>Camisetas</strong>
+                <div class="procura">Buscar nome, cidade ou @</div>
+                <div class="contato"><span>Fornecedor 1<small>São Paulo - SP</small></span><em></em></div>
+                <div class="contato"><span>Fornecedor 2<small>Goiânia - GO</small></span><em></em></div>
+                <div class="contato"><span>Fornecedor 3<small>Vila Velha - ES</small></span><em></em></div>
+                <div class="contato"><span>Fornecedor 4<small>Brusque - SC</small></span><em></em></div>
+                <div class="contato"><span>Fornecedor 5<small>Fortaleza - CE</small></span><em></em></div>
+              </div>
         </div>
+      </section>
+
+      <section class="lista textura" id="lista">
+        <h2>O que vem na lista</h2>
+        <p class="apoio">Contatos separados por tipo de peça, com WhatsApp para chamar na hora.</p>
+        <ul class="pecas">
+          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#141312;--costura:#3b3835"><use href="#p-camiseta" /><use href="#simbolo" x="122" y="128" width="56" height="54" /></svg><h3>Camisetas</h3><p>Oversized, street e básica</p></li>
+          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#ff7a0f;--costura:#b94f00;--detalhe:#141312"><use href="#p-polo" /></svg><h3>Polos</h3><p>Piquet e dry</p></li>
+          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#36332f;--costura:#15130f;--detalhe:#ff7a0f"><use href="#p-bermuda" /></svg><h3>Bermudas</h3><p>Cargo, moletom e tactel</p></li>
+          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#141312;--costura:#4a4641"><use href="#p-calca" /></svg><h3>Calças</h3><p>Jeans, jogger e cargo</p></li>
+          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#ff7a0f;--costura:#b94f00;--detalhe:#141312;--fundo-capuz:#3a1a00"><use href="#p-moletom" /></svg><h3>Frio</h3><p>Moletom, jaqueta e conjunto</p></li>
+          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#141312;--costura:#57524c;--detalhe:#ff7a0f"><use href="#p-tenis" /></svg><h3>Calçados</h3><p>Tênis, chinelo e chuteira</p></li>
+          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#36332f;--costura:#15130f;--detalhe:#ff7a0f"><use href="#p-bag" /></svg><h3>Acessórios</h3><p>Bag, boné e óculos</p></li>
+          <li class="pecas-bonus"><h3>E mais três bônus</h3><p>Contato de designer, criador de site e gestor de tráfego para a sua loja.</p></li>
+        </ul>
+        <a class="btn btn-preto" data-comprar href="#oferta">Comprar a lista</a>
       </section>
 
       <section class="conta" id="conta">
@@ -198,72 +163,13 @@
         </div>
       </section>
 
-      <section class="como textura" id="como">
-        <h2>Do pagamento ao primeiro pedido</h2>
-        <div class="como-corpo">
-          <ol class="passos">
-            <li data-passo="1"><h3>Pague</h3><p>Pix ou cartão, no checkout da PerfectPay. Aprovou, você cai direto na página de liberar o acesso.</p></li>
-            <li data-passo="2"><h3>Crie sua senha</h3><p>Confirme o e-mail e o CPF ou CNPJ da compra e escolha a senha. O acesso abre na hora, sem esperar e-mail.</p></li>
-            <li data-passo="3"><h3>Chame o fornecedor</h3><p>Busque por peça ou cidade e toque no WhatsApp. A conversa começa direto com quem vende.</p></li>
-          </ol>
-          <div class="celular-area" aria-hidden="true">
-            <div class="celular" id="celular" data-passo="1">
-              <div class="tela tela-1">
-                <img src="img/logo.svg" width="92" height="30" alt="" />
-                <svg class="visto" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" /><path d="m31 51 14 14 26-29" /></svg>
-                <strong>Pagamento aprovado</strong>
-                <span class="falso-btn">Liberar meu acesso</span>
-              </div>
-              <div class="tela tela-2">
-                <img src="img/logo.svg" width="92" height="30" alt="" />
-                <strong>Liberar meu acesso</strong>
-                <i>E-mail da compra</i><b>voce@sualoja.com</b>
-                <i>CPF ou CNPJ</i><b>•••.•••.•••-••</b>
-                <i>Crie sua senha</i><b>••••••••••</b>
-                <span class="falso-btn">Liberar acesso</span>
-              </div>
-              <div class="tela tela-3">
-                <img src="img/logo.svg" width="92" height="30" alt="" />
-                <strong>Camisetas</strong>
-                <div class="procura">Buscar nome, cidade ou @</div>
-                <div class="contato"><span>Fornecedor 1<small>São Paulo - SP</small></span><em></em></div>
-                <div class="contato"><span>Fornecedor 2<small>Goiânia - GO</small></span><em></em></div>
-                <div class="contato"><span>Fornecedor 3<small>Vila Velha - ES</small></span><em></em></div>
-                <div class="contato"><span>Fornecedor 4<small>Brusque - SC</small></span><em></em></div>
-                <div class="contato"><span>Fornecedor 5<small>Fortaleza - CE</small></span><em></em></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="bonus" id="bonus">
-        <h2>Bônus: quem cuida da marca junto com a gente</h2>
-        <ul>
-          <li><h3>Designer</h3><p>Logo, artes de post e etiqueta com a cara da sua loja.</p></li>
-          <li><h3>Criador de site</h3><p>Loja virtual para o cliente comprar sem depender do direct.</p></li>
-          <li><h3>Gestor de tráfego</h3><p>Anúncio no Instagram e no Facebook para trazer gente nova.</p></li>
-        </ul>
-      </section>
-
-      <section class="loja textura" id="loja">
-        <svg class="loja-simbolo" viewBox="0 0 124 120" aria-hidden="true">
-          <rect class="s-quadro" x="3" y="3" width="118" height="114" pathLength="1" />
-          <path class="s-tri" d="M14 15v91h91z" />
-          <path class="s-n" d="M25 81V51h7l14.5 18V51H54v30h-6.5L32.5 62.5V81z" />
-          <circle class="s-ponto" cx="60" cy="50" r="5" />
-          <circle class="s-anel" cx="91" cy="27" r="13" />
-        </svg>
-        <div class="loja-texto">
-          <h2>Tem loja de verdade atrás da lista</h2>
-          <p>A O.N Conceito vende moda masculina na Serra, no Espírito Santo, e envia para o Brasil inteiro. A lista é o que a gente usa para abastecer essa loja.</p>
-          <dl>
-            <div><dt>Endereço</dt><dd>Av. Edvaldo Lima, 107, Serra - ES</dd></div>
-            <div><dt>Instagram</dt><dd><a data-loja="instagram" href="https://www.instagram.com/onconceitoofc1/" target="_blank" rel="noopener">@onconceitoofc1</a>, 15,9 mil seguidores</dd></div>
-            <div><dt>Loja online</dt><dd><a data-loja="site" href="https://www.onconceito.com.br/" target="_blank" rel="noopener">onconceito.com.br</a></dd></div>
-            <div><dt>Atendimento</dt><dd>Segunda a sábado, das 9h às 18h</dd></div>
-          </dl>
-        </div>
+      <section class="como" id="como">
+        <h2>Como você recebe</h2>
+        <ol class="passos">
+          <li><h3>Pague</h3><p>Pix ou cartão, no checkout da PerfectPay.</p></li>
+          <li><h3>Crie sua senha</h3><p>Confirme o e-mail e o CPF ou CNPJ da compra. O acesso abre na hora.</p></li>
+          <li><h3>Chame o fornecedor</h3><p>Busque por nome ou cidade e toque no WhatsApp.</p></li>
+        </ol>
       </section>
 
       <section class="oferta textura" id="oferta">
@@ -276,13 +182,26 @@
             <ul>
               <li>Todos os contatos, com WhatsApp</li>
               <li>Atualizações incluídas</li>
-              <li>Designer, criador de site e gestor de tráfego</li>
+              <li>Bônus: designer, criador de site e gestor de tráfego</li>
               <li>15 dicas de quem vende todo dia</li>
             </ul>
-            <a class="btn btn-g" data-comprar href="#">Quero a lista</a>
+            <a class="btn btn-g" data-comprar href="#">Comprar a lista</a>
             <p class="garantia">Sete dias para desistir e receber o dinheiro de volta.</p>
           </div>
         </div>
+      </section>
+
+      <section class="loja textura" id="loja">
+        <div>
+          <h2>Quem vende a lista tem loja</h2>
+          <p class="apoio">A O.N Conceito vende moda masculina na Serra, no Espírito Santo, e envia para o Brasil inteiro. A lista é o que a gente usa para abastecer essa loja.</p>
+        </div>
+        <dl>
+            <div><dt>Endereço</dt><dd>Av. Edvaldo Lima, 107, Serra - ES</dd></div>
+            <div><dt>Instagram</dt><dd><a data-loja="instagram" href="https://www.instagram.com/onconceitoofc1/" target="_blank" rel="noopener">@onconceitoofc1</a>, 15,9 mil seguidores</dd></div>
+            <div><dt>Loja online</dt><dd><a data-loja="site" href="https://www.onconceito.com.br/" target="_blank" rel="noopener">onconceito.com.br</a></dd></div>
+            <div><dt>Atendimento</dt><dd>Segunda a sábado, das 9h às 18h</dd></div>
+          </dl>
       </section>
 
       <section class="duvidas" id="duvidas">
@@ -299,14 +218,12 @@
     </main>
 
     <footer class="rodape">
-      <p class="rodape-on" aria-hidden="true">ON</p>
       <div class="rodape-linha">
         <img src="img/logo.svg" width="116" height="38" alt="O.N Conceito" />
         <nav aria-label="Rodapé">
           <a href="login.html">Acessar minha lista</a>
           <a data-loja="zap" href="#" target="_blank" rel="noopener">WhatsApp</a>
           <a data-loja="instagram" href="https://www.instagram.com/onconceitoofc1/" target="_blank" rel="noopener">Instagram</a>
-          <button type="button" data-movimento>Animações</button>
         </nav>
       </div>
       <p class="rodape-legal">O.N Conceito, CNPJ 49.291.570/0001-77. Site por <a href="https://www.instagram.com/fantinsi/" target="_blank" rel="noopener">fantin SI</a>.</p>
@@ -314,7 +231,7 @@
 
     <div class="barra-compra" id="barraCompra">
       <span><b>R$ <span data-loja="preco">497</span></b> <small>ou <span data-loja="parcelas">12x de R$ 48,73</span></small></span>
-      <a class="btn" data-comprar href="#oferta">Quero a lista</a>
+      <a class="btn" data-comprar href="#oferta">Comprar</a>
     </div>
   </body>
 </html>
