@@ -15,13 +15,15 @@
 
     <script>
       // Antes da primeira pintura: decide se a pagina nasce com movimento.
-      // Segue o sistema da pessoa, e a escolha feita no site vale mais.
+      // Nasce ligada para todos, porque muito Windows vem com os efeitos
+      // desligados. Quem pediu menos movimento no sistema (classe pede-menos)
+      // ve logo no topo o botao de desligar.
       (function () {
         var escolha = null;
         try { escolha = localStorage.getItem("onconceito:movimento"); } catch (e) {}
-        var sistemaPedeMenos = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var ligado = escolha ? escolha === "on" : !sistemaPedeMenos;
-        document.documentElement.classList.add(ligado ? "movimento" : "parado");
+        var raiz = document.documentElement.classList;
+        raiz.add(escolha === "off" ? "parado" : "movimento");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.add("pede-menos");
       })();
     </script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -148,7 +150,7 @@
             <p class="hero-sub">Os fornecedores que abastecem a O.N Conceito, com o WhatsApp de cada um. Você compra direto no atacado, sem atravessador.</p>
             <div class="hero-acoes">
               <a class="btn btn-preto" data-comprar href="#oferta">Quero a lista</a>
-              <button class="ligar-movimento" type="button" data-movimento>Ligar as animações</button>
+              <button class="ligar-movimento" type="button" data-movimento>Desligar animações</button>
             </div>
           </div>
         </section>

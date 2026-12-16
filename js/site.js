@@ -20,7 +20,7 @@ for (const el of $$(".etiqueta [data-comprar], .barra-compra [data-comprar]")) e
 
 const ligado = raiz.classList.contains("movimento");
 for (const b of $$("[data-movimento]")) {
-  if (!b.classList.contains("ligar-movimento")) b.textContent = ligado ? "Desligar animações" : "Ligar animações";
+  b.textContent = ligado ? "Desligar animações" : "Ligar animações";
   b.addEventListener("click", () => {
     try { localStorage.setItem("onconceito:movimento", ligado ? "off" : "on"); } catch {}
     location.reload();
