@@ -232,6 +232,22 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 
 .barra-compra { display: none; }
 
+/* --- Entradas ----------------------------------------------------------------
+   Hero ao abrir; o resto quando aparece (site.js poe .espera e depois .entrou). */
+
+@keyframes sobe { from { opacity: 0; transform: translateY(34px); } }
+@keyframes abre { from { clip-path: inset(-12% 100% -12% -12%); } to { clip-path: inset(-12%); } }
+.titulo .t1, .titulo .t3, .hero-sub, .hero-compra, .hero-nota, .note, .aparelho { animation: sobe 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.titulo .t2 { animation: abre 0.7s 0.15s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+.titulo .t3 { animation-delay: 0.4s; }
+.hero-sub { animation-delay: 0.5s; }
+.hero-compra { animation-delay: 0.6s; }
+.hero-nota { animation-delay: 0.7s; }
+.note { animation-delay: 0.3s; }
+.aparelho { animation-delay: 0.6s; }
+.espera { opacity: 0; }
+.entrou { animation: sobe 0.65s var(--atraso, 0s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+
 @media (max-width: 860px) {
   .menu { display: none; }
   .topo-acoes { gap: 14px; font-size: 0.88rem; }
