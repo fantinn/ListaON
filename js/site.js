@@ -54,3 +54,20 @@ function pedirPasso() {
 addEventListener("scroll", pedirPasso, { passive: true });
 addEventListener("resize", pedirPasso);
 andarPassos();
+
+// --- Entradas: cada bloco sobe uma vez, quando aparece na tela ------------------
+
+const entradas = new IntersectionObserver((itens) => {
+  for (const { isIntersecting, target } of itens) {
+    if (!isIntersecting) continue;
+    target.classList.replace("espera", "entrou");
+    entradas.unobserve(target);
+  }
+}, { rootMargin: "0px 0px -8% 0px" });
+
+for (const alvo of document.querySelectorAll(".lista h2, .pecas li, .lista > .btn, .placa, .placa + div, .duvidas-cabeca, .duvidas details, .final > *")) {
+  const irmaos = [...alvo.parentElement.children];
+  if (alvo.matches(".pecas li")) alvo.style.setProperty("--atraso", `${(irmaos.indexOf(alvo) % 4) * 0.09}s`);
+  alvo.classList.add("espera");
+  entradas.observe(alvo);
+}
