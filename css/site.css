@@ -126,11 +126,23 @@ h2 mark { background: none; color: inherit; }
 /* --- Como ---------------------------------------------------------------------- */
 
 .como { padding: 0 var(--borda) var(--vao); scroll-margin-top: 48px; }
-.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 4vw; margin-top: 32px; counter-reset: passo; }
-.passos li { counter-increment: passo; padding-top: 18px; border-top: 2px solid var(--linha); }
-.passos h3 { font-size: 1.3rem; }
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; counter-reset: passo; }
+.passos li { counter-increment: passo; padding: 0 24px 26px; border-radius: 12px; background: #1a1917; overflow: hidden; }
+.passos h3 { font-size: 1.2rem; }
 .passos h3::before { content: counter(passo) ". "; color: var(--laranja); }
-.passos p { margin-top: 10px; color: var(--suave); }
+.passos li > p { margin-top: 8px; font-size: 0.98rem; color: var(--suave); }
+.cena { display: grid; place-items: center; height: 196px; margin: 0 -24px 24px; background: radial-gradient(70% 90% at 50% 100%, #3a3631, #23211e); font-size: 0.86rem; line-height: 1.35; }
+.cena-pago, .cena-senha { display: grid; width: 224px; padding: 18px; border-radius: 12px; background: #0f0e0d; box-shadow: 0 16px 26px rgb(0 0 0 / 0.45); }
+.cena-pago { justify-items: center; }
+.cena-pago svg { width: 46px; padding: 9px; margin-bottom: 11px; border-radius: 50%; background: #25d366; fill: none; stroke: #06210f; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.cena-pago b { font-size: 1rem; }
+.cena-pago span { color: var(--suave); }
+.cena-senha { gap: 8px; }
+.cena-senha span { padding: 9px 12px; border-radius: 6px; background: #26231f; color: #d0cbc4; }
+.cena-senha b { padding: 10px; border-radius: 6px; background: var(--laranja); color: var(--preto); text-align: center; }
+.cena-papo { display: grid; gap: 9px; width: 250px; }
+.cena-papo p { width: max-content; max-width: 200px; padding: 10px 14px; border-radius: 12px 12px 12px 3px; background: #0f0e0d; }
+.cena-papo p:first-child { justify-self: end; border-radius: 12px 12px 3px 12px; background: #0b5c43; }
 
 /* --- Oferta ------------------------------------------------------------------- */
 
@@ -139,7 +151,7 @@ h2 mark { background: none; color: inherit; }
    que vem da borda da tela. */
 .etiqueta { position: relative; max-width: 1040px; margin: 0 auto; transform-origin: 40px 50%; filter: drop-shadow(0 22px 26px rgb(0 0 0 / 0.55)); }
 .etiqueta.chegou { animation: balanca 1.5s ease-out; }
-@keyframes balanca { 0% { rotate: -4deg; } 30% { rotate: 2.2deg; } 55% { rotate: -1.2deg; } 78% { rotate: 0.5deg; } 100% { rotate: 0deg; } }
+@keyframes balanca { 0% { rotate: -2deg; } 30% { rotate: 1.2deg; } 55% { rotate: -0.7deg; } 78% { rotate: 0.3deg; } 100% { rotate: 0deg; } }
 .fio { position: absolute; z-index: 1; right: calc(100% - 54px); top: 50%; width: 60vw; height: 4px; margin-top: -2px; border-radius: 4px; background: repeating-linear-gradient(115deg, #ff7a0f 0 7px, #b95000 7px 10px); }
 .cartao { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; padding-left: 92px; background: linear-gradient(100deg, #fff, #eceae7); color: var(--preto); clip-path: polygon(72px 0, 100% 0, 100% 100%, 72px 100%, 0 calc(100% - 88px), 0 88px); }
 .cartao::before { content: ""; position: absolute; left: 32px; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border-radius: 50%; border: 10px solid var(--preto); background: #171614; }
@@ -155,23 +167,35 @@ h2 mark { background: none; color: inherit; }
 
 /* --- Loja ------------------------------------------------------------------------- */
 
-.loja { background: var(--concreto); color: var(--preto); display: grid; grid-template-columns: 1fr 1.1fr; gap: 30px 6vw; align-items: center; padding: var(--vao) var(--borda); }
-.loja dl > div { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 13px 0; border-top: 2px solid #c9c6c2; }
-.apoio { margin-top: 18px; max-width: 36em; font-weight: 600; }
-.loja dt { color: #5b5650; }
+.loja { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 34px 6vw; align-items: center; padding: var(--vao) var(--borda) 0; }
+/* O letreiro da loja: aceso, com a luz batendo na parede. */
+.placa { display: grid; place-items: center; align-self: stretch; min-height: 300px; border-radius: 12px; background: radial-gradient(62% 56% at 50% 50%, #4a3a2c, #24201c 70%, #1a1917); }
+.placa img { width: min(290px, 66%); height: auto; filter: drop-shadow(0 0 22px rgb(255 160 80 / 0.4)) drop-shadow(0 14px 10px rgb(0 0 0 / 0.5)); }
+.apoio { margin-top: 16px; max-width: 36em; color: var(--suave); }
+.loja dl { margin-top: 24px; }
+.loja dl > div { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid #2c2a27; }
+.loja dt { color: var(--suave); }
 .loja dd { font-weight: 700; }
 
 /* --- Duvidas e rodape ---------------------------------------------------------------------- */
 
 .duvidas { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px 6vw; padding: var(--vao) var(--borda); align-items: start; }
+.duvidas-cabeca p { margin: 14px 0 22px; color: var(--suave); }
+.btn-linha { gap: 10px; background: none; color: var(--branco); box-shadow: inset 0 0 0 2px #4b4641; }
+.btn-linha:hover { background: #24211e; }
+.btn-linha .zap { width: 22px; stroke: #25d366; }
 .duvidas details { border-top: 2px solid var(--linha); }
 .duvidas details:last-child { border-bottom: 2px solid var(--linha); }
 .duvidas summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-size: 1.15rem; font-weight: 700; cursor: pointer; list-style: none; }
 .duvidas summary::-webkit-details-marker { display: none; }
-.duvidas summary::after { content: ""; flex: none; width: 20px; height: 20px; border: 5px solid var(--suave); border-radius: 50%; transition: border-width 0.2s, border-color 0.2s; }
+.duvidas summary::after { content: "+"; flex: none; font-size: 1.7rem; font-weight: 500; line-height: 1; color: var(--suave); }
 .duvidas summary:hover { color: var(--laranja); }
-.duvidas details[open] summary::after { border-color: var(--laranja); border-width: 10px; }
+.duvidas details[open] summary::after { content: "\2212"; color: var(--laranja); }
 .duvidas details p { padding: 0 50px 26px 0; color: var(--suave); max-width: 40em; }
+
+.final { display: flex; align-items: center; justify-content: space-between; gap: 26px 50px; margin: 0 var(--borda) 30px; padding: 44px clamp(24px, 4vw, 54px); border-radius: 12px; background: #f1f0ee; color: var(--preto); }
+.final h2 { max-width: 15em; font-size: clamp(1.5rem, 2.5vw, 2.2rem); }
+.final .btn { flex: none; gap: 0.3em; }
 
 .rodape { padding: 0 var(--borda) 34px; overflow: hidden; }
 .rodape-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 34px; }
@@ -207,7 +231,11 @@ h2 mark { background: none; color: inherit; }
   .pecas h3 { font-size: 1.04rem; }
   .pecas p { font-size: 0.86rem; }
   .hero .btn, .lista .btn { width: 100%; }
-  .passos { grid-template-columns: 1fr; }
+  .passos { grid-template-columns: 1fr; gap: 10px; }
+  .cena { height: 204px; margin-bottom: 18px; }
+  .placa { min-height: 180px; }
+  .final { flex-direction: column; align-items: stretch; padding: 30px 22px; text-align: center; }
+  .final .btn { padding-inline: 14px; }
   .duvidas details p { padding-right: 0; }
   .rodape { padding-bottom: 110px; }
 

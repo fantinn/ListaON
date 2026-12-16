@@ -4,14 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lista de fornecedores | O.N Conceito</title>
-    <meta name="description" content="Os fornecedores que abastecem a O.N Conceito, com o WhatsApp de cada um. Compre direto no atacado e bote sua loja ON." />
+    <meta name="description" content="Os fornecedores que abastecem a O.N Conceito, com o WhatsApp de cada um. Compre direto no atacado." />
+    <!-- Imagem que aparece ao mandar o link no WhatsApp. Trocar o endereco quando houver dominio. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Compre direto do fornecedor | O.N Conceito" />
+    <meta property="og:description" content="Os fornecedores que abastecem a O.N Conceito, com o WhatsApp de cada um. Compre direto no atacado." />
+    <meta property="og:url" content="https://fantinn.github.io/ListaON/" />
+    <meta property="og:image" content="https://fantinn.github.io/ListaON/img/compartilhar.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0d0d0d" />
     <link rel="icon" href="img/icone.svg" type="image/svg+xml" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/site.css?v=662de5a1" />
+    <link rel="stylesheet" href="css/site.css?v=e36b73c3" />
 
     <script type="module" src="js/site.js?v=2113ccaf"></script>
   </head>
@@ -103,9 +113,18 @@
       <section class="como" id="como">
         <h2>Como você recebe</h2>
         <ol class="passos">
-          <li><h3>Pague</h3><p>Pix ou cartão, no checkout da PerfectPay.</p></li>
-          <li><h3>Crie sua senha</h3><p>Confirme o e-mail e o CPF ou CNPJ da compra. O acesso abre na hora.</p></li>
-          <li><h3>Chame o fornecedor</h3><p>Busque por nome ou cidade e toque no WhatsApp.</p></li>
+          <li>
+            <div class="cena" aria-hidden="true"><div class="cena-pago"><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg><b>Pagamento aprovado</b><span>Lista de fornecedores</span></div></div>
+            <h3>Pague</h3><p>Pix ou cartão, no checkout da PerfectPay.</p>
+          </li>
+          <li>
+            <div class="cena" aria-hidden="true"><div class="cena-senha"><span>voce@sualoja.com</span><span>••••••••••</span><b>Liberar acesso</b></div></div>
+            <h3>Crie sua senha</h3><p>Confirme o e-mail e o CPF ou CNPJ da compra. O acesso abre na hora.</p>
+          </li>
+          <li>
+            <div class="cena" aria-hidden="true"><div class="cena-papo"><p>Oi! Vocês vendem no atacado?</p><p>Vendemos sim! Já te mando o catálogo.</p></div></div>
+            <h3>Chame o fornecedor</h3><p>Busque por nome ou cidade e toque no WhatsApp.</p>
+          </li>
         </ol>
       </section>
 
@@ -132,20 +151,25 @@
       </section>
 
       <section class="loja" id="loja">
+        <div class="placa" aria-hidden="true"><img src="img/logo.svg" width="290" height="95" alt="" /></div>
         <div>
           <h2>Quem vende a lista tem loja</h2>
           <p class="apoio">A O.N Conceito vende moda masculina na Serra, no Espírito Santo, e envia para o Brasil inteiro. A lista é o que a gente usa para abastecer essa loja.</p>
-        </div>
-        <dl>
+          <dl>
             <div><dt>Endereço</dt><dd>Av. Edvaldo Lima, 107, Serra - ES</dd></div>
             <div><dt>Instagram</dt><dd><a data-loja="instagram" href="https://www.instagram.com/onconceitoofc1/" target="_blank" rel="noopener">@onconceitoofc1</a>, 15,9 mil seguidores</dd></div>
             <div><dt>Loja online</dt><dd><a data-loja="site" href="https://www.onconceito.com.br/" target="_blank" rel="noopener">onconceito.com.br</a></dd></div>
             <div><dt>Atendimento</dt><dd>Segunda a sábado, das 9h às 18h</dd></div>
           </dl>
+        </div>
       </section>
 
       <section class="duvidas" id="duvidas">
-        <h2>Dúvidas</h2>
+        <div class="duvidas-cabeca">
+          <h2>Dúvidas</h2>
+          <p>Não achou a sua? Pergunte direto para a loja.</p>
+          <a class="btn btn-linha" data-loja="zap" href="#" target="_blank" rel="noopener"><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg>Falar no WhatsApp</a>
+        </div>
         <div>
           <details name="duvida"><summary>Como recebo a lista?</summary><p>Assim que o pagamento é aprovado, você confirma o e-mail e o CPF ou CNPJ da compra, cria uma senha e entra. A lista fica numa área só sua, aqui no site, e funciona no celular.</p></details>
           <details name="duvida"><summary>Preciso ter CNPJ?</summary><p>Para comprar a lista, não. Cada fornecedor tem a própria regra para vender, e alguns podem pedir CNPJ ou quantidade mínima.</p></details>
@@ -154,6 +178,11 @@
           <details name="duvida"><summary>E se eu me arrepender?</summary><p>Você tem sete dias depois da compra para pedir o dinheiro de volta, como garante o Código de Defesa do Consumidor. O acesso é encerrado junto.</p></details>
           <details name="duvida"><summary>Posso dividir o acesso com um amigo?</summary><p>Não. O acesso é pessoal e fica ligado ao e-mail da compra. Conta compartilhada é bloqueada.</p></details>
         </div>
+      </section>
+
+      <section class="final">
+        <h2>Seu próximo pedido pode ser direto com o fornecedor</h2>
+        <a class="btn btn-hero" data-comprar href="#oferta">Quero a lista por R$ <span data-loja="preco">497</span></a>
       </section>
     </main>
 
