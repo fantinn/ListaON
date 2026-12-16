@@ -58,34 +58,74 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
 
 /* --- Hero ----------------------------------------------------------------- */
 
-.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 5vw; align-items: center; height: min(100svh, 820px); min-height: 600px; padding: var(--topo) 0 0 var(--borda); background: var(--preto); overflow: hidden; }
-h1 { max-width: 15.5em; font: 800 clamp(2.3rem, min(4.1vw, 7.4svh), 3.9rem)/1.08 var(--corpo); letter-spacing: -0.035em; text-transform: none; }
-.hero-sub { max-width: 29em; margin-top: 22px; font-size: clamp(1.05rem, 1.4vw, 1.25rem); color: #c9c5bf; }
-.hero-compra { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 34px; }
-.btn-hero { padding: 20px 36px; font-size: 1.1rem; border-radius: 8px; }
+.hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 0 3vw; align-items: center; min-height: min(100svh, 860px); padding: calc(var(--topo) + 30px) var(--borda) 40px; overflow: hidden;
+  background: radial-gradient(46% 62% at 76% 48%, rgb(255 110 10 / 0.5), rgb(200 70 0 / 0.16) 55%, transparent 78%), radial-gradient(40% 50% at 8% 100%, rgb(255 110 10 / 0.13), transparent 70%), #0a0908; }
+/* Assenta o hero na secao clara logo abaixo. */
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: linear-gradient(90deg, transparent, var(--laranja) 50%, transparent); }
+.hero-texto { position: relative; z-index: 2; }
+.selo { display: inline-flex; align-items: center; gap: 11px; padding: 6px 18px 6px 7px; border: 1px solid #3a332d; border-radius: 40px; background: rgb(255 255 255 / 0.05); font-size: 0.86rem; font-weight: 600; color: #ded9d2; }
+.selo img { border-radius: 50%; }
+
+/* O titulo e montado como uma arte so: tudo em em, a partir de --t. */
+.titulo { --t: clamp(3rem, min(5.9vw, 11svh), 5.9rem); width: max-content; max-width: 100%; margin-top: 24px; font-size: var(--t); line-height: 0.98; letter-spacing: -0.055em; }
+.titulo span { display: block; }
+.titulo .t1 { display: flex; align-items: center; gap: 0.35em; margin-bottom: 0.42em; font-size: 0.3em; font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap; }
+.titulo .t1::after { content: ""; flex: 1; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--laranja), transparent); }
+.titulo mark { padding: 0.16em 0.42em; border-radius: 0.2em; background: linear-gradient(180deg, #ff9a3d, #f96a00); color: #140a02; font-weight: 800; box-shadow: 0 0 1.4em rgb(255 110 10 / 0.5); }
+.titulo .t2, .titulo .t3 { width: max-content; padding: 0 0.06em 0.1em 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.titulo .t2 { background-image: linear-gradient(180deg, #fff 35%, #b9b2aa); }
+.titulo .t3 { margin-top: -0.07em; background-image: linear-gradient(180deg, #ffa64f 15%, #ff7a0f 55%, #e25a00); filter: drop-shadow(0 0.06em 0.34em rgb(255 110 10 / 0.38)); }
+
+.hero-sub { max-width: 31em; margin-top: 20px; font-size: clamp(1.02rem, 1.3vw, 1.18rem); color: #bfb9b1; }
+.hero-sub strong { color: var(--branco); font-weight: 700; }
+.hero-compra { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 30px; }
+.btn-hero { gap: 12px; padding: 20px 32px; font-size: 1.08rem; border-radius: 60px; background: linear-gradient(180deg, #ff9a3d, #fb6c00); box-shadow: 0 14px 38px -8px rgb(255 110 10 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.4); }
+.btn-hero:hover { background: linear-gradient(180deg, #ffad60, #ff7d1a); }
+.btn-hero svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+.btn-hero:hover svg { transform: translateX(5px); }
 .hero-preco { display: grid; line-height: 1.3; }
-.hero-preco b { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
-.hero-preco > span { font-size: 0.95rem; color: var(--suave); }
-.hero-garantias { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 38px; padding-top: 22px; border-top: 1px solid #2c2a27; font-size: 0.92rem; font-weight: 600; color: #c9c5bf; }
+.hero-preco b { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+.hero-preco > span { font-size: 0.95rem; color: #bfb9b1; }
+.hero-garantias { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 24px; font-size: 0.92rem; font-weight: 600; color: #bfb9b1; }
 .hero-garantias li::before { content: ""; display: inline-block; width: 11px; height: 6px; margin-right: 10px; border: solid var(--laranja); border-width: 0 0 2.5px 2.5px; transform: translateY(-3px) rotate(-45deg); }
 
-/* O corte diagonal e o triangulo do simbolo da marca. */
-.vitrine { align-self: stretch; position: relative; display: grid; justify-items: center; align-items: start; padding-top: 56px; isolation: isolate; }
-.vitrine::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--laranja); clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
-.aparelho { width: min(330px, 62%); min-width: 290px; padding: 9px; border-radius: 50px; background: #050505; box-shadow: 0 0 0 1.5px #3b3835, 0 40px 70px -18px rgb(70 25 0 / 0.65); }
-.visor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 24px 18px 40px; border-radius: 41px; background: #161513; color: var(--branco); font-size: 0.86rem; overflow: hidden; }
-.visor-topo { padding-bottom: 14px; border-bottom: 1px solid #2c2a27; }
-.visor strong { margin-top: 6px; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-.procura { padding: 11px 14px; border-radius: 10px; background: #242220; color: #98928a; }
-.filtros { display: flex; overflow: hidden; gap: 7px; white-space: nowrap; font-size: 0.76rem; font-weight: 600; }
-.filtros > * { padding: 6px 12px; border-radius: 20px; background: #242220; }
+/* Produto em tres camadas: a lista no computador, no celular e a conversa.
+   Medidas em --u para a cena inteira escalar junto. */
+.vitrine { --u: min(1vw, 1.75svh, 14px); position: relative; justify-self: center; width: calc(var(--u) * 46); height: calc(var(--u) * 44); font-size: calc(var(--u) * 1.02); perspective: 1500px; }
+.painel { position: absolute; left: 0; top: 11%; width: 84%; border-radius: 1.2em; overflow: hidden; background: #171513; border: 1px solid #4a4038; box-shadow: 0 3.4em 5em -1em rgb(0 0 0 / 0.85); transform: rotateY(17deg) rotateX(3deg); }
+.painel-barra { display: flex; align-items: center; gap: 0.5em; padding: 0.95em 1.2em; background: #221f1c; color: #a39c94; font-weight: 600; font-size: 0.9em; }
+.painel-barra i { width: 0.7em; height: 0.7em; border-radius: 50%; background: #4a443e; }
+.painel-barra span { margin-left: 0.7em; }
+.painel-pecas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8em; padding: 1.1em; }
+.painel-pecas div { padding: 1em 0.9em 0.9em; border-radius: 0.8em; background: linear-gradient(180deg, #fff, #dedbd7); color: var(--preto); }
+.painel-pecas svg { width: auto; height: 7.6em; margin: 0 auto 0.7em; }
+.painel-pecas b { font-weight: 800; letter-spacing: -0.02em; }
+.aparelho { position: absolute; right: 0; top: 3%; width: 45%; padding: 0.6em; border-radius: 3.2em; background: linear-gradient(140deg, #5a534c, #0c0b0a 22%, #0c0b0a 78%, #4a443e); box-shadow: 0 3em 4.5em -0.6em rgb(0 0 0 / 0.9), 0 0 5em -1em rgb(255 110 10 / 0.55); }
+.conversa { position: absolute; left: 13%; bottom: 1%; width: 52%; padding: 1.1em 1.3em; border-radius: 1.2em 1.2em 1.2em 0.3em; background: #103a2b; border: 1px solid #1f6a4d; box-shadow: 0 2em 3em -0.5em rgb(0 0 0 / 0.8); line-height: 1.45; }
+.conversa b { display: flex; align-items: center; gap: 0.5em; color: #4ee08a; font-size: 0.9em; }
+.conversa .zap { width: 1.4em; stroke: #4ee08a; }
+.conversa p { margin-top: 0.35em; font-size: 1.04em; }
+.visor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75em; padding: 1.7em 1.2em 1.6em; border-radius: 2.7em; background: #141210; color: var(--branco); overflow: hidden; }
+.visor-topo { padding-bottom: 0.9em; border-bottom: 1px solid #2c2a27; }
+.visor-topo img { width: 6.4em; height: auto; }
+.visor strong { font-size: 1.65em; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.procura { padding: 0.75em 1em; border-radius: 0.8em; background: #26221f; color: #98928a; font-size: 0.92em; }
+.filtros { display: flex; overflow: hidden; gap: 0.5em; white-space: nowrap; font-size: 0.82em; font-weight: 600; }
+.filtros > * { padding: 0.45em 0.95em; border-radius: 2em; background: #26221f; }
 .filtros b { background: var(--laranja); color: var(--preto); }
-.contato { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-top: 1px solid #2c2a27; font-weight: 700; }
-.contato i { flex: none; width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(to top right, var(--laranja) 50%, #2c2a27 50.5%); }
-.contato span { flex: 1; line-height: 1.35; }
-.contato small { display: block; font-size: 0.76rem; font-weight: 500; color: #98928a; }
-.contato em { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #25d366; }
-.zap { width: 18px; fill: none; stroke: #06210f; stroke-width: 2.4; stroke-linejoin: round; }
+.contato { display: flex; align-items: center; gap: 0.75em; padding-top: 0.75em; border-top: 1px solid #2c2a27; font-weight: 700; }
+.contato i { flex: none; width: 2.4em; height: 2.4em; border-radius: 0.65em; background: linear-gradient(to top right, var(--laranja) 50%, #2c2a27 50.5%); }
+.contato span { flex: 1; line-height: 1.35; white-space: nowrap; }
+.contato small { display: block; font-size: 0.8em; font-weight: 500; color: #98928a; }
+.contato em { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: #25d366; }
+.zap { width: 1.25em; fill: none; stroke: #06210f; stroke-width: 2.4; stroke-linejoin: round; }
+
+/* Uma entrada so, curta, quando a pagina abre. */
+@keyframes sobe { from { opacity: 0; translate: 0 26px; } }
+.hero-texto > *, .painel, .aparelho, .conversa { animation: sobe 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.painel { animation-delay: 0.1s; }
+.aparelho { animation-delay: 0.22s; }
+.conversa { animation-delay: 0.7s; }
 
 /* --- Lista -------------------------------------------------------------------- */
 
@@ -159,15 +199,14 @@ h1 { max-width: 15.5em; font: 800 clamp(2.3rem, min(4.1vw, 7.4svh), 3.9rem)/1.08
   .menu { display: none; }
   .topo-acoes { gap: 14px; font-size: 0.88rem; }
   .loja, .duvidas { grid-template-columns: 1fr; }
-  .hero { grid-template-columns: 1fr; height: auto; min-height: 0; padding: calc(var(--topo) + 34px) 0 0; gap: 38px; }
-  .hero-texto { padding: 0 var(--borda); }
-  h1 { font-size: clamp(2rem, 8.9vw, 3.4rem); }
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 34px; padding-top: calc(var(--topo) + 24px); padding-bottom: 34px; background: radial-gradient(90% 36% at 60% 80%, rgb(255 110 10 / 0.5), rgb(200 70 0 / 0.15) 60%, transparent), #0a0908; }
+  .selo { font-size: 0.76rem; padding-right: 14px; }
+  .titulo { --t: min(12vw, 5.4rem); margin-top: 20px; }
   .hero-sub { margin-top: 16px; }
-  .hero-compra { margin-top: 26px; }
+  .hero-compra { margin-top: 22px; gap: 16px; }
   .hero-preco { order: -1; width: 100%; grid-template-columns: auto 1fr; align-items: baseline; gap: 10px; }
-  .hero-garantias { margin-top: 24px; padding-top: 18px; gap: 6px 20px; font-size: 0.88rem; }
-  .vitrine { height: 340px; padding-top: 10px; overflow: hidden; }
-  .vitrine::before { clip-path: polygon(0 110px, 100% 40px, 100% 100%, 0 100%); }
+  .hero-garantias { margin-top: 18px; font-size: 0.86rem; gap: 6px 20px; }
+  .vitrine { --u: min(1.98vw, 12px); }
   .hero .btn, .lista > .btn { width: 100%; }
   .pecas { grid-template-columns: 1fr 1fr; gap: 10px; }
   .pecas li { padding: 14px; }
