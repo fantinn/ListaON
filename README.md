@@ -26,6 +26,8 @@ Abra http://localhost:4310. O banco fica na memória, com fornecedores inventado
 | Fornecedores e categorias | painel, em `/admin.html` |
 | Endereço do Supabase | `supabase-config.js` |
 
+Mexeu em algo de `css/` ou `js/`? Rode `npm run versao` na pasta `dev` antes de publicar. Sem isso, quem já visitou o site vê a página nova com o visual antigo.
+
 ## Colocar no ar
 
 ### 1. Supabase
