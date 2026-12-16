@@ -24,3 +24,11 @@ const vigiaBarra = new IntersectionObserver((entradas) => {
 });
 vigiaBarra.observe($(".hero"));
 vigiaBarra.observe($("#oferta"));
+
+// --- A etiqueta de preco balanca uma vez quando aparece -----------------------
+
+new IntersectionObserver((entradas, vigia) => {
+  if (!entradas[0].isIntersecting) return;
+  entradas[0].target.classList.add("chegou");
+  vigia.disconnect();
+}, { threshold: 0.4 }).observe($(".etiqueta"));
