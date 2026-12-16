@@ -114,14 +114,13 @@ h2 { font-size: clamp(2.9rem, 5.2vw, 4.8rem); }
 
 /* --- Lista -------------------------------------------------------------------- */
 
-.lista { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px 6vw; align-items: start; padding: var(--vao) var(--borda); }
-.lista-cabeca { position: sticky; top: calc(var(--topo) + 40px); }
-.lista-cabeca p { max-width: 26em; margin: 20px 0 28px; color: var(--suave); }
-h2 mark { display: inline-block; padding: 0 0.14em 0.03em; background: var(--branco); color: var(--preto); }
-.pecas li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 20px; padding: 15px 0; border-top: 2px solid var(--linha); }
-.pecas li:last-child { border-bottom: 2px solid var(--linha); }
-.pecas h3 { font-size: clamp(2.1rem, 3.7vw, 3.3rem); }
-.pecas p { color: #d0cbc4; font-weight: 600; }
+.lista { padding: var(--vao) var(--borda); }
+.lista-cabeca p { max-width: 34em; margin-top: 14px; color: var(--suave); }
+h2 mark { background: none; color: inherit; }
+.pecas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 32px 0; }
+.pecas li { padding: 20px 22px; border-radius: 8px; background: #1a1917; }
+.pecas h3 { font-size: 1.55rem; }
+.pecas p { margin-top: 6px; font-size: 0.92rem; line-height: 1.4; color: var(--suave); }
 .pecas-bonus h3 { color: var(--laranja); }
 
 /* --- Como ---------------------------------------------------------------------- */
@@ -192,9 +191,10 @@ h2 mark { display: inline-block; padding: 0 0.14em 0.03em; background: var(--bra
   .hero-preco { order: -1; width: 100%; grid-template-columns: auto 1fr; align-items: baseline; gap: 12px; }
   .hero-nota { margin-top: 14px; font-size: 0.88rem; }
   .vitrine { --u: min(1.82vw, 12px); justify-self: center; }
-  .lista { grid-template-columns: 1fr; }
-  .lista-cabeca { position: static; }
-  .pecas li { gap: 14px; padding: 13px 0; }
+  .pecas { grid-template-columns: 1fr 1fr; gap: 8px; margin: 24px 0; }
+  .pecas li { padding: 15px; }
+  .pecas h3 { font-size: 1.35rem; }
+  .pecas p { font-size: 0.86rem; }
   .hero .btn, .lista .btn { width: 100%; }
   .passos { grid-template-columns: 1fr; }
   .duvidas details p { padding-right: 0; }
