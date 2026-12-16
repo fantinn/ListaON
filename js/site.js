@@ -32,3 +32,25 @@ new IntersectionObserver((entradas, vigia) => {
   entradas[0].target.classList.add("chegou");
   vigia.disconnect();
 }, { threshold: 0.4 }).observe($(".etiqueta"));
+
+// --- Passo a passo: o celular acompanha a rolagem ------------------------------
+
+const como = $(".como");
+como.classList.add("vivo");
+let marcado = false;
+
+function andarPassos() {
+  marcado = false;
+  const { top, height } = como.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, -top / (height - innerHeight)));
+  const posicao = Math.min(p * 3, 2.999);
+  como.dataset.passo = Math.floor(posicao) + 1;
+  como.classList.toggle("feito", posicao % 1 > 0.42);
+  como.style.setProperty("--p", p);
+}
+function pedirPasso() {
+  if (!marcado) marcado = !!requestAnimationFrame(andarPassos);
+}
+addEventListener("scroll", pedirPasso, { passive: true });
+addEventListener("resize", pedirPasso);
+andarPassos();
