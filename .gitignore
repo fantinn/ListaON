@@ -10,3 +10,8 @@ admin/package-lock.json
 # Sistema
 .DS_Store
 Thumbs.db
+
+# A lista real de fornecedores e o produto: o repositorio e publico
+*.csv
+*.xls
+*.xlsx
