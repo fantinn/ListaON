@@ -21,9 +21,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/site.css?v=e36b73c3" />
+    <link rel="stylesheet" href="css/site.css?v=72370235" />
 
-    <script type="module" src="js/site.js?v=2113ccaf"></script>
+    <script type="module" src="js/site.js?v=9e1c7a66"></script>
   </head>
 
   <body>
@@ -56,11 +56,9 @@
             <a class="btn btn-hero" data-comprar href="#oferta">Quero a lista completa</a>
             <p class="hero-preco"><b>R$ <span data-loja="preco">497</span></b><span>ou <span data-loja="parcelas">12x de R$ 48,73</span></span></p>
           </div>
-          <p class="hero-nota">Pagamento único. Sete dias para pedir reembolso.</p>
+          <p class="hero-nota">Pagamento único, sem mensalidade.</p>
         </div>
         <div class="vitrine" aria-hidden="true">
-          <div class="bloco"></div>
-          <div class="riscos"></div>
           <div class="note">
             <div class="note-tela">
               <div class="note-menu"><img src="img/logo.svg" width="92" height="30" alt="" /><b>Todas</b><span>Camisetas</span><span>Polos</span><span>Bermudas</span><span>Calças</span><span>Frio</span><span>Calçados</span><span>Acessórios</span></div>
@@ -93,39 +91,59 @@
       </section>
 
       <section class="lista" id="lista">
-        <div class="lista-cabeca">
-          <h2>O que vem <mark>na lista</mark></h2>
-          <p>Contatos separados por tipo de peça. Você abre a categoria e chama no WhatsApp.</p>
-        </div>
+        <h2>O que vem na lista</h2>
         <ul class="pecas">
-          <li><h3>Camisetas</h3><p>Oversized, street e básica</p></li>
-          <li><h3>Polos</h3><p>Piquet e dry</p></li>
-          <li><h3>Bermudas</h3><p>Cargo, moletom e tactel</p></li>
-          <li><h3>Calças</h3><p>Jeans, jogger e cargo</p></li>
-          <li><h3>Frio</h3><p>Moletom, jaqueta e conjunto</p></li>
-          <li><h3>Calçados</h3><p>Tênis, chinelo e chuteira</p></li>
-          <li><h3>Acessórios</h3><p>Bag, boné e óculos</p></li>
-          <li class="pecas-bonus"><h3>Três bônus</h3><p>Designer, criador de site e gestor de tráfego</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3 L4.5 5 L2.5 9 L5.5 10.8 V21 H18.5 V10.8 L21.5 9 L19.5 5 L15.5 3" /><path d="M8.5 3 C9.6 5.9 14.4 5.9 15.5 3" /></svg><h3>Camisetas</h3><p>Oversized, street e básica</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3 L4.5 5 L2.5 9 L5.5 10.8 V21 H18.5 V10.8 L21.5 9 L19.5 5 L15.5 3 L12 6.4 Z" /><path d="M8.5 3 L8 6.6 L12 6.4 L16 6.6 L15.5 3 M12 6.400 V11.500" /></svg><h3>Polos</h3><p>Piquet e dry</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4 H19 L21 18 H13.4 L12 11 L10.6 18 H3 Z" /><path d="M4.6 7.4 H19.4" /></svg><h3>Bermudas</h3><p>Cargo, moletom e tactel</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.8 H17 L18 21.2 H13.8 L12 11.4 L10.2 21.2 H6 Z" /><path d="M7.1 6.4 H16.9" /></svg><h3>Calças</h3><p>Jeans, jogger e cargo</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L4.500 7 L2.500 18 H6 V21 H18 V18 H21.500 L19.500 7 L16 5" /><path d="M8 5 C8 1.800 16 1.800 16 5 C16 7.500 13.500 8.800 12 9.500 C10.500 8.800 8 7.500 8 5 Z" /><path d="M6 18 V11 M18 18 V11 M8.800 21 L9.800 15.500 H14.200 L15.200 21" /></svg><h3>Frio</h3><p>Moletom, jaqueta e conjunto</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 16.9 H21.4 C21.4 18.4 20.2 19.5 18.7 19.5 H5.3 C3.8 19.5 2.6 18.4 2.6 16.9 Z" /><path d="M4.3 16.9 V9.300 C4.3 8.500 4.9 7.900 5.7 7.900 H8.3 C8.8 7.900 9.3 8.200 9.5 8.600 L11 11.700 C11.300 12.300 11.800 12.700 12.400 12.900 L17.7 14.400 C19.200 14.800 20 15.700 20.3 16.9 M11.600 12.500 L10 13.600 M14 13.400 L12.800 14.800" /></svg><h3>Calçados</h3><p>Tênis, chinelo e chuteira</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 C4 9.500 7.500 6 12.200 6 C16.500 6 18.500 9 18.500 12.500 V16" /><path d="M4 16 H18.500 C21.300 16 22.500 17 22.500 18.200 H11.500 C7.500 18.200 4 17.800 4 16 Z M12.200 6 C10.500 8.500 10.200 12 10.400 16 M12.200 4.900 V6" /></svg><h3>Acessórios</h3><p>Bag, boné e óculos</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8 H21 V12 H3 Z M4.5 12 V21 H19.5 V12 M12 8 V21" /><path d="M12 8 C9 8 7.500 7 7.500 5.300 C7.500 2.800 11.500 2.500 12 8 C12.500 2.500 16.500 2.800 16.500 5.300 C16.500 7 15 8 12 8 Z" /></svg><h3>Três bônus</h3><p>Designer, site e tráfego</p></li>
         </ul>
         <a class="btn" data-comprar href="#oferta">Quero a lista completa</a>
       </section>
 
-      <section class="como" id="como">
-        <h2>Como você recebe</h2>
-        <ol class="passos">
-          <li>
-            <div class="cena" aria-hidden="true"><div class="cena-pago"><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg><b>Pagamento aprovado</b><span>Lista de fornecedores</span></div></div>
-            <h3>Pague</h3><p>Pix ou cartão, no checkout da PerfectPay.</p>
-          </li>
-          <li>
-            <div class="cena" aria-hidden="true"><div class="cena-senha"><span>voce@sualoja.com</span><span>••••••••••</span><b>Liberar acesso</b></div></div>
-            <h3>Crie sua senha</h3><p>Confirme o e-mail e o CPF ou CNPJ da compra. O acesso abre na hora.</p>
-          </li>
-          <li>
-            <div class="cena" aria-hidden="true"><div class="cena-papo"><p>Oi! Vocês vendem no atacado?</p><p>Vendemos sim! Já te mando o catálogo.</p></div></div>
-            <h3>Chame o fornecedor</h3><p>Busque por nome ou cidade e toque no WhatsApp.</p>
-          </li>
-        </ol>
+      <section class="como" id="como" data-passo="1">
+        <div class="como-palco">
+          <div class="cel" aria-hidden="true">
+            <div class="cel-tela">
+              <div class="tela t-pagar">
+                <img src="img/logo.svg" width="104" height="34" alt="" />
+                <small>Lista de fornecedores</small>
+                <b class="valor">R$ <span data-loja="preco">497</span></b>
+                <span class="opcao marcada">Pix</span>
+                <span class="opcao">Cartão de crédito</span>
+                <span class="acao">Pagar</span>
+                <div class="aprovado"><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg><b>Pagamento aprovado</b></div>
+              </div>
+              <div class="tela t-senha">
+                <img src="img/logo.svg" width="104" height="34" alt="" />
+                <b class="titulo-tela">Crie sua senha</b>
+                <small>E-mail da compra</small>
+                <span class="campo">voce@sualoja.com</span>
+                <small>Senha</small>
+                <span class="campo pontos"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="acao">Liberar acesso</span>
+              </div>
+              <div class="tela t-papo">
+                <div class="papo-topo"><i></i><span><b>Fornecedor 01</b><small>online</small></span></div>
+                <p>Oi! Vocês vendem no atacado?</p>
+                <p>Vendemos sim!</p>
+                <p>Já te mando o catálogo.</p>
+              </div>
+            </div>
+          </div>
+          <div class="como-texto">
+            <h2>Como você recebe</h2>
+            <ol class="passos">
+              <li><h3>Pague</h3><p>Pix ou cartão, no checkout da PerfectPay.</p></li>
+              <li><h3>Crie sua senha</h3><p>Confirme o e-mail e o CPF ou CNPJ da compra. O acesso abre na hora.</p></li>
+              <li><h3>Chame o fornecedor</h3><p>Busque por nome ou cidade e toque no WhatsApp.</p></li>
+            </ol>
+          </div>
+        </div>
       </section>
 
       <section class="oferta" id="oferta">
@@ -141,10 +159,9 @@
           <ul>
             <li>Todos os contatos, com WhatsApp</li>
             <li>Atualizações incluídas</li>
-            <li>Bônus: designer, criador de site e gestor de tráfego</li>
+            <li>Bônus: designer, site e tráfego</li>
             <li>15 dicas de quem vende todo dia</li>
-            <li>Pagamento único, sem mensalidade</li>
-            <li>Sete dias para desistir e receber o dinheiro de volta</li>
+            <li>Sete dias para pedir reembolso</li>
           </ul>
         </div>
       </div>
