@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Entrar na minha lista | O.N Conceito</title>
+    <link rel="icon" href="img/icone.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/area.css" />
+  </head>
+
+  <body class="pg-login">
+    <div id="carregando"><i class="fa-solid fa-circle-notch fa-spin" style="margin-right:10px;"></i> Verificando acesso...</div>
+
+    <main class="card" id="card" hidden>
+      <div class="brand"><a class="marca" href="./"><img src="img/logo.svg" width="104" height="34" alt="O.N Conceito" /></a></div>
+
+      <h1>Área do comprador</h1>
+      <p class="subtitle">Entre com o e-mail que você usou na compra e a senha que você criou ao liberar o acesso.</p>
+
+      <div class="erro" id="erro">
+        <i class="fa-solid fa-triangle-exclamation" style="margin-top:2px;"></i>
+        <span id="erroTexto"></span>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="email">E-mail da compra</label>
+          <i class="fa-solid fa-envelope"></i>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="seuemail@exemplo.com" required />
+        </div>
+
+        <div class="field">
+          <label for="senha">Senha</label>
+          <i class="fa-solid fa-key"></i>
+          <input type="password" id="senha" name="senha" autocomplete="current-password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn" id="botao">
+          <i class="fa-solid fa-lock-open"></i> Acessar a lista
+        </button>
+      </form>
+
+      <!-- Quem pagou (principalmente no PIX, fechando a aba antes do
+           redirecionamento) cai aqui sem ter criado a senha ainda. -->
+      <a class="liberar" href="ativar.html">
+        <span class="liberar-icone"><i class="fa-solid fa-key" aria-hidden="true"></i></span>
+        <span class="liberar-texto">
+          <strong>Acabou de comprar?</strong>
+          <small>Liberar meu acesso e criar a senha</small>
+        </span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+
+      <div class="ajuda">
+        <p class="text-faint">Perdeu a senha ou não recebeu o acesso?</p>
+        <p><a id="suporte" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Falar com o suporte</a></p>
+        <p><a href="./">Voltar para a página inicial</a></p>
+      </div>
+    </main>
+
+    <script type="module">
+      import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/+esm";
+      import { CONFIGURADO, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+      import { SUPORTE } from "./loja.js";
+
+      const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+      const carregando = document.getElementById("carregando");
+      const card = document.getElementById("card");
+      const form = document.getElementById("form");
+      const botao = document.getElementById("botao");
+      const erro = document.getElementById("erro");
+      const erroTexto = document.getElementById("erroTexto");
+
+      document.getElementById("suporte").href = SUPORTE;
+
+      function mostrarErro(mensagem) {
+        erroTexto.textContent = mensagem;
+        erro.classList.add("visivel");
+      }
+
+      function limparErro() {
+        erro.classList.remove("visivel");
+      }
+
+      // Ja logado? vai direto para a area de membros.
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        window.location.replace("membros.html");
+      } else {
+        carregando.classList.add("oculto");
+        card.hidden = false;
+      }
+
+      form.addEventListener("submit", async (evento) => {
+        evento.preventDefault();
+        limparErro();
+
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const password = document.getElementById("senha").value;
+
+        if (!email || !password) {
+          mostrarErro("Preencha o e-mail e a senha.");
+          return;
+        }
+
+        if (!CONFIGURADO) {
+          mostrarErro("A área do comprador ainda não foi ligada. Fale com o suporte.");
+          return;
+        }
+
+        botao.disabled = true;
+        botao.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Entrando...';
+
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+        if (error) {
+          // Mensagem unica de proposito: nao revela se o e-mail existe.
+          mostrarErro("E-mail ou senha inválidos. Se você acabou de comprar e ainda não criou sua senha, use o botão “Liberar meu acesso” abaixo.");
+          botao.disabled = false;
+          botao.innerHTML = '<i class="fa-solid fa-lock-open"></i> Acessar a lista';
+          return;
+        }
+
+        window.location.replace("membros.html");
+      });
+    </script>
+  </body>
+</html>

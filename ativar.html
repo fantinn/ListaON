@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Liberar meu acesso | O.N Conceito</title>
+    <link rel="icon" href="img/icone.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/area.css" />
+  </head>
+
+  <body class="pg-ativar">
+    <main class="card">
+      <div class="brand"><a class="marca" href="./"><img src="img/logo.svg" width="104" height="34" alt="O.N Conceito" /></a></div>
+
+      <!-- Etapa 1: confirmar quem comprou -->
+      <div id="etapaFormulario">
+        <h1>Liberar meu acesso</h1>
+        <p class="subtitle">
+          Informe o e-mail e o CPF (ou CNPJ) que você usou na compra e escolha a sua senha.
+          O acesso é criado na hora.
+        </p>
+
+        <div class="aviso erro" id="aviso">
+          <i class="fa-solid fa-triangle-exclamation" style="margin-top:2px;"></i>
+          <span id="avisoTexto"></span>
+        </div>
+
+        <form id="form" novalidate>
+          <div class="field">
+            <label for="email">E-mail da compra</label>
+            <div class="entrada">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="seuemail@exemplo.com" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="documento">CPF ou CNPJ da compra</label>
+            <div class="entrada">
+              <i class="fa-solid fa-id-card"></i>
+              <input type="text" id="documento" name="documento" inputmode="numeric" autocomplete="off" placeholder="Só os números" required />
+            </div>
+            <p class="dica">Só para confirmar que é você. Não guardamos o número.</p>
+          </div>
+
+          <div class="field">
+            <label for="senha">Crie sua senha</label>
+            <div class="entrada">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="senha" name="senha" autocomplete="new-password" placeholder="Escolha uma senha" required />
+              <button type="button" class="olho" id="verSenha" aria-label="Mostrar ou esconder a senha">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <ul class="regras" id="regras">
+              <li data-regra="tamanho"><i class="fa-regular fa-circle"></i> Pelo menos 8 caracteres</li>
+              <li data-regra="letra"><i class="fa-regular fa-circle"></i> Uma letra</li>
+              <li data-regra="numero"><i class="fa-regular fa-circle"></i> Um número</li>
+              <li data-regra="especial"><i class="fa-regular fa-circle"></i> Um caractere especial (! @ # $ -)</li>
+            </ul>
+          </div>
+
+          <div class="field">
+            <label for="senha2">Repita a senha</label>
+            <div class="entrada">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="senha2" name="senha2" autocomplete="new-password" placeholder="Digite de novo" required />
+            </div>
+            <p class="dica" id="dicaSenha2"></p>
+          </div>
+
+          <button type="submit" class="btn" id="botao">
+            <i class="fa-solid fa-unlock"></i> Liberar acesso
+          </button>
+        </form>
+
+        <div class="ajuda">
+          <p class="text-faint">Já ativou antes?</p>
+          <p><a href="login.html">Ir para a tela de login</a></p>
+          <p><a id="suporte" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Falar com o suporte</a></p>
+        </div>
+      </div>
+
+      <!-- Etapa 2: pronto -->
+      <div id="etapaPronto" class="pronto" hidden>
+        <span class="selo"><i class="fa-solid fa-circle-check"></i> Acesso liberado</span>
+        <h1 id="tituloPronto">Tudo pronto</h1>
+        <p class="subtitle" id="textoPronto">
+          Sua conta está ativa. Entre com o seu e-mail e a senha que você acabou de criar.
+        </p>
+
+        <div class="credenciais">
+          <div class="credencial">
+            <span>E-mail</span>
+            <strong id="mostraEmail"></strong>
+          </div>
+        </div>
+
+        <a class="btn" href="login.html" >
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Entrar na minha lista
+        </a>
+
+        <div class="ajuda">
+          <p><a id="suporte2" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Falar com o suporte</a></p>
+        </div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { SUPABASE_URL } from "./supabase-config.js";
+      import { SUPORTE } from "./loja.js";
+
+      const form = document.getElementById("form");
+      const botao = document.getElementById("botao");
+      const aviso = document.getElementById("aviso");
+      const avisoTexto = document.getElementById("avisoTexto");
+      const campoDocumento = document.getElementById("documento");
+
+      document.getElementById("suporte").href = SUPORTE;
+      document.getElementById("suporte2").href = SUPORTE;
+
+      // Máscara simples: o comprador digita como quiser, a função normaliza
+      // do outro lado de qualquer jeito.
+      campoDocumento.addEventListener("input", () => {
+        const d = campoDocumento.value.replace(/\D/g, "").slice(0, 14);
+        const moldes = d.length <= 11 ? "###.###.###-##" : "##.###.###/####-##";
+        let i = 0, saida = "";
+        for (const c of moldes) {
+          if (i >= d.length) break;
+          saida += c === "#" ? d[i++] : c;
+        }
+        campoDocumento.value = saida;
+      });
+
+      function mostrarErro(mensagem) {
+        avisoTexto.textContent = mensagem;
+        aviso.classList.add("visivel");
+      }
+
+      function restaurarBotao() {
+        botao.disabled = false;
+        botao.innerHTML = '<i class="fa-solid fa-unlock"></i> Liberar acesso';
+      }
+
+      const campoSenha = document.getElementById("senha");
+      const campoSenha2 = document.getElementById("senha2");
+      const dicaSenha2 = document.getElementById("dicaSenha2");
+
+      // Mesmas regras da função `ativar`. Aqui é só para a pessoa ver o que
+      // falta enquanto digita - quem de fato recusa é o servidor.
+      const REGRAS = {
+        tamanho: (s) => s.length >= 8,
+        letra: (s) => /[a-zA-Z]/.test(s),
+        numero: (s) => /[0-9]/.test(s),
+        especial: (s) => /[^a-zA-Z0-9]/.test(s),
+      };
+
+      function conferirRegras() {
+        const s = campoSenha.value;
+        let todasOk = true;
+        for (const [nome, testar] of Object.entries(REGRAS)) {
+          const ok = testar(s);
+          todasOk = todasOk && ok;
+          const li = document.querySelector(`[data-regra="${nome}"]`);
+          li.classList.toggle("ok", ok);
+          li.querySelector("i").className = ok
+            ? "fa-solid fa-circle-check"
+            : "fa-regular fa-circle";
+        }
+        return todasOk;
+      }
+
+      function conferirIguais() {
+        const iguais = campoSenha.value === campoSenha2.value;
+        dicaSenha2.textContent = iguais ? "" : "As duas senhas estão diferentes.";
+        dicaSenha2.style.color = iguais ? "" : "var(--erro)";
+        return iguais;
+      }
+
+      campoSenha.addEventListener("input", () => {
+        conferirRegras();
+        if (campoSenha2.value) conferirIguais();
+      });
+      campoSenha2.addEventListener("input", conferirIguais);
+
+      document.getElementById("verSenha").addEventListener("click", () => {
+        const mostrando = campoSenha.type === "text";
+        campoSenha.type = campoSenha2.type = mostrando ? "password" : "text";
+        document.getElementById("verSenha").innerHTML = mostrando
+          ? '<i class="fa-regular fa-eye"></i>'
+          : '<i class="fa-regular fa-eye-slash"></i>';
+      });
+
+      form.addEventListener("submit", async (evento) => {
+        evento.preventDefault();
+        aviso.classList.remove("visivel");
+
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const documento = campoDocumento.value.replace(/\D/g, "");
+        const senha = campoSenha.value;
+
+        if (!email.includes("@")) return mostrarErro("Informe o e-mail que você usou na compra.");
+        if (![11, 14].includes(documento.length)) return mostrarErro("Informe o CPF (11 dígitos) ou o CNPJ (14 dígitos) completo.");
+        if (!conferirRegras()) return mostrarErro("A senha ainda não atende a todos os requisitos.");
+        if (!conferirIguais()) return mostrarErro("As duas senhas precisam ser iguais.");
+
+        botao.disabled = true;
+        botao.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Verificando sua compra...';
+
+        let resposta, dados;
+        try {
+          resposta = await fetch(SUPABASE_URL + "/functions/v1/ativar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, documento, senha }),
+          });
+          dados = await resposta.json();
+        } catch {
+          mostrarErro("Não conseguimos falar com o servidor. Tente de novo em instantes.");
+          restaurarBotao();
+          return;
+        }
+
+        if (!resposta.ok) {
+          mostrarErro(dados?.erro ?? "Não foi possível liberar o acesso agora.");
+          restaurarBotao();
+          return;
+        }
+
+        // Tira a senha dos campos assim que ela cumpriu o papel: não custa
+        // nada e evita deixá-la escrita na página.
+        campoSenha.value = campoSenha2.value = "";
+
+        document.getElementById("etapaFormulario").hidden = true;
+        document.getElementById("etapaPronto").hidden = false;
+        document.getElementById("mostraEmail").textContent = dados.email;
+
+        // `trocada` = a conta já existia e o comprador acabou de definir
+        // outra senha (o caminho de quem esqueceu a anterior).
+        if (dados.trocada) {
+          document.getElementById("tituloPronto").textContent = "Senha atualizada";
+          document.getElementById("textoPronto").textContent =
+            "Sua conta já existia e passou a usar a senha que você acabou de criar. A anterior não vale mais.";
+        }
+      });
+    </script>
+  </body>
+</html>

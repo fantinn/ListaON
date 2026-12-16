@@ -1,0 +1,7 @@
+{
+  "name": "onconceito-admin",
+  "private": true,
+  "type": "module",
+  "description": "Scripts locais de administracao. Nao faz parte do site publicado.",
+  "dependencies": { "@supabase/supabase-js": "^2.58.0" }
+}

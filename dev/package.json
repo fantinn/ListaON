@@ -1,0 +1,11 @@
+{
+  "name": "onconceito-dev",
+  "private": true,
+  "type": "module",
+  "description": "Servidor local com banco e funcoes de verdade, sem precisar do Supabase.",
+  "scripts": { "dev": "node servidor.mjs", "test": "node --test" },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "@supabase/supabase-js": "^2.58.0"
+  }
+}

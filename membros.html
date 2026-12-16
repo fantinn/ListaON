@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#141516" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300b140'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='19' text-anchor='middle' fill='%2304120a'%3EJ%3C/text%3E%3C/svg%3E" />
+    <title>Minha lista | O.N Conceito</title>
+    <link rel="icon" href="img/icone.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/area.css" />
+  </head>
+
+  <body class="pg-membros">
+    <header class="topo">
+      <div class="topo-interno">
+        <a class="marca" href="./"><img src="img/logo.svg" width="104" height="34" alt="O.N Conceito" /></a>
+        <div class="acoes">
+          <span class="quem" id="quem"></span>
+          <a class="btn-linha" id="linkAdmin" href="admin.html" hidden><i class="fa-solid fa-sliders"></i> Editar</a>
+          <button class="btn-linha" id="sair" type="button"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Aviso obrigatorio: aparece a cada entrada na area de membros. -->
+    <div class="fundo-aviso" id="fundoAviso" hidden role="dialog" aria-modal="true" aria-labelledby="tituloAviso">
+      <div class="caixa-aviso">
+        <span class="selo"><i class="fa-solid fa-triangle-exclamation"></i> Atenção</span>
+        <h2 id="tituloAviso">Acesso individual</h2>
+        <p>
+          O acesso à Lista de Fornecedores é
+          <strong>pessoal, exclusivo e intransferível</strong>.
+        </p>
+        <p>
+          É <strong>proibido</strong> compartilhar login, senha ou permitir o acesso de terceiros.
+        </p>
+        <p>
+          Caso sejam identificados acessos indevidos ou compartilhamento da conta,
+          <span class="grave">o acesso à plataforma será bloqueado</span> e o usuário
+          <span class="grave">perderá o acesso à lista</span>.
+        </p>
+        <p>Para voltar a acessar, será necessário adquirir um novo acesso.</p>
+        <button class="btn" id="fecharAviso" type="button">Li e entendi</button>
+      </div>
+    </div>
+
+    <!-- Dicas para voce: uma por vez, aberta so por quem clica no botao
+         (ao contrario do aviso acima, fecha pelo X, clicando fora ou Esc). -->
+    <div class="fundo-dicas" id="fundoDicas" hidden role="dialog" aria-modal="true" aria-labelledby="dicaTitulo">
+      <div class="caixa-dicas">
+        <button class="fechar-dicas" id="fecharDicas" type="button" aria-label="Fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span class="selo-dicas"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Dicas para você</span>
+        <div class="dica-numero" id="dicaNumero" aria-hidden="true"></div>
+        <h2 class="dica-titulo" id="dicaTitulo"></h2>
+        <p class="dica-texto" id="dicaTexto"></p>
+        <div class="dicas-rodape">
+          <button class="dica-seta" id="dicaAnterior" type="button" aria-label="Dica anterior">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <span class="dica-progresso" id="dicaProgresso"></span>
+          <button class="dica-seta" id="dicaProxima" type="button" aria-label="Próxima dica">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="conteudo">
+      <div class="estado" id="estado">
+        <i class="fa-solid fa-circle-notch fa-spin"></i>
+        <span id="estadoTexto">Carregando sua lista...</span>
+      </div>
+
+      <div id="painel" hidden>
+        <section class="hero" id="hero">
+                    <h1>Sua lista tá <span>ON</span></h1>
+          <p class="sub">Escolha a categoria e chame direto no WhatsApp.</p>
+          <div class="numeros" id="heroNumeros" hidden>
+            <span class="numero-chip"><b id="heroContatos">0</b> contatos</span>
+            <span class="numero-chip"><b id="heroCategorias">0</b> categorias</span>
+          </div>
+        </section>
+        <div class="busca-area">
+          <div class="busca" id="caixaBusca">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="busca" placeholder="Buscar nome, cidade ou @" autocomplete="off" aria-label="Buscar fornecedor" />
+            <kbd aria-hidden="true">/</kbd>
+            <button class="limpar" id="limparBusca" type="button" aria-label="Limpar busca" hidden>
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <nav class="chips" id="chips" aria-label="Categorias" hidden></nav>
+        </div>
+
+        <!-- Vista 1: escolha da categoria -->
+        <div id="vistaCategorias">
+          <div class="categorias" id="categorias"></div>
+
+          <!-- Avisos de fim de lista: mesmo texto que ia no PDF, agora fixo
+               na pagina, sempre depois do card de bonus. -->
+          <div class="info-extra">
+            <div class="info-bloco atencao">
+              <div class="info-cabecalho">
+                <span class="icone-info"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+                <h3>Atenção</h3>
+              </div>
+              <p>
+                Todos os fornecedores dessa lista fornecem para nós. Os modelos, com
+                o tempo, vão trocando — nós garantimos a <strong>qualidade</strong>,
+                porém os modelos nem sempre vão ser os mesmos. Viu e gostou? Faça o
+                pedido, pois quando acaba não tem como garantir se vai ter reposição.
+              </p>
+            </div>
+
+            <div class="info-bloco precaucoes">
+              <div class="info-cabecalho">
+                <span class="icone-info"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                <h3>Precauções</h3>
+              </div>
+              <div class="lista-numerada">
+                <div class="item-numerado"><span class="numero">1</span><p>O fornecedor vende em atacado, focado em quem quer revender. Não insista em fazer pedidos com 1 só tamanho, nem em pegar quantidades menores que o mínimo que eles pedem.</p></div>
+                <div class="item-numerado"><span class="numero">2</span><p>O fornecedor prioriza vender para quem faz pedido no resumo e na grade, levando quantidade em todos os tamanhos.</p></div>
+                <div class="item-numerado"><span class="numero">3</span><p>Evite pedir ao fornecedor que envie mais fotos ou vídeos de um produto que ele já te enviou foto. A demanda deles é alta, e eles priorizam atender quem já chega no resumo.</p></div>
+                <div class="item-numerado"><span class="numero">4</span><p>Chame um fornecedor só quando já estiver com a intenção de realizar o pedido. Ficar mandando muitas mensagens e nunca fechar pedido pode fazer com que, de uma hora para outra, ele pare de te responder. (Não nos responsabilizamos caso isso aconteça.)</p></div>
+                <div class="item-numerado"><span class="numero">5</span><p>Nunca faça um pedido e depois cancele, pois isso atrasa muito o trabalho dos fornecedores — nesses casos, ele pode nunca mais te atender. (Não nos responsabilizamos caso isso aconteça.)</p></div>
+                <div class="item-numerado"><span class="numero">6</span><p>Nunca fique pedindo descontos absurdos ou comparando preço de um fornecedor com o outro. Os fornecedores ganham na quantidade, não na unidade — o desconto existe para clientes que compram grandes quantidades e com frequência. Desconto é cortesia, não obrigação do fornecedor.</p></div>
+                <div class="item-numerado"><span class="numero">7</span><p>Trocas por defeito ou reclamações só são aceitas quando o cliente grava a conferência desde o pacote lacrado até o fim. Se não tem vídeo, não tem como reclamar.</p></div>
+                <div class="item-numerado"><span class="numero">8</span><p>A demanda dos fornecedores é alta. Mandou mensagem, aguarde — ficar ligando ou mandando várias mensagens só vai atrasar seu atendimento.</p></div>
+              </div>
+            </div>
+
+            <!-- Ultimo bloco da pagina, de proposito: dica de negocio, nao
+                 sobre como usar a lista - fecha o conteudo, nao compete com
+                 as precaucoes (essas sim, sobre os fornecedores). O conteudo
+                 das 15 dicas vive no JS (array DICAS), lido uma de cada vez
+                 no popup - aqui so o convite para abrir. -->
+            <div class="info-bloco dicas-cta">
+              <div class="info-cabecalho">
+                <span class="icone-info"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+                <h3>Dicas para você</h3>
+              </div>
+              <p>
+                15 dicas práticas de quem monta um negócio de revenda todo dia — dos
+                primeiros produtos até a hora de precificar certo.
+              </p>
+              <button class="btn" id="abrirDicas" type="button">
+                <i class="fa-solid fa-lightbulb"></i> Dicas para você
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vista 2: contatos da categoria escolhida (ou da busca) -->
+        <div id="vistaContatos" hidden>
+          <button class="voltar" id="voltar" type="button">
+            <i class="fa-solid fa-arrow-left"></i> Todas as categorias
+          </button>
+          <div class="cabecalho-vista">
+            <h2 class="titulo-vista" id="tituloVista"></h2>
+            <span class="contagem" id="contagem"></span>
+          </div>
+          <div class="grade" id="grade"></div>
+        </div>
+
+        <p class="aviso">Lista de uso pessoal e intransferível, vinculada ao seu e-mail de compra.</p>
+      </div>
+    </div>
+
+    <button class="voltar-topo" id="voltarTopo" type="button" aria-label="Voltar ao topo">
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><i class="fa-solid fa-circle-check"></i> <span></span></div>
+
+    <script type="module">
+      import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/+esm";
+      import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+      import { SUPORTE } from "./loja.js";
+      import { normalizar, ehBonus, montarIcone } from "./js/categorias-ui.js";
+
+      const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+      const estado = document.getElementById("estado");
+      const estadoTexto = document.getElementById("estadoTexto");
+      const painel = document.getElementById("painel");
+      const grade = document.getElementById("grade");
+      const contagem = document.getElementById("contagem");
+      const campoBusca = document.getElementById("busca");
+      const categorias = document.getElementById("categorias");
+      const vistaCategorias = document.getElementById("vistaCategorias");
+      const vistaContatos = document.getElementById("vistaContatos");
+      const tituloVista = document.getElementById("tituloVista");
+
+      function falhar(mensagem) {
+        painel.hidden = true;
+        estado.classList.add("erro");
+        estado.querySelector("i").className = "fa-solid fa-triangle-exclamation";
+        estadoTexto.innerHTML =
+          mensagem +
+          '<br /><br /><a href="' + SUPORTE + '" target="_blank" rel="noopener" >Falar com o suporte</a>';
+        estado.hidden = false;
+      }
+
+      // 1. getSession so le o que esta guardado no navegador; getUser confere
+      //    com o servidor, senao uma conta revogada fica presa numa tela de erro.
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        window.location.replace("login.html");
+        throw new Error("sem sessao");
+      }
+
+      const { data: { user }, error: erroUsuario } = await supabase.auth.getUser();
+      if (erroUsuario || !user) {
+        await supabase.auth.signOut();
+        window.location.replace("login.html");
+        throw new Error("sessao invalida");
+      }
+      document.getElementById("quem").textContent = user.email;
+
+      // 1b. Aviso de acesso individual. So depois de validar a sessao, senao
+      //     ele pisca na tela de quem esta sendo mandado de volta ao login.
+      //     Sai unicamente pelo botao: e um aviso que precisa ser lido.
+      const fundoAviso = document.getElementById("fundoAviso");
+      const fecharAviso = document.getElementById("fecharAviso");
+      fundoAviso.hidden = false;
+      document.body.style.overflow = "hidden";
+      fecharAviso.focus();
+      fecharAviso.addEventListener("click", () => {
+        fundoAviso.hidden = true;
+        document.body.style.overflow = "";
+      });
+
+      document.getElementById("sair").addEventListener("click", async () => {
+        await supabase.auth.signOut();
+        window.location.replace("login.html");
+      });
+
+      // 1c. Popup das dicas: uma por vez, para cada uma ganhar espaço
+      //     proprio em vez de ficar espremida numa grade de 15.
+      const DICAS = [
+        { titulo: "Foque nos seus próprios resultados", texto: "Nunca baseie o sucesso da sua loja nos resultados de outras. Cada negócio possui uma realidade diferente. Analise sua própria evolução e busque melhorar constantemente." },
+        { titulo: "Tenha cuidado ao trazer novos produtos", texto: "Não compre um produto apenas porque um concorrente está vendendo bem. Nem toda tendência funciona para todos os públicos. Conheça seus clientes antes de investir." },
+        { titulo: "Profissionalize suas redes sociais", texto: "Mantenha suas redes sociais organizadas, com boas fotos, posts profissionais e conteúdo frequente. Estar ativo ajuda a fortalecer sua marca e atrair novos clientes." },
+        { titulo: "Invista em tráfego pago", texto: "Não dependa somente do alcance orgânico. Anúncios bem planejados podem apresentar sua loja para milhares de novos clientes e aumentar suas oportunidades de venda." },
+        { titulo: "Valorize o nome e a logomarca da sua loja", texto: "Evite mudanças frequentes no nome ou na identidade visual. São elementos que fazem o público reconhecer e lembrar da sua marca." },
+        { titulo: "Organize suas finanças", texto: "Nunca misture o dinheiro da empresa com suas finanças pessoais. Conheça sua margem de lucro, controle entradas e despesas e estabeleça uma retirada mensal para você." },
+        { titulo: "Separe opiniões pessoais da sua marca", texto: "Evite envolver sua empresa desnecessariamente em assuntos como política, religião ou temas polêmicos. Uma opinião pessoal pode acabar afetando a imagem do negócio." },
+        { titulo: "Reserve tempo para inovar", texto: "Analise regularmente o que está ou não trazendo resultados. Corrija o que não funciona, aprimore o que funciona e esteja sempre buscando novas ideias." },
+        { titulo: "Crie algo que faça o cliente lembrar da sua marca", texto: "Se possível, envie pequenos brindes junto aos pedidos. Adesivos de qualidade com sua logomarca, por exemplo, possuem baixo custo e ajudam a fortalecer sua marca." },
+        { titulo: "Ofereça um bom atendimento em todas as situações", texto: "O atendimento deve ser profissional tanto na primeira compra quanto no pós-venda, incluindo dúvidas, trocas e devoluções. A experiência do cliente não termina após o pagamento." },
+        { titulo: "Busque estar sempre à frente", texto: "Acompanhe novos produtos, tendências e formatos de conteúdo. Quanto mais atualizado estiver o seu negócio, maiores serão suas oportunidades de se destacar." },
+        { titulo: "Ofereça variedade aos seus clientes", texto: "Ter boas opções de modelos, cores, tamanhos e produtos aumenta as possibilidades de escolha e pode contribuir para vendas maiores por cliente." },
+        { titulo: "Precifique seus produtos corretamente", texto: "Ter o menor preço nem sempre significa ter o melhor negócio. Considere custos, impostos, despesas e margem de lucro para estabelecer um preço saudável e sustentável." },
+        { titulo: "Padronize seus horários de atendimento", texto: "Estabeleça horários para iniciar e encerrar o trabalho. Ter organização permite administrar melhor a empresa sem deixar de preservar sua vida pessoal e seu descanso." },
+        { titulo: "Tenha cuidado com promoções em excesso", texto: "Promoções frequentes podem fazer o cliente se acostumar a comprar somente quando houver desconto. Utilize ofertas de forma estratégica, preservando o valor dos seus produtos e da sua marca." },
+      ];
+
+      const fundoDicas = document.getElementById("fundoDicas");
+      const dicaNumero = document.getElementById("dicaNumero");
+      const dicaTitulo = document.getElementById("dicaTitulo");
+      const dicaTexto = document.getElementById("dicaTexto");
+      const dicaProgresso = document.getElementById("dicaProgresso");
+      const dicaAnterior = document.getElementById("dicaAnterior");
+      const dicaProxima = document.getElementById("dicaProxima");
+      let dicaAtual = 0;
+
+      function renderDica() {
+        const d = DICAS[dicaAtual];
+        dicaNumero.textContent = String(dicaAtual + 1).padStart(2, "0");
+        dicaTitulo.textContent = d.titulo;
+        dicaTexto.textContent = d.texto;
+        dicaProgresso.textContent = `${dicaAtual + 1} de ${DICAS.length}`;
+        dicaAnterior.disabled = dicaAtual === 0;
+        dicaProxima.disabled = dicaAtual === DICAS.length - 1;
+      }
+
+      function abrirDicas() {
+        dicaAtual = 0;
+        renderDica();
+        fundoDicas.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      function fecharDicas() {
+        fundoDicas.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("abrirDicas").addEventListener("click", abrirDicas);
+      document.getElementById("fecharDicas").addEventListener("click", fecharDicas);
+      // Clique no fundo escuro tambem fecha; clique dentro da caixa, nao -
+      // por isso confere se o alvo do clique e o proprio fundo.
+      fundoDicas.addEventListener("click", (evento) => {
+        if (evento.target === fundoDicas) fecharDicas();
+      });
+      dicaAnterior.addEventListener("click", () => {
+        if (dicaAtual > 0) { dicaAtual--; renderDica(); }
+      });
+      dicaProxima.addEventListener("click", () => {
+        if (dicaAtual < DICAS.length - 1) { dicaAtual++; renderDica(); }
+      });
+      document.addEventListener("keydown", (evento) => {
+        if (fundoDicas.hidden) return;
+        if (evento.key === "Escape") { evento.preventDefault(); fecharDicas(); }
+        else if (evento.key === "ArrowLeft" && !dicaAnterior.disabled) { dicaAtual--; renderDica(); }
+        else if (evento.key === "ArrowRight" && !dicaProxima.disabled) { dicaAtual++; renderDica(); }
+      });
+
+      // 2. Admin ganha o atalho para o painel de edicao.
+      const { data: perfil } = await supabase
+        .from("membros")
+        .select("admin")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (perfil?.admin) document.getElementById("linkAdmin").hidden = false;
+
+      supabase
+        .from("membros")
+        .update({ ultimo_acesso: new Date().toISOString() })
+        .eq("id", user.id)
+        .then(() => {}, () => {});
+
+      // Projeto no plano free hiberna: a primeira chamada depois de um tempo
+      // parado pode voltar 5xx. Vale insistir antes de desistir.
+      async function insistir(acao, tentativas = 3) {
+        let ultimoErro;
+        for (let i = 0; i < tentativas; i++) {
+          try {
+            return await acao();
+          } catch (e) {
+            ultimoErro = e;
+            await new Promise((r) => setTimeout(r, 800 * (i + 1)));
+          }
+        }
+        throw ultimoErro;
+      }
+
+      // 3. Busca fornecedores e categorias. A RLS ja limita fornecedores aos
+      //    ativos e a quem e membro; categorias e so leitura de nome/ordem.
+      // As duas ficam em tentativas separadas: se categorias falhar, a tela
+      // nao pode virar uma tela de "compra nao liberada" por causa de um
+      // problema que nao tem nada a ver com o acesso do comprador -
+      // nomeExibido() e o sort ja sabem lidar com categoriasInfo vazio.
+      let fornecedores = [];
+      let categoriasInfo = [];
+      try {
+        fornecedores = await insistir(async () => {
+          const resp = await supabase
+            .from("fornecedores")
+            .select("nome, categoria, telefone, instagram, cidade, estado, observacoes")
+            // Explicito de proposito: a RLS ja esconde os inativos do comprador,
+            // mas o admin enxerga tudo - e aqui a tela e a do comprador.
+            .eq("ativo", true)
+            .order("categoria", { ascending: true, nullsFirst: false })
+            .order("nome", { ascending: true });
+          if (resp.error) throw resp.error;
+          return resp.data ?? [];
+        });
+      } catch (e) {
+        falhar(
+          "Sua conta existe, mas não consta como compra liberada. " +
+          "Se você já pagou, fale com a gente que liberamos na hora."
+        );
+        throw e;
+      }
+
+      try {
+        categoriasInfo = await insistir(async () => {
+          const resp = await supabase.from("categorias").select("chave, nome, ordem").order("ordem", { ascending: true });
+          if (resp.error) throw resp.error;
+          return resp.data ?? [];
+        });
+      } catch (e) {
+        // Nao fatal: sem categoriasInfo a grade cai para nome bruto e ordem
+        // alfabetica, mas a lista continua utilizavel.
+        console.error("falha ao carregar categorias:", e);
+      }
+
+      let categoriaAtiva = "";
+      // Categoria virtual: os contatos marcados com coracao pelo comprador.
+      const FAVORITOS = "__favoritos";
+
+      // Favoritos ficam so neste navegador - e conveniencia, nao dado da
+      // conta. try/catch porque o storage pode estar bloqueado (aba anonima).
+      const CHAVE_FAV = "onconceito:favoritos:" + user.id;
+      const favoritos = new Set();
+      try { for (const k of JSON.parse(localStorage.getItem(CHAVE_FAV) ?? "[]")) favoritos.add(k); } catch {}
+      function chaveDe(f) { return (f.nome ?? "") + "|" + (f.telefone ?? ""); }
+      function salvarFavoritos() {
+        try { localStorage.setItem(CHAVE_FAV, JSON.stringify([...favoritos])); } catch {}
+      }
+
+      // Quem ja foi chamado no WhatsApp (e quando): ajuda o lojista a lembrar
+      // com quem ja falou. Tambem so neste navegador.
+      const CHAVE_CHAMADOS = "onconceito:chamados:" + user.id;
+      let chamados = {};
+      try { chamados = JSON.parse(localStorage.getItem(CHAVE_CHAMADOS) ?? "{}") ?? {}; } catch {}
+      function registrarChamado(f) {
+        chamados[chaveDe(f)] = new Date().toISOString();
+        try { localStorage.setItem(CHAVE_CHAMADOS, JSON.stringify(chamados)); } catch {}
+      }
+      function textoChamado(f) {
+        const quando = chamados[chaveDe(f)];
+        if (!quando) return "";
+        const d = new Date(quando);
+        const hoje = new Date();
+        const ontem = new Date(hoje); ontem.setDate(hoje.getDate() - 1);
+        const mesmoDia = (a, b) => a.toDateString() === b.toDateString();
+        if (mesmoDia(d, hoje)) return "Você chamou hoje";
+        if (mesmoDia(d, ontem)) return "Você chamou ontem";
+        return "Você chamou em " + d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+      }
+
+      // Fantin Sites (quem fez a plataforma) ganha destaque proprio. Confere
+      // por nome ou @, para continuar valendo se um dos dois mudar no admin.
+      function ehFantin(f) {
+        const nome = normalizar(f.nome).replace(/\s+/g, " ").trim();
+        const insta = normalizar(f.instagram).replace(/^@/, "").trim();
+        return nome === "fantin sites" || insta === "fantinsi";
+      }
+
+      function naAbaBonus() {
+        return !campoBusca.value.trim() && ehBonus(categoriaAtiva);
+      }
+
+      const toast = document.getElementById("toast");
+      let toastTimer;
+      function avisar(texto) {
+        toast.querySelector("span").textContent = texto;
+        toast.classList.add("visivel");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("visivel"), 1800);
+      }
+
+      // Cor do avatar derivada do nome: sempre a mesma para o mesmo contato,
+      // e a grade deixa de ser uma fileira de quadrados cinza iguais.
+      function matiz(texto) {
+        let h = 0;
+        for (const c of texto ?? "") h = (h * 31 + c.codePointAt(0)) % 360;
+        return h;
+      }
+
+      // Marca na tela os trechos que bateram com a busca. Compara no texto
+      // normalizado (sem acento), mas pinta o texto original.
+      function escreverComDestaque(el, texto, termos) {
+        texto = texto ?? "";
+        if (!termos.length) { el.textContent = texto; return; }
+        let norm = "";
+        const origem = [];
+        for (let i = 0; i < texto.length; i++) {
+          const n = normalizar(texto[i]);
+          for (const c of n) { norm += c; origem.push(i); }
+        }
+        const marcado = new Array(texto.length).fill(false);
+        for (const t of termos) {
+          let pos = norm.indexOf(t);
+          while (t && pos !== -1) {
+            for (let k = pos; k < pos + t.length; k++) marcado[origem[k]] = true;
+            pos = norm.indexOf(t, pos + t.length);
+          }
+        }
+        let i = 0;
+        while (i < texto.length) {
+          let j = i;
+          while (j < texto.length && marcado[j] === marcado[i]) j++;
+          const pedaco = texto.slice(i, j);
+          if (marcado[i]) {
+            const m = document.createElement("mark");
+            m.textContent = pedaco;
+            el.appendChild(m);
+          } else {
+            el.append(pedaco);
+          }
+          i = j;
+        }
+      }
+
+      // Só dígitos: o link do WhatsApp não aceita máscara.
+      function linkWhatsapp(telefone) {
+        const numero = (telefone ?? "").replace(/\D/g, "");
+        if (numero.length < 10) return null;
+        return "https://wa.me/" + (numero.length <= 11 ? "55" + numero : numero);
+      }
+
+      // Chave -> {nome, ordem} vinda do painel do admin. O rotulo mostrado
+      // pode ter sido renomeado ali; a chave (normalizar do nome original)
+      // e o que liga essa linha ao texto bruto salvo em fornecedores.categoria
+      // e ao desenho do icone, que nao muda com o renome.
+      const infoPorChave = new Map(categoriasInfo.map((c) => [c.chave, c]));
+      // Nome exibido: o do admin quando existe; senao o texto bruto mesmo -
+      // caso de categoria digitada direto no fornecedor antes de sincronizar.
+      function nomeExibido(categoriaBruta) {
+        return infoPorChave.get(normalizar(categoriaBruta))?.nome ?? categoriaBruta;
+      }
+
+      function montarCategorias() {
+        const porCategoria = new Map();
+        for (const f of fornecedores) {
+          if (!f.categoria) continue;
+          porCategoria.set(f.categoria, (porCategoria.get(f.categoria) ?? 0) + 1);
+        }
+        if (porCategoria.size === 0) return;
+        categorias.replaceChildren();
+
+        document.getElementById("heroContatos").textContent = fornecedores.filter((f) => f.categoria).length;
+        document.getElementById("heroCategorias").textContent = porCategoria.size;
+        document.getElementById("heroNumeros").hidden = false;
+
+        // Ordem definida no admin, com o bonus sempre por ultimo - isso nao
+        // depende dos dados estarem em dia: mesmo que uma categoria fique
+        // sem linha em `categorias` (raro, ainda nao sincronizada) ou com a
+        // chave desatualizada, o bonus nunca fica no meio da grade.
+        const ordenadas = [...porCategoria.keys()].sort((a, b) => {
+          if (ehBonus(a) !== ehBonus(b)) return ehBonus(a) ? 1 : -1;
+          const infoA = infoPorChave.get(normalizar(a));
+          const infoB = infoPorChave.get(normalizar(b));
+          if (infoA && infoB) return infoA.ordem - infoB.ordem;
+          if (infoA !== infoB) return infoA ? -1 : 1;
+          return a.localeCompare(b, "pt-BR");
+        });
+
+        for (const categoriaBruta of ordenadas) {
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = "tile" + (ehBonus(categoriaBruta) ? " bonus" : "");
+
+          const icone = document.createElement("span");
+          icone.className = "icone";
+          icone.appendChild(montarIcone(categoriaBruta));
+
+          const rotulo = document.createElement("span");
+          rotulo.className = "nome";
+          const nome = nomeExibido(categoriaBruta);
+          // Espaço de largura zero depois da barra: dá ao navegador um ponto
+          // de quebra legal, senão "Camisas/Bermudas" partia no meio.
+          rotulo.textContent = nome.split("/").join("/\u200B");
+
+          const seta = document.createElement("i");
+          seta.className = "seta fa-solid fa-arrow-right";
+
+          const qtd = document.createElement("span");
+          qtd.className = "qtd";
+          const total = porCategoria.get(categoriaBruta);
+          qtd.textContent = total === 1 ? "1 contato" : `${total} contatos`;
+
+          // Nome e quantidade num bloco so: o tile de bonus deita o layout
+          // em linha, e sem o bloco os dois ficariam lado a lado.
+          const texto = document.createElement("span");
+          texto.className = "texto";
+          texto.append(rotulo, qtd);
+
+          // Numero de ordem (01, 02...): so enfeite, por isso fora do leitor
+          // de tela. O card de bonus esconde por CSS.
+          const indice = document.createElement("span");
+          indice.className = "indice";
+          indice.setAttribute("aria-hidden", "true");
+          indice.textContent = String(ordenadas.indexOf(categoriaBruta) + 1).padStart(2, "0");
+
+          tile.append(indice, icone, seta, texto);
+          tile.addEventListener("click", () => irPara(categoriaBruta));
+          categorias.appendChild(tile);
+        }
+
+        // Favoritos abrem a grade quando existem: e o atalho de quem volta
+        // sempre aos mesmos fornecedores.
+        const totalFav = fornecedores.filter((f) => favoritos.has(chaveDe(f))).length;
+        if (totalFav > 0) {
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = "tile favoritos";
+          tile.innerHTML =
+            '<span class="indice" aria-hidden="true">♥</span>' +
+            '<span class="icone"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>' +
+            '<i class="seta fa-solid fa-arrow-right"></i>' +
+            '<span class="texto"><span class="nome">Meus favoritos</span><span class="qtd"></span></span>';
+          tile.querySelector(".qtd").textContent = totalFav === 1 ? "1 contato" : `${totalFav} contatos`;
+          tile.addEventListener("click", () => irPara(FAVORITOS));
+          categorias.prepend(tile);
+        }
+
+        montarChips(ordenadas, porCategoria, totalFav);
+      }
+
+      // Chips no topo da vista de contatos: trocar de categoria direto.
+      const chips = document.getElementById("chips");
+      function montarChips(ordenadas, porCategoria, totalFav) {
+        chips.replaceChildren();
+        const criar = (valor, rotulo, total, extra) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip" + (extra ? " " + extra : "");
+          b.dataset.valor = valor;
+          if (extra === "fav") {
+            const i = document.createElement("i");
+            i.className = "fa-solid fa-heart";
+            i.setAttribute("aria-hidden", "true");
+            b.appendChild(i);
+          }
+          b.append(rotulo);
+          if (total != null) {
+            const n = document.createElement("b");
+            n.textContent = total;
+            b.appendChild(n);
+          }
+          b.addEventListener("click", () => irPara(valor));
+          chips.appendChild(b);
+        };
+        criar("", "Todas", null);
+        if (totalFav > 0) criar(FAVORITOS, "Favoritos", totalFav, "fav");
+        for (const c of ordenadas) criar(c, nomeExibido(c), porCategoria.get(c));
+      }
+
+      // Navegacao pelo hash: o botao voltar do celular volta para a grade
+      // em vez de sair da pagina, e o link de uma categoria pode ser salvo.
+      function irPara(categoria) {
+        const novo = categoria ? "#" + encodeURIComponent(categoria) : "";
+        if (location.hash !== novo) {
+          history.pushState(null, "", novo || location.pathname + location.search);
+        }
+        aplicarCategoria(categoria);
+      }
+      // Ao voltar para a grade, devolve a pessoa ao ponto onde estava, em
+      // vez de jogar para o topo e obrigar a rolar de novo ate os bonus.
+      let posicaoGrade = 0;
+      function aplicarCategoria(categoria) {
+        const estavaNaGrade = !categoriaAtiva && !campoBusca.value.trim();
+        if (estavaNaGrade && categoria) posicaoGrade = window.scrollY;
+        categoriaAtiva = categoria;
+        campoBusca.value = "";
+        render();
+        window.scrollTo({ top: categoria ? 0 : posicaoGrade });
+      }
+      function categoriaDoHash() {
+        let c = "";
+        try { c = decodeURIComponent(location.hash.slice(1)); } catch {}
+        if (c === FAVORITOS || fornecedores.some((f) => f.categoria === c)) return c;
+        return "";
+      }
+      window.addEventListener("popstate", () => aplicarCategoria(categoriaDoHash()));
+
+      function voltarParaCategorias() {
+        irPara("");
+      }
+
+      // Monta por DOM, nunca por innerHTML: o conteudo vem do banco e nao
+      // pode virar HTML executavel dentro da pagina.
+      function montarCard(f, termos = []) {
+        const card = document.createElement("article");
+        // Destaque so na aba de Contatos Bonus; na busca e nos favoritos o
+        // card aparece igual aos outros.
+        const fantin = ehFantin(f) && naAbaBonus();
+        card.className = "card" + (fantin ? " destaque" : "");
+
+        if (fantin) {
+          const selo = document.createElement("span");
+          selo.className = "selo-destaque";
+          selo.innerHTML = '<i class="fa-solid fa-code" aria-hidden="true"></i> Criou esta plataforma';
+          card.appendChild(selo);
+        }
+
+        if (f.categoria) {
+          const cat = document.createElement("span");
+          cat.className = "categoria";
+          cat.textContent = nomeExibido(f.categoria);
+          card.appendChild(cat);
+        }
+
+        const topo = document.createElement("div");
+        topo.className = "topo-card";
+
+        const inicial = document.createElement("span");
+        inicial.className = "inicial";
+        // Ignora o que nao for letra ou numero: nome como "2E" fica "2",
+        // e um nome comecando com simbolo nao vira um quadrado vazio.
+        inicial.textContent = ((f.nome ?? "").match(/[\p{L}\p{N}]/u) ?? ["?"])[0];
+        inicial.setAttribute("aria-hidden", "true");
+        inicial.style.setProperty("--matiz", matiz(f.nome));
+
+        const dados = document.createElement("div");
+        dados.className = "dados";
+
+        const titulo = document.createElement("h2");
+        escreverComDestaque(titulo, f.nome, termos);
+        dados.appendChild(titulo);
+
+        // Telefone visivel como texto: o botao e a acao, mas o numero ainda
+        // precisa dar para ler e copiar sem sair da pagina.
+        const perfil = f.instagram ? f.instagram.replace(/^@/, "").trim() : "";
+        if (f.telefone) {
+          // Botao: um toque copia o numero (para salvar na agenda).
+          const meta = document.createElement("button");
+          meta.type = "button";
+          meta.className = "meta";
+          meta.title = "Copiar telefone";
+          // So digitos (como o admin salva) ganham mascara: (27) 99286-4820.
+          const so = f.telefone.trim();
+          const formatado = /^\d{10,11}$/.test(so)
+            ? `(${so.slice(0, 2)}) ${so.slice(2, so.length - 4)}-${so.slice(-4)}`
+            : f.telefone;
+          const iconeCopiar = document.createElement("i");
+          iconeCopiar.className = "fa-regular fa-copy";
+          iconeCopiar.setAttribute("aria-hidden", "true");
+          meta.append(formatado, iconeCopiar);
+          meta.setAttribute("aria-label", "Copiar telefone " + formatado);
+          meta.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(formatado);
+              avisar("Telefone copiado");
+            } catch {
+              avisar(formatado);
+            }
+          });
+          dados.appendChild(meta);
+        }
+
+        // O @ aparece como texto; a acao fica no botao ao lado do WhatsApp.
+        if (perfil) {
+          const arroba = document.createElement("p");
+          arroba.className = "insta-link";
+          const icone = document.createElement("i");
+          icone.className = "fa-brands fa-instagram";
+          icone.setAttribute("aria-hidden", "true");
+          arroba.append(icone, "@" + perfil);
+          dados.appendChild(arroba);
+        }
+
+        const acoes = document.createElement("div");
+        acoes.className = "acoes-card";
+
+        const fav = document.createElement("button");
+        fav.type = "button";
+        fav.className = "favoritar";
+        const pintarFav = () => {
+          const ligado = favoritos.has(chaveDe(f));
+          fav.classList.toggle("ligado", ligado);
+          fav.innerHTML = ligado
+            ? '<i class="fa-solid fa-heart" aria-hidden="true"></i>'
+            : '<i class="fa-regular fa-heart" aria-hidden="true"></i>';
+          fav.setAttribute("aria-pressed", String(ligado));
+          fav.setAttribute("aria-label", (ligado ? "Remover dos favoritos: " : "Favoritar ") + f.nome);
+          fav.title = ligado ? "Remover dos favoritos" : "Favoritar";
+        };
+        pintarFav();
+        fav.addEventListener("click", () => {
+          const k = chaveDe(f);
+          if (favoritos.has(k)) favoritos.delete(k); else favoritos.add(k);
+          salvarFavoritos();
+          pintarFav();
+          avisar(favoritos.has(k) ? "Adicionado aos favoritos" : "Removido dos favoritos");
+          montarCategorias();
+          atualizarChips();
+          // Na vista de favoritos, desmarcar tira o card da lista.
+          if (categoriaAtiva === FAVORITOS && !favoritos.has(k)) render();
+        });
+        acoes.appendChild(fav);
+
+        if (perfil) {
+          const ig = document.createElement("a");
+          ig.className = "insta";
+          ig.href = "https://instagram.com/" + encodeURIComponent(perfil);
+          ig.target = "_blank";
+          ig.rel = "noopener";
+          ig.setAttribute("aria-label", "Abrir o Instagram de " + f.nome);
+          ig.title = "Abrir no Instagram";
+          const iconeIg = document.createElement("i");
+          iconeIg.className = "fa-brands fa-instagram";
+          iconeIg.setAttribute("aria-hidden", "true");
+          ig.appendChild(iconeIg);
+          acoes.appendChild(ig);
+        }
+
+        const zap = linkWhatsapp(f.telefone);
+        if (zap) {
+          const a = document.createElement("a");
+          a.className = "zap";
+          a.href = zap;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.setAttribute("aria-label", "Chamar " + f.nome + " no WhatsApp");
+          a.title = "Chamar no WhatsApp";
+          const icone = document.createElement("i");
+          icone.className = "fa-brands fa-whatsapp";
+          icone.setAttribute("aria-hidden", "true");
+          a.appendChild(icone);
+          a.addEventListener("click", () => {
+            registrarChamado(f);
+            pintarChamado();
+          });
+          acoes.appendChild(a);
+        }
+
+        const chamado = document.createElement("p");
+        chamado.className = "chamado";
+        const pintarChamado = () => {
+          const t = textoChamado(f);
+          chamado.hidden = !t;
+          chamado.replaceChildren();
+          if (!t) return;
+          const i = document.createElement("i");
+          i.className = "fa-solid fa-check-double";
+          i.setAttribute("aria-hidden", "true");
+          chamado.append(i, t);
+        };
+        pintarChamado();
+        dados.appendChild(chamado);
+
+        topo.append(inicial, dados);
+        if (acoes.children.length > 0) topo.appendChild(acoes);
+        card.appendChild(topo);
+
+        const lugar = [f.cidade, f.estado].filter(Boolean).join(" - ");
+        if (lugar) {
+          const local = document.createElement("p");
+          local.className = "local";
+          local.textContent = lugar;
+          card.appendChild(local);
+        }
+
+        if (f.observacoes) {
+          const obs = document.createElement("p");
+          obs.className = "obs";
+          obs.textContent = f.observacoes;
+          card.appendChild(obs);
+        }
+
+        return card;
+      }
+
+      const caixaBusca = document.getElementById("caixaBusca");
+      const limparBusca = document.getElementById("limparBusca");
+
+      function atualizarChips() {
+        const buscando = campoBusca.value.trim().length > 0;
+        chips.hidden = !categoriaAtiva && !buscando;
+        for (const c of chips.children) {
+          const ativo = !buscando && c.dataset.valor === categoriaAtiva;
+          c.classList.toggle("ativo", ativo);
+          c.setAttribute("aria-current", ativo ? "true" : "false");
+        }
+        const ativo = chips.querySelector(".chip.ativo");
+        if (ativo) ativo.scrollIntoView({ block: "nearest", inline: "center" });
+      }
+
+      function render() {
+        const termo = normalizar(campoBusca.value.trim());
+        const buscando = termo.length > 0;
+        const termos = termo.split(/\s+/).filter(Boolean);
+
+        // Dentro de uma categoria o cabecalho grande so empurra os contatos
+        // para baixo da dobra.
+        document.getElementById("hero").hidden = !!categoriaAtiva;
+        limparBusca.hidden = !buscando;
+        caixaBusca.classList.toggle("tem-texto", buscando);
+        atualizarChips();
+
+        // Sem categoria escolhida e sem busca, mostra a grade de categorias.
+        if (!buscando && !categoriaAtiva) {
+          vistaContatos.hidden = true;
+          vistaCategorias.hidden = false;
+          return;
+        }
+
+        vistaCategorias.hidden = true;
+        vistaContatos.hidden = false;
+
+        // A busca atravessa todas as categorias; a categoria escolhida só
+        // vale enquanto não houver termo digitado.
+        const visiveis = fornecedores.filter((f) => {
+          if (!buscando && categoriaAtiva === FAVORITOS) return favoritos.has(chaveDe(f));
+          if (!buscando && categoriaAtiva && f.categoria !== categoriaAtiva) return false;
+          if (!buscando) return true;
+          const alvo = normalizar(
+            [f.nome, nomeExibido(f.categoria), f.categoria, f.cidade, f.estado, f.observacoes, f.instagram, f.telefone].join(" ")
+          );
+          return termos.every((parte) => alvo.includes(parte));
+        });
+        // Fantin Sites no topo da aba de bonus; favoritos logo depois
+        // (sort estavel: o resto mantem a ordem alfabetica do banco).
+        const bonus = naAbaBonus();
+        const peso = (f) => (bonus && ehFantin(f) ? 0 : favoritos.has(chaveDe(f)) ? 1 : 2);
+        visiveis.sort((a, b) => peso(a) - peso(b));
+
+        tituloVista.textContent = buscando
+          ? `Resultados para “${campoBusca.value.trim()}”`
+          : categoriaAtiva === FAVORITOS ? "Meus favoritos" : nomeExibido(categoriaAtiva);
+        grade.classList.toggle("sem-rotulo", !buscando && categoriaAtiva !== FAVORITOS);
+        grade.classList.toggle("buscando", buscando);
+        // Contatos bonus: poucos e com descricao, entao cada card ocupa a
+        // largura toda em vez de ficar espremido numa coluna de 250px.
+        grade.classList.toggle("larga", !buscando && ehBonus(categoriaAtiva));
+
+        contagem.hidden = false;
+        contagem.textContent =
+          visiveis.length === 1 ? "1 contato" : `${visiveis.length} contatos`;
+
+        grade.replaceChildren();
+
+        if (visiveis.length === 0) {
+          const vazio = document.createElement("div");
+          vazio.className = "vazio";
+          // Mensagem conforme o motivo: busca sem resultado ou favoritos vazios.
+          const semFavoritos = !buscando && categoriaAtiva === FAVORITOS;
+          const icone = document.createElement("i");
+          icone.className = semFavoritos ? "fa-regular fa-heart" : "fa-solid fa-magnifying-glass";
+          icone.setAttribute("aria-hidden", "true");
+          const txt = document.createElement("p");
+          txt.textContent = semFavoritos
+            ? "Você ainda não tem favoritos. Toque no coração de um contato para guardá-lo aqui."
+            : "Nenhum fornecedor encontrado. Tente outra palavra ou o nome da categoria.";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-linha";
+          btn.textContent = semFavoritos ? "Ver categorias" : "Limpar busca";
+          btn.addEventListener("click", () => {
+            if (semFavoritos) { voltarParaCategorias(); return; }
+            campoBusca.value = ""; render(); campoBusca.focus();
+          });
+          vazio.append(icone, txt, btn);
+          grade.appendChild(vazio);
+          return;
+        }
+
+        for (const f of visiveis) grade.appendChild(montarCard(f, buscando ? termos : []));
+      }
+
+      if (fornecedores.length === 0) {
+        estado.querySelector("i").className = "fa-solid fa-clock";
+        estadoTexto.textContent = "A lista está sendo atualizada. Volte em instantes.";
+      } else {
+        estado.hidden = true;
+        painel.hidden = false;
+        montarCategorias();
+        categoriaAtiva = categoriaDoHash();
+        render();
+        campoBusca.addEventListener("input", render);
+        // Enter fecha o teclado do celular para os resultados aparecerem.
+        campoBusca.addEventListener("keydown", (evento) => {
+          if (evento.key === "Enter") campoBusca.blur();
+        });
+
+        // Botao de voltar ao topo, so depois de rolar bastante.
+        const topoBtn = document.getElementById("voltarTopo");
+        const mostrarTopo = () => topoBtn.classList.toggle("visivel", window.scrollY > 700);
+        window.addEventListener("scroll", mostrarTopo, { passive: true });
+        topoBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        document.getElementById("voltar").addEventListener("click", voltarParaCategorias);
+        limparBusca.addEventListener("click", () => {
+          campoBusca.value = "";
+          render();
+          campoBusca.focus();
+        });
+
+        // Atalhos: "/" foca a busca; Esc limpa a busca ou volta para a grade.
+        document.addEventListener("keydown", (evento) => {
+          if (evento.defaultPrevented || !fundoAviso.hidden || !fundoDicas.hidden) return;
+          const digitando = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "");
+          if (evento.key === "/" && !digitando) {
+            evento.preventDefault();
+            campoBusca.focus();
+            campoBusca.select();
+          } else if (evento.key === "Escape") {
+            if (campoBusca.value) { campoBusca.value = ""; render(); }
+            else if (categoriaAtiva) { campoBusca.blur(); voltarParaCategorias(); }
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

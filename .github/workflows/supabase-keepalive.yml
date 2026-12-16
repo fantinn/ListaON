@@ -1,0 +1,90 @@
+# Mantem o projeto do Supabase acordado e avisa quando ele cai.
+#
+# No plano gratuito, projeto sem atividade por cerca de 7 dias e pausado. E
+# projeto pausado nao recebe o postback da PerfectPay: a venda e aprovada, a
+# compra nao e gravada e o comprador nao consegue liberar o acesso.
+#
+# O alarme e uma issue: o GitHub avisa o dono do repositorio por e-mail.
+
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+    inputs:
+      simular_falha:
+        description: "Fingir que o Supabase caiu, para testar o alarme"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  acordar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checar o Supabase
+        id: checar
+        env:
+          SIMULAR: ${{ inputs.simular_falha }}
+        run: |
+          falhou() { echo "motivo=$1" >> "$GITHUB_OUTPUT"; echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0; }
+
+          [ "$SIMULAR" = "true" ] && falhou "simulado"
+
+          url=$(sed -n 's/^const URL_PRODUCAO = "\([^"]*\)".*/\1/p' supabase-config.js)
+          chave=$(sed -n 's/^const CHAVE_PRODUCAO = "\([^"]*\)".*/\1/p' supabase-config.js)
+          if [ -z "$url" ] || [ -z "$chave" ]; then
+            echo "supabase-config.js ainda nao foi preenchido: nada para checar."
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Visitante sem login nao tem permissao em tabela nenhuma, entao o
+          # normal aqui e o Postgres recusar com 42501. A recusa vem do banco,
+          # o que prova que ele esta de pe. Um 200 tambem serve.
+          rest=$(curl -s -o /tmp/corpo -w "%{http_code}" --max-time 30 \
+            "$url/rest/v1/categorias?select=*&limit=1" -H "apikey: $chave" || true)
+          auth=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 \
+            "$url/auth/v1/health" -H "apikey: $chave" || true)
+          echo "banco: $rest  login: $auth"
+
+          if [ "$auth" = "200" ] && { [ "$rest" = "200" ] || grep -q '"42501"' /tmp/corpo; }; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            falhou "banco $rest / login $auth"
+          fi
+
+      # O GitHub desliga agendamentos em repositorio parado ha 60 dias.
+      - name: Renovar a atividade do repositorio
+        if: always()
+        run: |
+          dias=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+          if [ "$dias" -lt 50 ]; then echo "ultimo commit ha $dias dias, nada a fazer"; exit 0; fi
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/ultima-checagem.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/ultima-checagem.txt
+          git commit -m "keep-alive: marca de atividade"
+          git push
+
+      - name: Abrir issue de alerta
+        if: steps.checar.outputs.ok != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOTIVO: ${{ steps.checar.outputs.motivo }}
+        run: |
+          gh label create keep-alive --color B60205 --description "Supabase fora do ar" 2>/dev/null || true
+          if [ -n "$(gh issue list --state open --label keep-alive --json number --jq '.[0].number')" ]; then
+            echo "Ja existe uma issue aberta para esta queda."
+          else
+            gh issue create --label keep-alive \
+              --title "Supabase nao respondeu: login e vendas parados" \
+              --body "Resposta: $MOTIVO. O mais provavel e o projeto ter sido pausado no plano gratuito: abra o painel do Supabase e clique em Restore. Depois feche esta issue. Execucao: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
+          exit 1

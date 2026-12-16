@@ -1,0 +1,13 @@
+# As duas primeiras sao chamadas por quem nao tem conta (PerfectPay e o
+# comprador que ainda vai se ativar); cada uma faz a propria autenticacao.
+[functions.perfectpay]
+verify_jwt = false
+
+[functions.ativar]
+verify_jwt = false
+
+[functions.criar-membro]
+verify_jwt = true
+
+[functions.gerenciar-membros]
+verify_jwt = true
