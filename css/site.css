@@ -132,24 +132,19 @@ h2 mark { background: none; color: inherit; }
 .passos h3::before { content: counter(passo) ". "; color: var(--laranja); }
 .passos p { margin-top: 10px; color: var(--suave); }
 
-/* --- Oferta ---------------------------------------------------------------------------- */
+/* --- Oferta ------------------------------------------------------------------- */
 
-.oferta { background: #171614; color: var(--branco); padding: 0 var(--borda) var(--vao); overflow: hidden; }
-.etiqueta { width: min(100%, 560px); margin: 0 auto; transform-origin: 50% 0; }
-.fio { display: block; width: 4px; height: 126px; margin: 0 auto -62px; background: #8d877f; position: relative; z-index: 1; }
-.etiqueta-papel { position: relative; padding: 108px clamp(24px, 6vw, 50px) 36px; background: #f1f0ee; color: var(--preto); clip-path: polygon(22% 0, 78% 0, 100% 92px, 100% 100%, 0 100%, 0 92px); }
-.etiqueta-papel::before { content: ""; position: absolute; top: 32px; left: 50%; translate: -50% 0; width: 46px; height: 46px; border-radius: 50%; border: 9px solid var(--preto); background: #171614; }
-.etiqueta h2 { font-size: clamp(2.2rem, 6vw, 3rem); text-align: center; }
-.preco { display: flex; justify-content: center; margin-top: 16px; font: 900 clamp(6rem, 24vw, 9.5rem)/0.82 var(--display);  letter-spacing: -0.02em; }
-.preco small { font-size: 0.26em; margin: 0.2em 0.2em 0 0; letter-spacing: 0; }
-.parcelas { margin-top: 30px; text-align: center; font-weight: 600; text-wrap: balance; }
-.etiqueta ul { margin: 28px 0; }
-.etiqueta li { padding: 12px 0 12px 34px; border-top: 1px solid #cfccc7; position: relative; font-weight: 600; }
-.etiqueta li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 15px; height: 15px; background: var(--laranja); clip-path: polygon(0 0, 100% 100%, 0 100%); }
-.garantia { margin-top: 16px; font-size: 0.92rem; text-align: center; color: #5b5650; }
-
-.etiqueta.chegou { animation: balanca 1.6s ease-out; }
-@keyframes balanca { 0% { rotate: -5deg; } 30% { rotate: 3deg; } 55% { rotate: -1.6deg; } 78% { rotate: 0.7deg; } 100% { rotate: 0deg; } }
+.oferta { padding: clamp(40px, 5vw, 64px) var(--borda); background: #171614; }
+.cartao { display: grid; grid-template-columns: 1fr 1.15fr; max-width: 940px; margin: 0 auto; border-radius: 12px; background: #f1f0ee; color: var(--preto); overflow: hidden; }
+.cartao-preco { padding: 32px 34px; }
+.cartao h2 { font-size: 1.7rem; }
+.preco { display: flex; margin-top: 12px; font: 900 6.2rem/0.85 var(--display); letter-spacing: -0.02em; }
+.preco small { margin: 0.2em 0.25em 0 0; font-size: 0.28em; letter-spacing: 0; }
+.parcelas { margin: 12px 0 20px; font-weight: 600; }
+.cartao .btn-g { padding: 17px; }
+.cartao ul { display: grid; align-content: center; gap: 12px; padding: 28px 34px; background: #e3e1de; font-size: 0.98rem; font-weight: 600; line-height: 1.4; }
+.cartao li { position: relative; padding-left: 26px; }
+.cartao li::before { content: ""; position: absolute; left: 1px; top: 0.35em; width: 13px; height: 7px; border: solid #c24f00; border-width: 0 0 3px 3px; rotate: -45deg; }
 
 /* --- Loja ------------------------------------------------------------------------- */
 
@@ -191,6 +186,10 @@ h2 mark { background: none; color: inherit; }
   .hero-preco { order: -1; width: 100%; grid-template-columns: auto 1fr; align-items: baseline; gap: 12px; }
   .hero-nota { margin-top: 14px; font-size: 0.88rem; }
   .vitrine { --u: min(1.82vw, 12px); justify-self: center; }
+  .cartao { grid-template-columns: 1fr; }
+  .cartao-preco { padding: 24px 22px; }
+  .preco { font-size: 5rem; }
+  .cartao ul { padding: 20px 22px; gap: 9px; font-size: 0.92rem; }
   .pecas { grid-template-columns: 1fr 1fr; gap: 8px; margin: 24px 0; }
   .pecas li { padding: 15px; }
   .pecas h3 { font-size: 1.35rem; }
