@@ -19,80 +19,6 @@
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- Pecas desenhadas, usadas no hero e na arara. Gancho sempre em (150, 8). -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <defs>
-        <symbol id="simbolo" viewBox="0 0 124 120">
-          <rect x="3" y="3" width="118" height="114" fill="none" stroke="var(--s-quadro, #ff7a0f)" stroke-width="5" />
-          <path d="M14 15v91h91z" fill="var(--s-quadro, #ff7a0f)" />
-          <path d="M25 81V51h7l14.5 18V51H54v30h-6.5L32.5 62.5V81z" fill="var(--s-n, #0d0d0d)" />
-          <circle cx="60" cy="50" r="5" fill="var(--s-anel, #fff)" />
-          <circle cx="91" cy="27" r="13" fill="none" stroke="var(--s-anel, #fff)" stroke-width="6" />
-        </symbol>
-
-        <g id="cabide" fill="none" stroke="var(--cabide, #0d0d0d)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M150 50V36c0-7 13-8 13-19a13 13 0 0 0-26 0" />
-          <path d="M150 48 92 76M150 48l58 28" />
-        </g>
-
-        <symbol id="p-camiseta" viewBox="0 0 300 360">
-          <use href="#cabide" />
-          <path fill="var(--pano)" d="M112 58c12 22 64 22 76 0l46 14 56 76-48 30-17-22c3 60 3 122 1 178-50 9-102 9-152 0-2-56-2-118 1-178l-17 22-48-30 56-76z" />
-          <path fill="none" stroke="var(--costura)" stroke-width="3" d="M105 60c13 31 77 31 90 0M75 156c1-22-1-42-6-60M225 156c-1-22 1-42 6-60M24 141l45 28M276 141l-45 28M76 325c49 8 99 8 148 0" />
-          <path fill="none" stroke="var(--costura)" stroke-width="2" opacity=".7" d="M96 300c8-40 6-80-6-110M206 310c-10-30-8-64 4-96M140 320c4-30 2-50-4-70" />
-        </symbol>
-
-        <symbol id="p-polo" viewBox="0 0 300 360">
-          <use href="#cabide" />
-          <path fill="var(--pano)" d="M114 60h72l44 16 44 74-42 22-14-20c3 58 3 112 1 168-46 8-92 8-138 0-2-56-2-110 1-168l-14 20-42-22 44-74z" />
-          <path fill="var(--detalhe)" d="M112 58 96 72l34 40 20-26 20 26 34-40-16-14-38 20z" />
-          <path fill="var(--detalhe)" d="m26 150 42 22 6-9-43-23zM274 150l-42 22-6-9 43-23z" />
-          <path fill="none" stroke="var(--costura)" stroke-width="3" d="M141 100v66h18v-66M82 152c1-20-1-38-5-52M218 152c-1-20 1-38 5-52M84 310c44 7 88 7 132 0" />
-          <g fill="var(--detalhe)"><circle cx="150" cy="118" r="3.5" /><circle cx="150" cy="136" r="3.5" /><circle cx="150" cy="154" r="3.5" /></g>
-        </symbol>
-
-        <symbol id="p-bermuda" viewBox="0 0 300 360">
-          <g fill="none" stroke="var(--cabide, #0d0d0d)" stroke-width="5" stroke-linecap="round"><path d="M150 50V36c0-7 13-8 13-19a13 13 0 0 0-26 0M82 50h136M92 50v22M208 50v22" /></g>
-          <path fill="var(--pano)" d="M76 68h148l28 214c-30 9-60 11-92 8l-10-112-10 112c-32 3-62 1-92-8z" />
-          <path fill="none" stroke="var(--costura)" stroke-width="3" d="M73 94h154M150 94v84M52 268c30 8 58 10 88 7M248 268c-30 8-58 10-88 7" />
-          <path fill="none" stroke="var(--costura)" stroke-width="3" d="M66 176h44v56H60zM234 176h-44v56h50zM62 192h48M238 192h-48" />
-          <path fill="none" stroke="var(--detalhe)" stroke-width="4" stroke-linecap="round" d="M142 84c-4 22-2 34-8 50M158 84c4 18 2 34 9 44" />
-        </symbol>
-
-        <symbol id="p-calca" viewBox="0 0 300 360">
-          <g fill="none" stroke="var(--cabide, #0d0d0d)" stroke-width="5" stroke-linecap="round"><path d="M150 44V34c0-6 13-7 13-17a13 13 0 0 0-26 0M92 44h116M100 44v18M200 44v18" /></g>
-          <path fill="var(--pano)" d="M88 58h124l18 290c-20 5-44 5-64 0l-16-186-16 186c-20 5-44 5-64 0z" />
-          <path fill="none" stroke="var(--costura)" stroke-width="3" d="M87 80h126M150 80v82M150 80c0 22 14 30 14 48M92 80c2 20 12 30 28 32M208 80c-2 20-12 30-28 32M73 334c20 5 42 5 62 0M227 334c-20 5-42 5-62 0" />
-          <path fill="none" stroke="var(--costura)" stroke-width="2" opacity=".7" d="M102 170c6 40 2 90-4 140M198 170c-6 40-2 90 4 140" />
-        </symbol>
-
-        <symbol id="p-moletom" viewBox="0 0 300 360">
-          <use href="#cabide" />
-          <path fill="var(--pano)" stroke="var(--contorno, none)" stroke-width="3" d="M104 70c-34 8-52 18-60 44L14 296l38 8 28-120v142c46 9 94 9 140 0V184l28 120 38-8-30-182c-8-26-26-36-60-44z" />
-          <path fill="var(--detalhe)" d="M102 72c4-22 24-34 48-34s44 12 48 34c-8 28-30 44-48 50-18-6-40-22-48-50z" />
-          <path fill="var(--fundo-capuz, #0d0d0d)" d="M120 74c4-14 16-20 30-20s26 6 30 20c-6 16-18 26-30 30-12-4-24-14-30-30z" />
-          <path fill="none" stroke="var(--costura)" stroke-width="3" d="M80 316c46 8 94 8 140 0M80 184V120M220 184V120M108 290l12-58h60l12 58zM18 282l38 8M282 282l-38 8" />
-          <path fill="none" stroke="var(--detalhe)" stroke-width="4" stroke-linecap="round" d="M136 112v48M164 112v42" />
-        </symbol>
-
-        <symbol id="p-tenis" viewBox="0 0 300 360">
-          <path fill="none" stroke="var(--detalhe)" stroke-width="5" stroke-linecap="round" d="M150 8c-14 70-34 120-30 186M150 8c10 80 16 130 2 198" />
-          <path fill="var(--pano)" d="M36 288v-78c0-14 10-22 24-20l40 4c8 18 22 28 40 32l62 14c40 8 62 20 66 48z" />
-          <path fill="var(--detalhe)" d="M34 286h236c4 0 6 3 6 7v9c0 12-8 20-20 20H56c-14 0-24-9-24-22v-8c0-4 0-6 2-6z" />
-          <path fill="var(--detalhe)" d="M70 280c22-34 60-36 106-28-34 2-62 10-82 28z" />
-          <path fill="none" stroke="var(--detalhe)" stroke-width="5" stroke-linecap="round" d="m116 214 22-18M134 224l20-20M154 230l16-20" />
-          <path fill="none" stroke="var(--costura)" stroke-width="3" d="M36 232c20 4 34 2 46-8M222 246c-10 10-14 22-14 40M36 303h238" />
-        </symbol>
-
-        <symbol id="p-bag" viewBox="0 0 300 360">
-          <path fill="none" stroke="var(--pano)" stroke-width="13" stroke-linejoin="round" d="M66 206 144 12h12l78 194" />
-          <path fill="none" stroke="var(--detalhe)" stroke-width="3" d="M66 206 144 12M234 206 156 12" />
-          <path fill="var(--pano)" d="M54 196h192c8 0 14 6 14 14v96c0 16-10 26-26 26H66c-16 0-26-10-26-26v-96c0-8 6-14 14-14z" />
-          <path fill="none" stroke="var(--costura)" stroke-width="3" d="M58 262h184v46c0 6-4 10-10 10H68c-6 0-10-4-10-10z" />
-          <path fill="none" stroke="var(--detalhe)" stroke-width="5" stroke-linecap="round" d="M60 222h180M78 222v20M76 276h148" />
-        </symbol>
-      </defs>
-    </svg>
 
     <header class="topo">
       <a class="marca" href="#topo" aria-label="O.N Conceito, início"><img src="img/logo.svg" width="104" height="34" alt="" /></a>
@@ -109,67 +35,70 @@
 
     <main id="conteudo">
       <section class="hero" id="topo">
+        <div class="hero-concreto" aria-hidden="true"></div>
         <div class="hero-texto">
-          <p class="selo"><img src="img/icone.svg" width="26" height="26" alt="" />Loja física na Serra - ES, 15,9 mil seguidores</p>
           <h1 class="titulo">
-            <span class="t1">Pare de pagar <mark>atravessador</mark></span>
-            <span class="t2">compre direto</span>
+            <span class="t1">Pare de pagar atravessador</span>
+            <span class="t2">Compre direto</span>
             <span class="t3">do fornecedor</span>
           </h1>
-          <p class="hero-sub">Os <strong>mesmos contatos que abastecem a O.N Conceito</strong>, com o WhatsApp de cada um, para você comprar no atacado.</p>
+          <p class="hero-sub">A lista com o WhatsApp dos fornecedores que abastecem a O.N Conceito, pronta para você comprar no atacado.</p>
           <div class="hero-compra">
-            <a class="btn btn-hero" data-comprar href="#oferta">Quero a lista completa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a>
+            <a class="btn btn-hero" data-comprar href="#oferta">Quero a lista completa</a>
             <p class="hero-preco"><b>R$ <span data-loja="preco">497</span></b><span>ou <span data-loja="parcelas">12x de R$ 48,73</span></span></p>
           </div>
-          <ul class="hero-garantias">
-            <li>Pagamento único</li>
-            <li>7 dias para reembolso</li>
-          </ul>
+          <p class="hero-nota">Pagamento único. Sete dias para pedir reembolso.</p>
         </div>
         <div class="vitrine" aria-hidden="true">
-          <div class="painel">
-            <div class="painel-barra"><i></i><i></i><i></i><span>Minha lista</span></div>
-            <div class="painel-pecas">
-              <div><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#141312;--costura:#3b3835"><use href="#p-camiseta" /><use href="#simbolo" x="122" y="128" width="56" height="54" /></svg><b>Camisetas</b></div>
-              <div><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#ff7a0f;--costura:#b94f00;--detalhe:#141312"><use href="#p-polo" /></svg><b>Polos</b></div>
-              <div><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#36332f;--costura:#15130f;--detalhe:#ff7a0f"><use href="#p-bermuda" /></svg><b>Bermudas</b></div>
-              <div><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#141312;--costura:#4a4641"><use href="#p-calca" /></svg><b>Calças</b></div>
-              <div><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#ff7a0f;--costura:#b94f00;--detalhe:#141312;--fundo-capuz:#3a1a00"><use href="#p-moletom" /></svg><b>Frio</b></div>
-              <div><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#141312;--costura:#57524c;--detalhe:#ff7a0f"><use href="#p-tenis" /></svg><b>Calçados</b></div>
+          <div class="bloco"></div>
+          <div class="riscos"></div>
+          <div class="note">
+            <div class="note-tela">
+              <div class="note-menu"><img src="img/logo.svg" width="92" height="30" alt="" /><b>Todas</b><span>Camisetas</span><span>Polos</span><span>Bermudas</span><span>Calças</span><span>Frio</span><span>Calçados</span><span>Acessórios</span></div>
+              <div class="note-lista">
+                <strong>Sua lista tá <mark>ON</mark></strong>
+                <div class="procura">Buscar nome, cidade ou @</div>
+                <p><i></i><b>Fornecedor 01</b><span>Camisetas</span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></p>
+                <p><i></i><b>Fornecedor 02</b><span>Polos</span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></p>
+                <p><i></i><b>Fornecedor 03</b><span>Bermudas</span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></p>
+                <p><i></i><b>Fornecedor 04</b><span>Calças</span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></p>
+                <p><i></i><b>Fornecedor 05</b><span>Calçados</span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></p>
+                <p><i></i><b>Fornecedor 06</b><span>Moletom</span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></p>
+              </div>
             </div>
+            <div class="note-base"></div>
           </div>
           <div class="aparelho">
             <div class="visor">
               <div class="visor-topo"><img src="img/logo.svg" width="86" height="28" alt="" /></div>
               <strong>Camisetas</strong>
-              <div class="procura">Buscar nome ou cidade</div>
-              <div class="filtros"><b>Camisetas</b><span>Polos</span><span>Bermudas</span><span>Calças</span></div>
-              <div class="contato"><i></i><span>Fornecedor 1<small>São Paulo - SP</small></span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></div>
-              <div class="contato"><i></i><span>Fornecedor 2<small>Goiânia - GO</small></span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></div>
-              <div class="contato"><i></i><span>Fornecedor 3<small>Vila Velha - ES</small></span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></div>
-              <div class="contato"><i></i><span>Fornecedor 4<small>Brusque - SC</small></span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></div>
-              <div class="contato"><i></i><span>Fornecedor 5<small>Fortaleza - CE</small></span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></div>
-              <div class="contato"><i></i><span>Fornecedor 6<small>Nova Serrana - MG</small></span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></div>
+              <div class="procura">Buscar</div>
+              <div class="contato"><i></i><span>Fornecedor 01<small>São Paulo - SP</small></span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></div>
+              <div class="contato"><i></i><span>Fornecedor 02<small>Goiânia - GO</small></span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></div>
+              <div class="contato"><i></i><span>Fornecedor 03<small>Vila Velha - ES</small></span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></div>
+              <div class="contato"><i></i><span>Fornecedor 04<small>Brusque - SC</small></span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></div>
+              <div class="contato"><i></i><span>Fornecedor 05<small>Nova Serrana - MG</small></span><em><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg></em></div>
             </div>
           </div>
-          <div class="conversa"><b><svg class="zap" viewBox="0 0 24 24"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 18.800z" /></svg>Fornecedor 1</b><p>Bom dia! Chegou grade nova de oversized. Mando o catálogo?</p></div>
         </div>
       </section>
 
       <section class="lista" id="lista">
-        <h2>O que vem na lista</h2>
-        <p class="apoio">Contatos separados por tipo de peça, com WhatsApp para chamar na hora.</p>
+        <div class="lista-cabeca">
+          <h2>O que vem <mark>na lista</mark></h2>
+          <p>Contatos separados por tipo de peça. Você abre a categoria e chama no WhatsApp.</p>
+          <a class="btn" data-comprar href="#oferta">Quero a lista completa</a>
+        </div>
         <ul class="pecas">
-          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#141312;--costura:#3b3835"><use href="#p-camiseta" /><use href="#simbolo" x="122" y="128" width="56" height="54" /></svg><h3>Camisetas</h3><p>Oversized, street e básica</p></li>
-          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#ff7a0f;--costura:#b94f00;--detalhe:#141312"><use href="#p-polo" /></svg><h3>Polos</h3><p>Piquet e dry</p></li>
-          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#36332f;--costura:#15130f;--detalhe:#ff7a0f"><use href="#p-bermuda" /></svg><h3>Bermudas</h3><p>Cargo, moletom e tactel</p></li>
-          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#141312;--costura:#4a4641"><use href="#p-calca" /></svg><h3>Calças</h3><p>Jeans, jogger e cargo</p></li>
-          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#ff7a0f;--costura:#b94f00;--detalhe:#141312;--fundo-capuz:#3a1a00"><use href="#p-moletom" /></svg><h3>Frio</h3><p>Moletom, jaqueta e conjunto</p></li>
-          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#141312;--costura:#57524c;--detalhe:#ff7a0f"><use href="#p-tenis" /></svg><h3>Calçados</h3><p>Tênis, chinelo e chuteira</p></li>
-          <li><svg viewBox="0 0 300 360" aria-hidden="true" style="--pano:#36332f;--costura:#15130f;--detalhe:#ff7a0f"><use href="#p-bag" /></svg><h3>Acessórios</h3><p>Bag, boné e óculos</p></li>
-          <li class="pecas-bonus"><h3>E mais três bônus</h3><p>Contato de designer, criador de site e gestor de tráfego para a sua loja.</p></li>
+          <li><h3>Camisetas</h3><p>Oversized, street e básica</p></li>
+          <li><h3>Polos</h3><p>Piquet e dry</p></li>
+          <li><h3>Bermudas</h3><p>Cargo, moletom e tactel</p></li>
+          <li><h3>Calças</h3><p>Jeans, jogger e cargo</p></li>
+          <li><h3>Frio</h3><p>Moletom, jaqueta e conjunto</p></li>
+          <li><h3>Calçados</h3><p>Tênis, chinelo e chuteira</p></li>
+          <li><h3>Acessórios</h3><p>Bag, boné e óculos</p></li>
+          <li class="pecas-bonus"><h3>Três bônus</h3><p>Designer, criador de site e gestor de tráfego</p></li>
         </ul>
-        <a class="btn btn-preto" data-comprar href="#oferta">Comprar a lista</a>
       </section>
 
       <section class="como" id="como">
