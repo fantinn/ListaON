@@ -91,9 +91,18 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .btn-hero { padding: 21px 32px; font-size: 1.08rem; }
 .hero-nota { margin-top: 18px; font-size: 0.92rem; color: var(--suave); }
 
-/* Celular reto e inteiro, com a lista em uso. --s reduz o aparelho para caber
-   na altura da janela. */
-.vitrine { --s: tan(atan2(min(78svh, 630px), 720px)); position: relative; justify-self: center; z-index: 2; width: calc(358px * var(--s)); height: calc(720px * var(--s)); }
+/* Painel da lista com o celular menor na frente, os dois retos. --s reduz o
+   aparelho para caber na altura da janela. */
+.vitrine { --s: tan(atan2(min(64svh, 510px), 720px)); position: relative; justify-self: end; z-index: 2; display: flex; align-items: center; width: 100%; max-width: 620px; }
+.previa { flex: 1; min-width: 0; margin-right: -26px; border: 1px solid #35312c; border-radius: 18px; background: #161513; overflow: hidden; }
+.previa li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 46px 13px 20px; border-top: 1px solid #272420; font-size: 0.95rem; line-height: 1.3; white-space: nowrap; }
+.previa .cabeca { padding-block: 13px; border: 0; background: #1d1b19; font-size: 0.8rem; color: var(--suave); }
+.previa .cabeca * { font-weight: 600; color: inherit; }
+.previa b { font-weight: 700; }
+.previa small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--suave); }
+.previa em { display: flex; align-items: center; gap: 7px; font-size: 0.88rem; font-style: normal; font-weight: 600; color: #35d873; }
+.previa .zap { width: 16px; stroke: #35d873; }
+.aparelho { position: relative; flex: none; width: calc(358px * var(--s)); height: calc(720px * var(--s)); }
 .fone { width: 358px; height: 720px; padding: 14px; border-radius: 58px; background: linear-gradient(115deg, #8d8882, #35322f 9%, #161514 45%, #2a2826 88%, #6f6a65); box-shadow: 0 0 0 2px #050505, 0 24px 50px rgb(0 0 0 / 0.6); transform-origin: 0 0; transform: scale(var(--s)); }
 .fone-tela { position: relative; height: 100%; padding-top: 42px; border-radius: 45px; background: #0e0908; overflow: hidden; }
 .fone-tela::before { content: ""; position: absolute; left: 50%; top: 12px; z-index: 3; width: 98px; height: 27px; margin-left: -49px; border-radius: 20px; background: #000; }
@@ -323,7 +332,8 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .entrou { animation: sobe 0.65s var(--atraso, 0s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 
 @media (max-width: 1080px) { .prova strong { display: block; } }
-@media (min-width: 861px) and (max-width: 1080px) { .canto-baixo { display: none; } }
+@media (min-width: 861px) and (max-width: 1240px) { .canto-baixo { display: none; } }
+@media (min-width: 861px) and (max-width: 1080px) { .previa { display: none; } .vitrine { justify-content: center; } }
 @media (max-width: 860px) {
   .menu { display: none; }
   .topo-acoes { gap: 14px; font-size: 0.88rem; }
