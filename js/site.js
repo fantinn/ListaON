@@ -65,7 +65,7 @@ const entradas = new IntersectionObserver((itens) => {
   }
 }, { rootMargin: "0px 0px -8% 0px" });
 
-for (const alvo of document.querySelectorAll(".lista h2, .pecas li, .lista > .btn, .placa, .placa + div, .duvidas-cabeca, .duvidas details, .final > *")) {
+for (const alvo of document.querySelectorAll(".lista h2, .pecas li, .lista > .btn, .placa, .placa + div, .duvidas-cabeca, .duvidas details")) {
   const irmaos = [...alvo.parentElement.children];
   if (alvo.matches(".pecas li")) alvo.style.setProperty("--atraso", `${(irmaos.indexOf(alvo) % 4) * 0.09}s`);
   alvo.classList.add("espera");

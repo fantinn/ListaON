@@ -244,7 +244,7 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 
 /* --- Loja ------------------------------------------------------------------------- */
 
-.loja { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 34px 6vw; align-items: center; padding: var(--vao) var(--borda) 0; }
+.loja { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 34px 6vw; align-items: center; padding: 0 var(--borda) var(--vao); }
 /* O letreiro da loja: aceso, com a luz batendo na parede. */
 .placa { display: grid; place-items: center; align-self: stretch; min-height: 300px; border: 1px solid #2b2926; border-radius: 18px; background: radial-gradient(62% 56% at 50% 50%, #4a3a2c, #24201c 70%, #1a1917); }
 .placa img { width: min(290px, 66%); height: auto; filter: drop-shadow(0 0 22px rgb(255 160 80 / 0.4)) drop-shadow(0 14px 10px rgb(0 0 0 / 0.5)); }
@@ -270,9 +270,6 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .duvidas details[open] summary::after { content: "\2212"; color: var(--laranja); }
 .duvidas details p { padding: 0 50px 26px 0; color: var(--suave); max-width: 40em; }
 
-.final { display: grid; justify-items: center; gap: 26px; padding: 0 var(--borda) var(--vao); text-align: center; }
-.final h2 { max-width: 15em; }
-.final .btn { flex: none; gap: 0.3em; }
 
 .rodape { padding: 0 var(--borda) 34px; overflow: hidden; }
 .rodape-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 34px; }
@@ -357,7 +354,6 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
   .vivo .passos li { grid-area: 1 / 1; opacity: 0; }
   .passos p { margin-inline: auto; font-size: 0.98rem; }
   .placa { min-height: 180px; }
-  .final .btn { width: 100%; padding-inline: 14px; }
   .duvidas details p { padding-right: 0; }
   .rodape { padding-bottom: 110px; }
 
