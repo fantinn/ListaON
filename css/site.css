@@ -175,10 +175,17 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .lista { padding: clamp(44px, 5vw, 68px) var(--borda) var(--vao); text-align: center; }
 .pecas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 40px 0; }
 .pecas li { padding: 30px 18px 26px; border: 1px solid #2b2926; border-radius: 18px; background: radial-gradient(90% 70% at 50% 0, #262320, #131211); transition: border-color 0.2s, transform 0.2s; }
-.pecas svg { width: 54px; margin: 0 auto 18px; fill: rgb(255 122 15 / 0.1); stroke: var(--laranja); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+/* Icones cheios: .s sombra, .d costura, .b parte branca, .l risco branco, .f fundo. */
+.pecas svg { width: 68px; margin: 0 auto 16px; fill: url(#laranja); stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s; }
+.pecas .s { fill: rgb(110 35 0 / 0.38); }
+.pecas .d { fill: none; stroke: rgb(95 30 0 / 0.75); stroke-width: 1.8; }
+.pecas .b { fill: #fff; }
+.pecas .l { fill: none; stroke: #fff; stroke-width: 2.4; }
+.pecas .g { stroke-width: 3.4; }
+.pecas .f { fill: #1b1613; }
 .pecas h3 { font-size: 1.18rem; letter-spacing: -0.02em; }
 .pecas p { margin-top: 5px; font-size: 0.92rem; line-height: 1.4; color: var(--suave); }
-@media (hover: hover) { .pecas li:hover { border-color: var(--laranja); transform: translateY(-4px); } }
+@media (hover: hover) { .pecas li:hover { border-color: var(--laranja); transform: translateY(-4px); } .pecas li:hover svg { transform: scale(1.08); } }
 
 /* --- Como ----------------------------------------------------------------------
    O celular fica parado e troca de tela conforme a pagina rola. site.js escreve
@@ -398,7 +405,7 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
   .marcas .mais { min-height: 46px; }
   .pecas { grid-template-columns: 1fr 1fr; gap: 10px; margin: 26px 0; }
   .pecas li { padding: 20px 10px 18px; border-radius: 14px; }
-  .pecas svg { width: 42px; margin-bottom: 12px; }
+  .pecas svg { width: 56px; margin-bottom: 12px; }
   .pecas h3 { font-size: 1.04rem; }
   .pecas p { font-size: 0.84rem; }
   .hero .btn, .lista .btn { width: 100%; }
