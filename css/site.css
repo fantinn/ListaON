@@ -148,14 +148,15 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 @keyframes tv-msg3 { 0%, 74% { opacity: 0; transform: translateY(14px) scale(0.92); } 76%, 94% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
 
 /* --- Faixas zebradas ------------------------------------------------------------
-   Fita de isolamento lisa: nos dois cantos do hero e uma reta antes da lista. */
+   Fita de isolamento lisa: so nos cantos do hero. A de baixo some antes
+   da borda, para nao parecer cortada. */
 
 .faixa { --p: 84px; position: relative; z-index: 2; display: block; height: calc(var(--p) / 2 + 6px); border-block: 3px solid #ffcb05; overflow: hidden; box-shadow: 0 0 24px 6px rgb(0 0 0 / 0.7); }
 /* O desenho anda com transform: a placa de video so desliza, nada e redesenhado. */
 .faixa::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--p)) 0 0; background: linear-gradient(45deg, #ffcb05 25%, #111 25% 50%, #ffcb05 50% 75%, #111 75%) 0 0 / var(--p) var(--p); animation: corre 3.2s linear infinite; will-change: transform; }
 .canto-cima, .canto-baixo { --p: 68px; --canto: 78px; position: absolute; z-index: 1; width: 440px; rotate: 38deg; box-shadow: none; }
 .canto-cima { top: calc(var(--topo) + var(--canto) - var(--p) / 4); right: calc(var(--canto) - 220px); }
-.canto-baixo { bottom: calc(var(--canto) - var(--p) / 4); left: calc(var(--canto) - 220px); }
+.canto-baixo { bottom: calc(var(--canto) - var(--p) / 4); left: calc(var(--canto) - 220px); -webkit-mask: linear-gradient(90deg, #000 52%, transparent 68%); mask: linear-gradient(90deg, #000 52%, transparent 68%); }
 .canto-baixo::before { animation-direction: reverse; }
 @keyframes corre { to { transform: translateX(calc(-1 * var(--p))); } }
 /* Fora da tela, tudo que fica em laco para (site.js). */

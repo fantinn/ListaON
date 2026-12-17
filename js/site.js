@@ -77,4 +77,4 @@ for (const alvo of document.querySelectorAll(".lista h2, .pecas li, .lista > .bt
 const vigiaLaco = new IntersectionObserver((itens) => {
   for (const e of itens) e.target.classList.toggle("parado", !e.isIntersecting);
 });
-for (const alvo of $$(".hero, main > .faixa")) vigiaLaco.observe(alvo);
+for (const alvo of $$(".hero")) vigiaLaco.observe(alvo);
