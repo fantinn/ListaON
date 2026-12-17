@@ -36,11 +36,11 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: 16px 28px; border-radius: 999px; background: var(--laranja); color: var(--preto);
+  padding: 16px 28px; border-radius: 999px; background: #f06400; color: var(--branco); /* laranja mais fechado: o branco precisa ler bem */
   font-weight: 800; line-height: 1.2; text-decoration: none; white-space: nowrap;
   transition: background-color 0.15s, color 0.15s, transform 0.15s;
 }
-.btn:hover { background: #ff9540; }
+.btn:hover { background: #ff7a0f; }
 .btn:active { transform: translateY(2px); }
 .btn-p { padding: 11px 18px; font-size: 0.92rem; }
 .btn-g { width: 100%; padding: 20px; font-size: 1.15rem; }
@@ -83,17 +83,16 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .btn-hero { padding: 21px 32px; font-size: 1.08rem; }
 .hero-nota { margin-top: 18px; font-size: 0.92rem; color: var(--suave); }
 
-.vitrine picture img { width: 100%; height: auto; }
-/* Arte sem fundo: a luz e a sombra no chao sao feitas aqui. */
-.vitrine { position: relative; justify-self: end; z-index: 2; width: min(96%, 80svh, 590px); container-type: inline-size; }
-.vitrine picture img { filter: drop-shadow(0 26px 22px rgb(0 0 0 / 0.75)); }
+/* Celular grande com a lista em uso, saindo por baixo do hero. */
+.vitrine { position: relative; align-self: stretch; z-index: 2; }
+.fone { position: absolute; left: 50%; bottom: -176px; width: 358px; height: 798px; margin-left: -179px; padding: 14px; border-radius: 62px; background: linear-gradient(115deg, #a7a29c, #3a3734 9%, #161514 45%, #2a2826 88%, #8b8680); box-shadow: 0 0 0 2px #050505, -40px 40px 70px rgb(0 0 0 / 0.75); transform-origin: 50% 80%; transform: rotate(5deg) scale(min(1, tan(atan2(100svh, 768px)))); }
+.fone-tela { position: relative; height: 100%; padding-top: 42px; border-radius: 49px; background: #0e0908; overflow: hidden; }
+.fone-tela::before { content: ""; position: absolute; left: 50%; top: 12px; z-index: 3; width: 98px; height: 27px; margin-left: -49px; border-radius: 20px; background: #000; }
 .zap { width: 1.25em; fill: none; stroke: #06210f; stroke-width: 2.4; stroke-linejoin: round; }
 
-/* Tela viva do celular: HTML por cima da imagem, na perspectiva do aparelho.
-   A matriz leva 330x720 aos quatro cantos da tela na imagem de 1276px; trocou
-   a imagem, precisa medir de novo. Tudo anda numa volta so de 14s: rola a lista,
-   filtra Camisetas, toca no WhatsApp e a conversa aparece. */
-.tv { --t: 14s; position: absolute; left: 0; top: 0; width: 330px; height: 720px; overflow: hidden; border-radius: 0 0 38px 38px; background: #0e0908; font-size: 14.5px; line-height: 1.3; transform-origin: 0 0; transform: scale(tan(atan2(100cqw, 1276px))) matrix3d(0.93665305,-0.036230001,0,-6.6229707e-05,-0.0055844739,0.97497108,0,-1.5447067e-05,0,0,1,0,895,189,0,1); }
+/* Tela viva do celular. Tudo anda numa volta so de 14s: rola a lista, filtra
+   Camisetas, toca no WhatsApp e a conversa aparece. */
+.tv { --t: 14s; position: relative; width: 330px; height: 728px; overflow: hidden; background: #0e0908; font-size: 14.5px; line-height: 1.3; }
 .tv > img { width: 124px; height: auto; margin: 14px 0 0 17px; }
 .tv > strong { display: block; margin: 12px 17px 0; font-size: 29px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.3; white-space: nowrap; }
 .tv mark { padding: 0 8px 2px; border-radius: 6px; background: var(--laranja); color: var(--preto); }
@@ -244,7 +243,7 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .preco { display: grid; margin-top: 12px; font: 800 5.9rem/0.95 var(--display); letter-spacing: -0.065em; }
 .preco small { font-size: 0.27em; line-height: 1.2; letter-spacing: -0.02em; }
 .parcelas { margin: 10px 0 18px; font-size: 1.1rem; font-weight: 700; }
-.cartao .btn-g { position: relative; gap: 12px; padding: 20px; overflow: hidden; border-radius: 999px; font-size: 1.2rem; background: linear-gradient(#ff9a3d, #ff7a0f 55%, #f56a00); box-shadow: 0 5px 0 #b04b00, 0 14px 22px rgb(176 75 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.55); transition: transform 0.12s, box-shadow 0.12s, filter 0.15s; }
+.cartao .btn-g { position: relative; gap: 12px; padding: 20px; overflow: hidden; border-radius: 999px; font-size: 1.2rem; background: linear-gradient(#ff8420, #f06400 55%, #e25c00); box-shadow: 0 5px 0 #b04b00, 0 14px 22px rgb(176 75 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.55); transition: transform 0.12s, box-shadow 0.12s, filter 0.15s; }
 .cartao .btn-g:hover { filter: brightness(1.07); transform: translateY(-2px); box-shadow: 0 7px 0 #b04b00, 0 20px 28px rgb(176 75 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.55); }
 .cartao .btn-g:active { transform: translateY(5px); box-shadow: 0 0 0 #b04b00, 0 4px 8px rgb(176 75 0 / 0.4); }
 .cartao .btn-g::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.5), transparent); translate: -130% 0; }
