@@ -318,7 +318,12 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .duvidas details p { padding: 0 50px 26px 0; color: var(--suave); max-width: 40em; }
 
 
-.rodape { padding: 0 var(--borda) 34px; overflow: hidden; }
+.rodape { position: relative; padding: 0 var(--borda) 120px; overflow: hidden; }
+/* Faixas nos dois cantos de baixo, espelhadas. O respiro do rodape e o lugar delas. */
+.fim-esq, .fim-dir { --p: 68px; --canto: 54px; position: absolute; bottom: calc(var(--canto) - var(--p) / 4); width: 440px; box-shadow: none; }
+.fim-esq { left: calc(var(--canto) - 220px); rotate: 38deg; }
+.fim-dir { right: calc(var(--canto) - 220px); rotate: -38deg; }
+.fim-dir::before { animation-direction: reverse; }
 .rodape-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 34px; }
 .rodape nav { display: flex; flex-wrap: wrap; gap: 6px 28px; font-weight: 600; }
 .rodape nav a, .rodape nav button { padding: 10px 0; background: none; border: 0; text-decoration: none; font-weight: 600; }
@@ -420,7 +425,8 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
   .vivo .passos li { grid-area: 1 / 1; opacity: 0; }
   .passos p { margin-inline: auto; font-size: 0.98rem; }
   .duvidas details p { padding-right: 0; }
-  .rodape { padding-bottom: 110px; }
+  .rodape { padding-bottom: 140px; }
+  .fim-esq, .fim-dir { --p: 44px; --canto: 66px; }
 
   .barra-compra { position: fixed; inset: auto 0 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px var(--borda) calc(7px + env(safe-area-inset-bottom)); background: rgb(13 13 13 / 0.96); border-top: 1px solid #2b2926; line-height: 1.2; visibility: hidden; transform: translateY(100%); transition: transform 0.3s, visibility 0.3s; }
   .barra-compra.visivel { visibility: visible; transform: none; }
