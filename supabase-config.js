@@ -3,8 +3,8 @@
 // politicas de RLS. A service_role key NUNCA entra aqui.
 //
 // Preencha os dois valores abaixo depois de criar o projeto (ver README).
-const URL_PRODUCAO = "";
-const CHAVE_PRODUCAO = "";
+const URL_PRODUCAO = "https://ldsjhkvmosncntvsqpze.supabase.co";
+const CHAVE_PRODUCAO = "sb_publishable_hiU3xs-hUUiRjt-kXVr-Fw_34QtRsdj";
 
 // `npm run dev` (pasta dev/) serve o site com banco proprio, em memoria.
 // Nessa porta nunca se fala com producao.

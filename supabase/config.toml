@@ -1,3 +1,8 @@
+# Ninguem se cadastra sozinho: quem cria conta sao as funcoes.
+[auth]
+enable_signup = false
+site_url = "https://fantinn.github.io/ListaON/"
+
 # As duas primeiras sao chamadas por quem nao tem conta (PerfectPay e o
 # comprador que ainda vai se ativar); cada uma faz a propria autenticacao.
 [functions.perfectpay]
