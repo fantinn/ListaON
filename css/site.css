@@ -73,9 +73,6 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .hero-sub { max-width: 27em; margin-top: 22px; font-size: clamp(1.02rem, 1.25vw, 1.18rem); font-weight: 500; line-height: 1.5; color: #d0cbc4; }
 .hero-compra { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 26px; }
 .btn-hero { padding: 21px 32px; font-size: 1.08rem; }
-.hero-preco { display: grid; line-height: 1.2; font-weight: 700; }
-.hero-preco b { letter-spacing: -0.03em; font: 800 1.9rem/1.1 var(--display); }
-.hero-preco > span { font-size: 0.95rem; color: var(--suave); }
 .hero-nota { margin-top: 18px; font-size: 0.92rem; color: var(--suave); }
 
 .vitrine picture img { width: 100%; height: auto; }
@@ -127,12 +124,16 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 /* --- Faixas zebradas ------------------------------------------------------------
    Fita de isolamento lisa: nos dois cantos do hero e uma reta antes da lista. */
 
-.faixa, .hero::before, .hero::after { --p: 84px; height: calc(var(--p) / 2); background: linear-gradient(45deg, #ffcb05 25%, #111 25% 50%, #ffcb05 50% 75%, #111 75%) 0 0 / var(--p) var(--p); border-block: 3px solid #ffcb05; animation: corre 3.2s linear infinite; }
-.hero::before, .hero::after { --p: 68px; --canto: 78px; content: ""; position: absolute; z-index: 1; width: 440px; rotate: 38deg; }
-.faixa { position: relative; z-index: 2; box-shadow: 0 0 24px 6px rgb(0 0 0 / 0.7); }
-.hero::before { top: calc(var(--topo) + var(--canto) - var(--p) / 4); right: calc(var(--canto) - 220px); }
-.hero::after { bottom: calc(var(--canto) - var(--p) / 4); left: calc(var(--canto) - 220px); animation-direction: reverse; }
-@keyframes corre { to { background-position: calc(-1 * var(--p)) 0; } }
+.faixa { --p: 84px; position: relative; z-index: 2; display: block; height: calc(var(--p) / 2 + 6px); border-block: 3px solid #ffcb05; overflow: hidden; box-shadow: 0 0 24px 6px rgb(0 0 0 / 0.7); }
+/* O desenho anda com transform: a placa de video so desliza, nada e redesenhado. */
+.faixa::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--p)) 0 0; background: linear-gradient(45deg, #ffcb05 25%, #111 25% 50%, #ffcb05 50% 75%, #111 75%) 0 0 / var(--p) var(--p); animation: corre 3.2s linear infinite; will-change: transform; }
+.canto-cima, .canto-baixo { --p: 68px; --canto: 78px; position: absolute; z-index: 1; width: 440px; rotate: 38deg; box-shadow: none; }
+.canto-cima { top: calc(var(--topo) + var(--canto) - var(--p) / 4); right: calc(var(--canto) - 220px); }
+.canto-baixo { bottom: calc(var(--canto) - var(--p) / 4); left: calc(var(--canto) - 220px); }
+.canto-baixo::before { animation-direction: reverse; }
+@keyframes corre { to { transform: translateX(calc(-1 * var(--p))); } }
+/* Fora da tela, tudo que fica em laco para (site.js). */
+.parado, .parado *, .parado::before, .parado *::before { animation-play-state: paused !important; }
 
 /* --- Lista -------------------------------------------------------------------- */
 
@@ -159,7 +160,8 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .como[data-passo="2"] .t-pagar, .como[data-passo="3"] .t-pagar, .como[data-passo="3"] .t-senha { transform: translateX(-100%); }
 .tela > img { width: 7.6em; height: auto; margin: 0 auto 1.4em; }
 .tela small { font-size: 0.85em; color: var(--suave); }
-.valor { margin-bottom: 0.35em; font-size: 2.6em; font-weight: 800; line-height: 1; letter-spacing: -0.05em; }
+.a-vista { margin: -0.3em 0 0.8em; }
+.valor { white-space: nowrap; font-size: 1.95em; font-weight: 800; line-height: 1; letter-spacing: -0.05em; }
 .titulo-tela { margin-bottom: 0.3em; font-size: 1.5em; font-weight: 800; letter-spacing: -0.035em; }
 .opcao, .campo { min-height: 3.2em; padding: 0.85em 1em; border: 1px solid #34302c; border-radius: 0.8em; font-weight: 600; }
 .opcao { color: var(--suave); }
@@ -199,7 +201,10 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .oferta { padding: clamp(40px, 5vw, 64px) var(--borda); overflow: hidden; }
 /* Etiqueta de roupa: papel encorpado, outra etiqueta laranja atras, ilhos de
    metal, cordao torcido, picote e canhoto preto com codigo de barras. */
-.etiqueta { --corte: polygon(76px 0, 100% 0, 100% 100%, 76px 100%, 0 calc(100% - 96px), 0 96px); position: relative; isolation: isolate; max-width: 1020px; margin: 0 auto; transform-origin: 46px 50%; filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.5)) drop-shadow(0 30px 34px rgb(0 0 0 / 0.8)); }
+.etiqueta { --corte: polygon(76px 0, 100% 0, 100% 100%, 76px 100%, 0 calc(100% - 96px), 0 96px); position: relative; isolation: isolate; max-width: 1020px; margin: 0 auto; transform-origin: 46px 50%; }
+/* Sombra desfocada uma vez so, numa camada propria. */
+.sombra { position: absolute; inset: 0; z-index: -2; translate: 0 26px; filter: blur(20px); }
+.sombra::before { content: ""; position: absolute; inset: 0; clip-path: var(--corte); background: #000; }
 .oferta { position: relative; background: radial-gradient(52% 60% at 50% 52%, rgb(255 122 15 / 0.2), transparent); }
 .etiqueta::before, .etiqueta::after { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: var(--corte); transform-origin: 46px 50%; }
 .etiqueta::before { background: linear-gradient(120deg, #ff9a45, #ff7a0f 45%, #c95500); rotate: 3.2deg; }
@@ -208,19 +213,22 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 @keyframes balanca { 0% { rotate: -3deg; } 30% { rotate: 1.8deg; } 55% { rotate: -1deg; } 78% { rotate: 0.4deg; } 100% { rotate: 0deg; } }
 .fio { position: absolute; z-index: 2; right: calc(100% - 58px); top: 50%; width: 60vw; height: 7px; margin-top: -3.5px; border-radius: 7px; background: linear-gradient(rgb(255 255 255 / 0.4), transparent 45%, rgb(0 0 0 / 0.5)), repeating-linear-gradient(115deg, #ff7a0f 0 6px, #a84a00 6px 9px); }
 .cartao { position: relative; display: grid; grid-template-columns: 1.12fr 1fr; padding-left: 104px; color: var(--preto); clip-path: var(--corte);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23r)'/%3E%3C/svg%3E"), linear-gradient(105deg, #fff, #f3f0ea 55%, #dcd7cf); }
+  background: url("../img/papel.webp?v=2"), linear-gradient(105deg, #fff, #f3f0ea 55%, #dcd7cf); }
 .cartao::before { content: ""; position: absolute; left: 34px; top: 50%; translate: 0 -50%; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle, #0d0d0d 0 33%, transparent 34%), conic-gradient(from 40deg, #fdfdfd, #8b8782, #e9e6e2, #5f5b56, #f5f3f0, #8b8782, #fdfdfd); box-shadow: 0 2px 5px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(0 0 0 / 0.25); }
 .cartao-preco { padding: 32px 36px 28px 14px; }
 .cartao-marca { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 0.95rem; font-weight: 700; }
 .cartao h2 { font-size: 1.45rem; }
-.preco { display: flex; margin-top: 10px; font: 800 6.2rem/0.95 var(--display); letter-spacing: -0.065em; }
-.preco small { margin: 0.35em 0.3em 0 0; font-size: 0.27em; letter-spacing: 0; }
+.preco { display: grid; margin-top: 12px; font: 800 5.9rem/0.95 var(--display); letter-spacing: -0.065em; }
+.preco small { font-size: 0.27em; line-height: 1.2; letter-spacing: -0.02em; }
 .parcelas { margin: 10px 0 18px; font-size: 1.1rem; font-weight: 700; }
 .cartao .btn-g { position: relative; gap: 12px; padding: 20px; overflow: hidden; border-radius: 10px; font-size: 1.2rem; background: linear-gradient(#ff9a3d, #ff7a0f 55%, #f56a00); box-shadow: 0 5px 0 #b04b00, 0 14px 22px rgb(176 75 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.55); transition: transform 0.12s, box-shadow 0.12s, filter 0.15s; }
 .cartao .btn-g:hover { filter: brightness(1.07); transform: translateY(-2px); box-shadow: 0 7px 0 #b04b00, 0 20px 28px rgb(176 75 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.55); }
 .cartao .btn-g:active { transform: translateY(5px); box-shadow: 0 0 0 #b04b00, 0 4px 8px rgb(176 75 0 / 0.4); }
-.cartao .btn-g::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.5), transparent); translate: -130% 0; animation: brilho 4s 1.5s ease-in-out infinite; }
-@keyframes brilho { 0% { translate: -130% 0; } 28%, 100% { translate: 420% 0; } }
+.cartao .btn-g::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.5), transparent); translate: -130% 0; }
+/* O brilho passa duas vezes quando a etiqueta chega, e de novo com o mouse. */
+.chegou .btn-g::after { animation: brilho 2.4s 1.6s ease-in-out 2; }
+.cartao .btn-g:hover::after { animation: brilho 1.6s ease-in-out; }
+@keyframes brilho { 0% { translate: -130% 0; } 55%, 100% { translate: 420% 0; } }
 .cartao .btn-g svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: translate 0.2s; }
 .cartao .btn-g:hover svg { translate: 5px 0; }
 .cartao-nota { margin-top: 17px; font-size: 0.92rem; font-weight: 600; text-align: center; color: #5b5650; }
@@ -298,26 +306,35 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
   .titulo { --t: min(11.6vw, 6rem); }
   .hero-sub { margin-top: 18px; font-size: 1rem; }
   .hero-compra { margin-top: 20px; gap: 14px; }
-  .hero-preco { order: -1; width: 100%; grid-template-columns: auto 1fr; align-items: baseline; gap: 12px; }
   .hero-nota { margin-top: 14px; font-size: 0.88rem; }
   .vitrine { display: none; }
-  .hero::before, .hero::after { --p: 44px; --canto: 40px; }
   .faixa { --p: 60px; }
-  .faixa, .hero::before, .hero::after { border-block-width: 2px; }
+  .canto-cima, .canto-baixo { --p: 44px; --canto: 40px; }
   .hero { background: var(--preto); }
   /* No celular a etiqueta fica em pe, pendurada. */
-  .oferta { padding-top: 0; }
-  .etiqueta { --corte: polygon(68px 0, calc(100% - 68px) 0, 100% 56px, 100% 100%, 0 100%, 0 56px); margin-top: 40px; transform-origin: 50% 40px; }
-  .etiqueta::before, .etiqueta::after { transform-origin: 50% 40px; }
-  .etiqueta::before { rotate: 2.4deg; }
-  .etiqueta::after { rotate: -2deg; }
-  .fio { right: auto; left: 50%; top: -60px; width: 7px; height: 98px; margin: 0 0 0 -3.5px; background: linear-gradient(90deg, rgb(255 255 255 / 0.4), transparent 45%, rgb(0 0 0 / 0.5)), repeating-linear-gradient(155deg, #ff7a0f 0 6px, #a84a00 6px 9px); }
-  .cartao { grid-template-columns: 1fr; padding: 70px 0 0; }
-  .cartao::before { left: 50%; top: 16px; translate: -50% 0; width: 44px; height: 44px; }
-  .cartao-preco { padding: 4px 22px 24px; }
-  .preco { font-size: 5.2rem; }
-  .cartao-leva { padding: 28px 22px 24px; }
+  /* A etiqueta inteira cabe numa tela, mesmo em celular baixo. */
+  .oferta { padding: 0 var(--borda) 34px; }
+  .etiqueta { --corte: polygon(56px 0, calc(100% - 56px) 0, 100% 44px, 100% 100%, 0 100%, 0 44px); max-width: 400px; margin-top: 24px; transform-origin: 50% 30px; }
+  .etiqueta::before, .etiqueta::after { inset: 0 6px; transform-origin: 50% 30px; }
+  .etiqueta::before { rotate: 1.6deg; }
+  .etiqueta::after { rotate: -1.4deg; }
+  .fio { right: auto; left: 50%; top: -40px; width: 6px; height: 68px; margin: 0 0 0 -3px; background: linear-gradient(90deg, rgb(255 255 255 / 0.4), transparent 45%, rgb(0 0 0 / 0.5)), repeating-linear-gradient(155deg, #ff7a0f 0 6px, #a84a00 6px 9px); }
+  .cartao { grid-template-columns: 1fr; padding: 52px 0 0; }
+  .cartao::before { left: 50%; top: 10px; translate: -50% 0; width: 36px; height: 36px; }
+  .cartao-marca, .barras { display: none; }
+  .cartao-preco { padding: 2px 18px 16px; text-align: center; }
+  .cartao h2 { font-size: 1.15rem; }
+  .preco { margin-top: 6px; font-size: 4.4rem; }
+  .parcelas { margin: 4px 0 12px; font-size: 1rem; }
+  .cartao .btn-g { padding: 15px; font-size: 1.1rem; }
+  .cartao-nota { margin-top: 12px; font-size: 0.82rem; }
+  .cartao-leva { padding: 18px 18px 16px; }
   .cartao-leva::before { left: 0; right: 0; top: -6px; bottom: auto; width: auto; height: 12px; background-size: 18px 12px; background-repeat: repeat-x; background-position: 0 50%; }
+  .cartao-leva h3 { margin-bottom: 10px; font-size: 1.02rem; }
+  .cartao ul { gap: 7px; font-size: 0.87rem; }
+  .cartao li { padding-left: 28px; }
+  .cartao li::before { top: 0; width: 18px; height: 18px; }
+  .cartao li::after { left: 5px; top: 0.36em; width: 8px; height: 4px; }
   .pecas { grid-template-columns: 1fr 1fr; gap: 10px; margin: 26px 0; }
   .pecas li { padding: 20px 10px 18px; border-radius: 14px; }
   .pecas svg { width: 42px; margin-bottom: 12px; }

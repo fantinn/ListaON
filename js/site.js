@@ -71,3 +71,10 @@ for (const alvo of document.querySelectorAll(".lista h2, .pecas li, .lista > .bt
   alvo.classList.add("espera");
   entradas.observe(alvo);
 }
+
+// --- Animacoes em laco so rodam com a secao na tela ------------------------------
+
+const vigiaLaco = new IntersectionObserver((itens) => {
+  for (const e of itens) e.target.classList.toggle("parado", !e.isIntersecting);
+});
+for (const alvo of $$(".hero, main > .faixa")) vigiaLaco.observe(alvo);

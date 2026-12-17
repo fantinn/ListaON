@@ -21,9 +21,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/site.css?v=e8c63f31" />
+    <link rel="stylesheet" href="css/site.css?v=9d8b61d1" />
 
-    <script type="module" src="js/site.js?v=17263c97"></script>
+    <script type="module" src="js/site.js?v=e4c695b7"></script>
   </head>
 
   <body>
@@ -45,6 +45,7 @@
 
     <main id="conteudo">
       <section class="hero" id="topo">
+        <span class="faixa canto-cima" aria-hidden="true"></span><span class="faixa canto-baixo" aria-hidden="true"></span>
         <div class="hero-texto">
           <h1 class="titulo">
             <span class="t1">Pare de pagar atravessador</span>
@@ -54,7 +55,6 @@
           <p class="hero-sub">A lista com o WhatsApp dos fornecedores que abastecem a O.N Conceito, pronta para você comprar no atacado.</p>
           <div class="hero-compra">
             <a class="btn btn-hero" data-comprar href="#oferta">Quero a lista completa</a>
-            <p class="hero-preco"><b>R$ <span data-loja="preco">497</span></b><span>ou <span data-loja="parcelas">12x de R$ 48,73</span></span></p>
           </div>
           <p class="hero-nota">Pagamento único, sem mensalidade.</p>
         </div>
@@ -100,7 +100,8 @@
               <div class="tela t-pagar">
                 <img src="img/logo.svg" width="104" height="34" alt="" />
                 <small>Lista de fornecedores</small>
-                <b class="valor">R$ <span data-loja="preco">497</span></b>
+                <b class="valor"><span data-loja="vezes">10</span>x de R$ <span data-loja="parcela">49,70</span></b>
+                <small class="a-vista">ou R$ <span data-loja="preco">497</span> à vista</small>
                 <span class="opcao marcada">Pix</span>
                 <span class="opcao">Cartão de crédito</span>
                 <span class="acao">Pagar</span>
@@ -136,13 +137,14 @@
 
       <section class="oferta" id="oferta">
         <div class="etiqueta">
+          <span class="sombra" aria-hidden="true"></span>
           <span class="fio" aria-hidden="true"></span>
           <div class="cartao">
             <div class="cartao-preco">
               <p class="cartao-marca"><img src="img/icone.svg" width="34" height="34" alt="" />O.N Conceito</p>
               <h2>Lista de fornecedores</h2>
-              <p class="preco"><small>R$</small><span data-loja="preco">497</span></p>
-              <p class="parcelas">ou <span data-loja="parcelas">12x de R$ 48,73</span></p>
+              <p class="preco"><small><span data-loja="vezes">10</span>x de R$</small><span data-loja="parcela">49,70</span></p>
+              <p class="parcelas">ou R$ <span data-loja="preco">497</span> à vista</p>
               <a class="btn btn-g" data-comprar href="#">Comprar a lista <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a>
               <p class="cartao-nota">Pix ou cartão. Acesso na hora.</p>
             </div>
@@ -193,7 +195,7 @@
 
       <section class="final">
         <h2>Seu próximo pedido pode ser direto com o fornecedor</h2>
-        <a class="btn btn-hero" data-comprar href="#oferta">Quero a lista por R$ <span data-loja="preco">497</span></a>
+        <a class="btn btn-hero" data-comprar href="#oferta">Quero a lista completa</a>
       </section>
     </main>
 
@@ -210,7 +212,7 @@
     </footer>
 
     <div class="barra-compra" id="barraCompra">
-      <span><b>R$ <span data-loja="preco">497</span></b> <small>ou <span data-loja="parcelas">12x de R$ 48,73</span></small></span>
+      <span><b><span data-loja="vezes">10</span>x de R$ <span data-loja="parcela">49,70</span></b> <small>ou R$ <span data-loja="preco">497</span> à vista</small></span>
       <a class="btn" data-comprar href="#oferta">Comprar</a>
     </div>
   </body>

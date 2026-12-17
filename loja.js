@@ -4,8 +4,11 @@ export const LOJA = {
   // Vazio: os botoes de compra abrem o WhatsApp da loja.
   checkout: "",
 
+  // Aparece "10x de R$ 49,70" grande e "ou R$ 497 a vista" pequeno.
+  // Conferir com o parcelamento real do checkout.
+  vezes: "10",
+  parcela: "49,70",
   preco: "497",
-  parcelas: "12x de R$ 48,73",
 
   whatsapp: "5527999685133",
   instagram: "https://www.instagram.com/onconceitoofc1/",
