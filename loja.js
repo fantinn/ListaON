@@ -2,7 +2,7 @@
 export const LOJA = {
   // Link do checkout da PerfectPay (https://go.perfectpay.com.br/...).
   // Vazio: os botoes de compra abrem o WhatsApp da loja.
-  checkout: "",
+  checkout: "https://checkout.perfectpay.com.br/pay/PPU38CQIHI8",
 
   // Aparece "10x de R$ 49,70" grande e "ou R$ 497 a vista" pequeno.
   // Conferir com o parcelamento real do checkout.

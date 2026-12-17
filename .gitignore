@@ -7,6 +7,9 @@ node_modules/
 admin/node_modules/
 admin/package-lock.json
 
+# Pasta de trabalho do CLI do Supabase
+supabase/.temp/
+
 # Sistema
 .DS_Store
 Thumbs.db
