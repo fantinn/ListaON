@@ -36,7 +36,7 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: 16px 28px; border-radius: 6px; background: var(--laranja); color: var(--preto);
+  padding: 16px 28px; border-radius: 999px; background: var(--laranja); color: var(--preto);
   font-weight: 800; line-height: 1.2; text-decoration: none; white-space: nowrap;
   transition: background-color 0.15s, color 0.15s, transform 0.15s;
 }
@@ -150,6 +150,11 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
    data-passo (1 a 3), .feito (segunda metade do passo) e --p (0 a 1). Sem JS, a
    secao fica parada no primeiro passo, com os tres textos a mostra. */
 
+.marcas { padding: 0 var(--borda) var(--vao); text-align: center; }
+.marcas ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 36px; }
+.marcas li { display: grid; place-items: center; min-height: 68px; padding: 12px 10px; border: 1px solid #2b2926; border-radius: 16px; background: linear-gradient(#211f1c, #141312); font-size: 0.98rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; text-transform: uppercase; }
+.marcas .mais { grid-column: 1 / -1; min-height: 56px; border: 1px dashed #4b4641; background: none; color: var(--laranja); }
+
 .como { padding: 0 var(--borda); }
 .como.vivo { height: 340vh; }
 .como-palco { position: sticky; top: 0; display: grid; grid-template-columns: 1fr 1.1fr; gap: 7vw; align-items: center; min-height: 100svh; padding: calc(var(--topo) + 20px) 0 24px; }
@@ -221,7 +226,7 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .preco { display: grid; margin-top: 12px; font: 800 5.9rem/0.95 var(--display); letter-spacing: -0.065em; }
 .preco small { font-size: 0.27em; line-height: 1.2; letter-spacing: -0.02em; }
 .parcelas { margin: 10px 0 18px; font-size: 1.1rem; font-weight: 700; }
-.cartao .btn-g { position: relative; gap: 12px; padding: 20px; overflow: hidden; border-radius: 10px; font-size: 1.2rem; background: linear-gradient(#ff9a3d, #ff7a0f 55%, #f56a00); box-shadow: 0 5px 0 #b04b00, 0 14px 22px rgb(176 75 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.55); transition: transform 0.12s, box-shadow 0.12s, filter 0.15s; }
+.cartao .btn-g { position: relative; gap: 12px; padding: 20px; overflow: hidden; border-radius: 999px; font-size: 1.2rem; background: linear-gradient(#ff9a3d, #ff7a0f 55%, #f56a00); box-shadow: 0 5px 0 #b04b00, 0 14px 22px rgb(176 75 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.55); transition: transform 0.12s, box-shadow 0.12s, filter 0.15s; }
 .cartao .btn-g:hover { filter: brightness(1.07); transform: translateY(-2px); box-shadow: 0 7px 0 #b04b00, 0 20px 28px rgb(176 75 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.55); }
 .cartao .btn-g:active { transform: translateY(5px); box-shadow: 0 0 0 #b04b00, 0 4px 8px rgb(176 75 0 / 0.4); }
 .cartao .btn-g::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.5), transparent); translate: -130% 0; }
@@ -341,6 +346,9 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
   .fatos svg { width: 30px; margin-bottom: 14px; }
   .fatos b { font-size: 1.02rem; }
   .fatos span { font-size: 0.82rem; overflow-wrap: anywhere; }
+  .marcas ul { grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 24px; }
+  .marcas li { min-height: 52px; padding: 8px; border-radius: 13px; font-size: 0.8rem; }
+  .marcas .mais { min-height: 46px; }
   .pecas { grid-template-columns: 1fr 1fr; gap: 10px; margin: 26px 0; }
   .pecas li { padding: 20px 10px 18px; border-radius: 14px; }
   .pecas svg { width: 42px; margin-bottom: 12px; }
@@ -360,11 +368,11 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
   .duvidas details p { padding-right: 0; }
   .rodape { padding-bottom: 110px; }
 
-  .barra-compra { position: fixed; inset: auto 0 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px var(--borda) calc(10px + env(safe-area-inset-bottom)); background: var(--preto); border-top: 3px solid var(--laranja); line-height: 1.25; visibility: hidden; transform: translateY(100%); transition: transform 0.3s, visibility 0.3s; }
+  .barra-compra { position: fixed; inset: auto 0 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px var(--borda) calc(7px + env(safe-area-inset-bottom)); background: rgb(13 13 13 / 0.96); border-top: 1px solid #2b2926; line-height: 1.2; visibility: hidden; transform: translateY(100%); transition: transform 0.3s, visibility 0.3s; }
   .barra-compra.visivel { visibility: visible; transform: none; }
-  .barra-compra b { font:  800 1.3rem/1.1 var(--display); color: var(--laranja); display: block; }
-  .barra-compra small { font-size: 0.8rem; color: var(--suave); }
-  .barra-compra .btn { padding: 14px 20px; }
+  .barra-compra b { display: block; font: 800 1rem/1.15 var(--display); }
+  .barra-compra small { font-size: 0.72rem; color: var(--suave); }
+  .barra-compra .btn { padding: 11px 22px; font-size: 0.88rem; }
 }
 @media (max-width: 380px) {
   .entrar { font-size: 0.82rem; }
