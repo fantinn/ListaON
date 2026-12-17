@@ -18,3 +18,6 @@ Thumbs.db
 *.csv
 *.xls
 *.xlsx
+
+# Login do administrador, so neste computador
+admin/acesso-admin.txt
