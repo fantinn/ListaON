@@ -60,7 +60,7 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
    Mesma linguagem dos banners da loja: placa com contorno, riscos e os
    aparelhos na frente. Fundo preto; laranja so no botao e em detalhes. */
 
-.hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 0 2vw; align-items: center; min-height: min(100svh, 840px); padding: calc(var(--topo) + 24px) var(--borda) 36px; overflow: hidden; background: radial-gradient(40% 56% at 73% 50%, rgb(255 140 45 / 0.13), rgb(255 122 15 / 0.04) 55%, transparent), var(--preto); }
+.hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 0 2vw; align-items: center; min-height: min(100svh - 100px, 720px); padding: calc(var(--topo) + 24px) var(--borda) 36px; overflow: hidden; background: radial-gradient(40% 56% at 73% 50%, rgb(255 140 45 / 0.13), rgb(255 122 15 / 0.04) 55%, transparent), var(--preto); }
 .hero-texto { position: relative; z-index: 2; }
 
 /* Titulo com letra fina e grossa, brilho de metal e uma palavra em laranja. */
@@ -156,7 +156,7 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .faixa::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--p)) 0 0; background: linear-gradient(45deg, #ffcb05 25%, #111 25% 50%, #ffcb05 50% 75%, #111 75%) 0 0 / var(--p) var(--p); animation: corre 3.2s linear infinite; will-change: transform; }
 .canto-cima, .canto-baixo { --p: 68px; --canto: 78px; position: absolute; z-index: 1; width: 440px; rotate: 38deg; box-shadow: none; }
 .canto-cima { top: calc(var(--topo) + var(--canto) - var(--p) / 4); right: calc(var(--canto) - 220px); }
-.canto-baixo { bottom: calc(var(--canto) - var(--p) / 4); left: calc(var(--canto) - 220px); -webkit-mask: linear-gradient(90deg, #000 52%, transparent 68%); mask: linear-gradient(90deg, #000 52%, transparent 68%); }
+.canto-baixo { --canto: 42px; bottom: calc(var(--canto) - var(--p) / 4); left: calc(var(--canto) - 220px); -webkit-mask: linear-gradient(90deg, #000 52%, transparent 68%); mask: linear-gradient(90deg, #000 52%, transparent 68%); }
 .canto-baixo::before { animation-direction: reverse; }
 @keyframes corre { to { transform: translateX(calc(-1 * var(--p))); } }
 /* Fora da tela, tudo que fica em laco para (site.js). */
@@ -164,7 +164,15 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 
 /* --- Lista -------------------------------------------------------------------- */
 
-.lista { padding: var(--vao) var(--borda); text-align: center; }
+/* Barra que fecha o hero e liga com a lista. */
+.vantagens { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 var(--borda); border: 1px solid #2f2c28; border-radius: 18px; background: #161513; }
+.vantagens li { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px 0; padding: 0 16px; line-height: 1.3; }
+.vantagens li + li { border-left: 1px solid #2f2c28; }
+.vantagens svg { flex: none; width: 30px; fill: rgb(255 122 15 / 0.12); stroke: var(--laranja); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vantagens b { display: block; font-size: 1rem; font-weight: 700; }
+.vantagens span { font-size: 0.86rem; color: var(--suave); }
+
+.lista { padding: clamp(44px, 5vw, 68px) var(--borda) var(--vao); text-align: center; }
 .pecas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 40px 0; }
 .pecas li { padding: 30px 18px 26px; border: 1px solid #2b2926; border-radius: 18px; background: radial-gradient(90% 70% at 50% 0, #262320, #131211); transition: border-color 0.2s, transform 0.2s; }
 .pecas svg { width: 54px; margin: 0 auto 18px; fill: rgb(255 122 15 / 0.1); stroke: var(--laranja); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
@@ -339,7 +347,11 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
   .menu { display: none; }
   .topo-acoes { gap: 14px; font-size: 0.88rem; }
   .loja, .duvidas { grid-template-columns: 1fr; }
-  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 30px; padding-top: calc(var(--topo) + 84px); padding-bottom: 104px; }
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 30px; padding-top: calc(var(--topo) + 76px); padding-bottom: 64px; }
+  .vantagens li { flex-direction: column; justify-content: flex-start; gap: 8px; margin: 16px 0; padding: 0 8px; text-align: center; }
+  .vantagens svg { width: 26px; }
+  .vantagens b { font-size: 0.84rem; line-height: 1.25; }
+  .vantagens span { display: none; }
   .titulo.letreiro { font-size: min(12.2vw, 6rem); }
   .titulo .t1 { font-size: 0.36em; }
   .prova { margin-bottom: 22px; font-size: 0.8rem; }
@@ -350,7 +362,7 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
   .hero-nota { margin-top: 14px; font-size: 0.88rem; }
   .vitrine { display: none; }
   .faixa { --p: 60px; }
-  .canto-cima, .canto-baixo { --p: 44px; --canto: 40px; }
+  .canto-cima, .canto-baixo { --p: 44px; --canto: 40px; } .canto-baixo { --canto: 14px; }
   .hero { background: var(--preto); }
   /* No celular a etiqueta fica em pe, pendurada. */
   /* A etiqueta inteira cabe numa tela, mesmo em celular baixo. */
