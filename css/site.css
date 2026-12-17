@@ -78,20 +78,20 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .hero-preco > span { font-size: 0.95rem; color: var(--suave); }
 .hero-nota { margin-top: 18px; font-size: 0.92rem; color: var(--suave); }
 
+.vitrine img { width: 100%; height: auto; }
 /* Arte sem fundo: a luz e a sombra no chao sao feitas aqui. */
-.vitrine { position: relative; justify-self: end; width: min(114%, 98svh, 710px); max-width: none; height: auto; margin-right: -2%; filter: drop-shadow(0 26px 22px rgb(0 0 0 / 0.75)); }
+.vitrine { position: relative; justify-self: end; z-index: 2; width: min(96%, 80svh, 590px); filter: drop-shadow(0 26px 22px rgb(0 0 0 / 0.75)); }
 .zap { width: 1.25em; fill: none; stroke: #06210f; stroke-width: 2.4; stroke-linejoin: round; }
 
 /* --- Faixas zebradas ------------------------------------------------------------
-   Duas fitas de isolamento cruzadas, correndo em sentidos opostos. */
+   Fita de isolamento lisa: nos dois cantos do hero e uma reta antes da lista. */
 
-.faixas { position: relative; z-index: 3; height: clamp(110px, 11vw, 170px); overflow: hidden; }
-.faixas i { --p: clamp(60px, 6.4vw, 92px); position: absolute; left: calc(-2 * var(--p)); right: calc(-2 * var(--p)); top: 50%; height: calc(var(--p) / 2); margin-top: calc(var(--p) / -4); rotate: -2.6deg; overflow: hidden; box-shadow: 0 14px 22px rgb(0 0 0 / 0.75); }
-.faixas i:first-child { rotate: 2.6deg; filter: brightness(0.78); }
-.faixas i::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--p)) 0 0; background: linear-gradient(45deg, #ffcb05 25%, #111 25% 50%, #ffcb05 50% 75%, #111 75%) 0 0 / var(--p) var(--p); animation: corre 2.4s linear infinite; }
-.faixas i:first-child::before { animation-direction: reverse; }
-.faixas i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(255 255 255 / 0.28), transparent 22% 70%, rgb(0 0 0 / 0.35)); }
-@keyframes corre { to { transform: translateX(calc(-1 * var(--p))); } }
+.faixa, .hero::before, .hero::after { --p: 84px; height: calc(var(--p) / 2); background: linear-gradient(45deg, #ffcb05 25%, #111 25% 50%, #ffcb05 50% 75%, #111 75%) 0 0 / var(--p) var(--p); border-block: 3px solid #ffcb05; animation: corre 3.2s linear infinite; }
+.hero::before, .hero::after { --p: 68px; --canto: 78px; content: ""; position: absolute; z-index: 1; width: 440px; rotate: 38deg; }
+.faixa { position: relative; z-index: 2; box-shadow: 0 0 24px 6px rgb(0 0 0 / 0.7); }
+.hero::before { top: calc(var(--topo) + var(--canto) - var(--p) / 4); right: calc(var(--canto) - 220px); }
+.hero::after { bottom: calc(var(--canto) - var(--p) / 4); left: calc(var(--canto) - 220px); animation-direction: reverse; }
+@keyframes corre { to { background-position: calc(-1 * var(--p)) 0; } }
 
 /* --- Lista -------------------------------------------------------------------- */
 
@@ -253,13 +253,17 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
   .menu { display: none; }
   .topo-acoes { gap: 14px; font-size: 0.88rem; }
   .loja, .duvidas { grid-template-columns: 1fr; }
-  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 30px; padding-top: calc(var(--topo) + 30px); padding-bottom: 30px; }
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 30px; padding-top: calc(var(--topo) + 84px); padding-bottom: 104px; }
   .titulo { --t: min(11.6vw, 6rem); }
   .hero-sub { margin-top: 18px; font-size: 1rem; }
   .hero-compra { margin-top: 20px; gap: 14px; }
   .hero-preco { order: -1; width: 100%; grid-template-columns: auto 1fr; align-items: baseline; gap: 12px; }
   .hero-nota { margin-top: 14px; font-size: 0.88rem; }
-  .vitrine { justify-self: center; width: min(104%, 560px); margin: 0 -2%; }
+  .vitrine { display: none; }
+  .hero::before, .hero::after { --p: 44px; --canto: 40px; }
+  .faixa { --p: 60px; }
+  .faixa, .hero::before, .hero::after { border-block-width: 2px; }
+  .hero { background: var(--preto); }
   /* No celular a etiqueta fica em pe, pendurada. */
   .oferta { padding-top: 0; }
   .etiqueta { --corte: polygon(68px 0, calc(100% - 68px) 0, 100% 56px, 100% 100%, 0 100%, 0 56px); margin-top: 40px; transform-origin: 50% 40px; }

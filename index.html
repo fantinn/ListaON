@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/site.css?v=f1efd728" />
+    <link rel="stylesheet" href="css/site.css?v=8592c85f" />
 
     <script type="module" src="js/site.js?v=17263c97"></script>
   </head>
@@ -58,10 +58,11 @@
           </div>
           <p class="hero-nota">Pagamento único, sem mensalidade.</p>
         </div>
-        <img class="vitrine" src="img/hero.webp?v=3" width="1276" height="935" alt="" fetchpriority="high" />
+        <!-- No celular a imagem nao aparece nem e baixada. -->
+        <picture class="vitrine"><source media="(max-width: 860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><img src="img/hero.webp?v=3" width="1276" height="935" alt="" fetchpriority="high" /></picture>
       </section>
 
-      <div class="faixas" aria-hidden="true"><i></i><i></i></div>
+      <div class="faixa" aria-hidden="true"></div>
 
       <section class="lista" id="lista">
         <h2>O que vem na lista</h2>
