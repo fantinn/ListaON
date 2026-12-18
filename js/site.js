@@ -1,7 +1,7 @@
-import * as loja from "../loja.js";
+import * as loja from "../loja.js?v=23e2de89";
 
-// loja.js nao tem carimbo de versao: quem ainda tem a copia antiga guardada nao
-// tem DEPOIMENTOS, e um import nomeado quebraria a pagina inteira.
+// Os import de loja.js levam carimbo (npm run versao). O ?? [] segura quem ainda
+// tem guardada uma copia antiga, sem DEPOIMENTOS.
 const { COMPRAR, LOJA, zap } = loja;
 const DEPOIMENTOS = loja.DEPOIMENTOS ?? [];
 
