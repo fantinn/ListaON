@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/site.css?v=f6d00d1e" />
+    <link rel="stylesheet" href="css/site.css?v=5e3868c0" />
 
     <script type="module" src="js/site.js?v=a20f840a"></script>
   </head>
@@ -104,6 +104,18 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.500 5 13.500h6l-1 8 8-11h-6z" /></svg><p><b>Acesso na hora</b><span>Assim que o pagamento é aprovado</span></p></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500" /><path d="M10.500 18.500h3" /></svg><p><b>Abre no celular</b><span>Não precisa baixar nada</span></p></li>
       </ul>
+
+      <!-- So numeros verdadeiros da loja. site.js conta de 0 ate data-ate. -->
+      <section class="numeros" id="numeros">
+        <p class="selo">Números que comprovam</p>
+        <h2 class="letreiro"><span class="fina">A lista</span> <em>em números<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12C70 3 190 1 298 6 190 4 80 7 2 12z" /></svg></em></h2>
+        <ul>
+          <li><b><span data-ate="15.9" data-casas="1">15,9</span><small> mil</small></b><span>Seguidores da loja</span></li>
+          <li><b><span data-ate="94">94</span></b><span>Avaliações de clientes</span></li>
+          <li><b><span data-ate="4.9" data-casas="1">4,9</span><small> ★</small></b><span>Nota média da loja</span></li>
+          <li><b><span data-ate="10">10</span><small>+</small></b><span>Marcas na lista</span></li>
+        </ul>
+      </section>
 
       <section class="lista" id="lista">
         <h2 class="letreiro"><span class="fina">O que vem</span> <em>na lista<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12C70 3 190 1 298 6 190 4 80 7 2 12z" /></svg></em></h2>
@@ -255,17 +267,6 @@
         </div>
       </section>
 
-      <!-- So numeros verdadeiros da loja. site.js conta de 0 ate data-ate. -->
-      <section class="numeros" id="numeros">
-        <p class="selo">Números que comprovam</p>
-        <h2 class="letreiro"><span class="fina">A lista</span> <em>em números<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12C70 3 190 1 298 6 190 4 80 7 2 12z" /></svg></em></h2>
-        <ul>
-          <li><b><span data-ate="15.9" data-casas="1">15,9</span><small> mil</small></b><span>Seguidores da loja</span></li>
-          <li><b><span data-ate="94">94</span></b><span>Avaliações de clientes</span></li>
-          <li><b><span data-ate="4.9" data-casas="1">4,9</span><small> ★</small></b><span>Nota média da loja</span></li>
-          <li><b><span data-ate="10">10</span><small>+</small></b><span>Marcas na lista</span></li>
-        </ul>
-      </section>
 
       <!-- Depoimentos vem de loja.js. Lista vazia: a secao nao aparece. -->
       <section class="depoimentos" id="depoimentos" hidden>
