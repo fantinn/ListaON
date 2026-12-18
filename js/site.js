@@ -75,6 +75,14 @@ if (DEPOIMENTOS.length) {
     $("small", li).textContent = d.detalhe ?? "";
     lista.append(li);
   }
+  const av = loja.AVALIACOES;
+  if (av) {
+    const selo = $(".nota-geral", blocoDepo);
+    selo.href = av.link;
+    $("b", selo).textContent = av.nota;
+    $("small", selo).textContent = `média de ${av.total} avaliações no site da loja`;
+    selo.hidden = false;
+  }
   blocoDepo.hidden = false;
 }
 
@@ -83,13 +91,18 @@ if (DEPOIMENTOS.length) {
 const entradas = new IntersectionObserver((itens) => {
   for (const { isIntersecting, target } of itens) {
     if (!isIntersecting) continue;
-    target.classList.replace("espera", "entrou");
-    entradas.unobserve(target);
+    // No celular o feedback vira carrossel: os cartoes fora da tela entram junto
+    // com o primeiro, senao apareceriam vazios ao arrastar.
+    const grupo = target.matches(".depoimentos li") ? [...target.parentElement.children] : [target];
+    for (const alvo of grupo) {
+      alvo.classList.replace("espera", "entrou");
+      entradas.unobserve(alvo);
+    }
   }
 }, { rootMargin: "0px 0px -8% 0px" });
 
 const GRADES = ".pecas li, .fatos li, .perfis li, .produto, .pontos-fortes li, .numeros li, .depoimentos li";
-for (const alvo of $$(`.lista h2, .lista > .btn, .marcas h2, .marcas ul, .nota, main .selo, main .sub, .publico h2, .inclui h2, .numeros h2, .depoimentos h2, .loja-texto, .duvidas-cabeca, .duvidas details, ${GRADES}`)) {
+for (const alvo of $$(`.lista h2, .lista > .btn, .marcas h2, .marcas ul, .nota, main .selo, main .sub, .publico h2, .inclui h2, .numeros h2, .depoimentos h2, .nota-geral, .loja-texto, .duvidas-cabeca, .duvidas details, ${GRADES}`)) {
   if (alvo.closest(".como")) continue;
   const irmaos = [...alvo.parentElement.children];
   if (alvo.matches(GRADES)) alvo.style.setProperty("--atraso", `${(irmaos.indexOf(alvo) % 4) * 0.09}s`);
