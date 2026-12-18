@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="css/area.css?v=e79b9869" />
+    <link rel="stylesheet" href="css/area.css?v=d5060dfc" />
   </head>
 
   <body class="pg-admin">
@@ -57,8 +57,10 @@
               </div>
               <div class="campo">
                 <label for="categoria">Categoria</label>
-                <input id="categoria" list="categorias" placeholder="Calçados" />
-                <datalist id="categorias"></datalist>
+                <select id="categoria">
+                  <option value="">Sem categoria</option>
+                </select>
+                <input id="categoriaNova" placeholder="Nome da nova categoria" aria-label="Nome da nova categoria" hidden />
               </div>
               <div class="campo">
                 <label for="telefone">WhatsApp</label>
@@ -238,15 +240,38 @@
         render();
       }
 
-      function preencherCategorias() {
-        const datalist = document.getElementById("categorias");
-        datalist.replaceChildren();
-        for (const c of [...new Set(fornecedores.map((f) => f.categoria).filter(Boolean))].sort()) {
-          const opcao = document.createElement("option");
-          opcao.value = c;
-          datalist.appendChild(opcao);
+      // Categoria e escolhida numa lista (sem digitar livre), para nao nascer
+      // "Calcados" e "calçado" separados. Nova categoria so pela opcao propria.
+      const NOVA = "__nova__";
+      const campoNova = document.getElementById("categoriaNova");
+
+      function preencherCategorias(selecionar) {
+        const atual = selecionar ?? el.categoria.value;
+        const nomes = categoriasLista.map((c) => c.nome);
+        // Fornecedor antigo com categoria fora da tabela continua aparecendo.
+        for (const f of fornecedores) {
+          if (f.categoria && !nomes.some((n) => normalizar(n) === normalizar(f.categoria))) nomes.push(f.categoria);
         }
+        const opcoes = [new Option("Sem categoria", "")];
+        for (const n of nomes) opcoes.push(new Option(n, n));
+        if (atual && atual !== NOVA && !nomes.includes(atual)) opcoes.push(new Option(atual, atual));
+        opcoes.push(new Option("+ Nova categoria…", NOVA));
+        el.categoria.replaceChildren(...opcoes);
+        el.categoria.value = atual ?? "";
+        mostrarCampoNova();
       }
+
+      function mostrarCampoNova() {
+        const nova = el.categoria.value === NOVA;
+        campoNova.hidden = !nova;
+        campoNova.required = nova;
+        if (!nova) campoNova.value = "";
+      }
+
+      el.categoria.addEventListener("change", () => {
+        mostrarCampoNova();
+        if (el.categoria.value === NOVA) campoNova.focus();
+      });
 
       // --- Categorias: nome e ordem exibidos aos compradores. ---
 
@@ -302,6 +327,7 @@
       }
 
       function renderCategorias() {
+        preencherCategorias();
         const listaCategorias = document.getElementById("listaCategorias");
         listaCategorias.replaceChildren();
 
@@ -587,7 +613,8 @@
 
       function entrarEmEdicao(f) {
         editandoId = f.id;
-        for (const c of campos) el[c].value = f[c] ?? "";
+        for (const c of campos) if (c !== "categoria") el[c].value = f[c] ?? "";
+        preencherCategorias(f.categoria ?? "");
         document.getElementById("tituloForm").textContent = "Editando: " + f.nome;
         btSalvar.innerHTML = '<i class="fa-solid fa-check"></i> Salvar alterações';
         btCancelar.hidden = false;
@@ -597,6 +624,7 @@
       function limparFormulario() {
         editandoId = null;
         form.reset();
+        preencherCategorias("");
         document.getElementById("tituloForm").textContent = "Novo fornecedor";
         btSalvar.innerHTML = '<i class="fa-solid fa-check"></i> Adicionar';
         btCancelar.hidden = true;
@@ -615,6 +643,17 @@
         if (!dados.nome) {
           avisar("O nome é obrigatório.", false);
           return;
+        }
+        if (dados.categoria === NOVA) {
+          const digitada = campoNova.value.trim().replace(/\s+/g, " ");
+          if (!digitada) {
+            avisar("Escreva o nome da nova categoria.", false);
+            campoNova.focus();
+            return;
+          }
+          // Se ja existe com outra grafia, usa a existente.
+          const existente = categoriasLista.find((c) => c.chave === normalizar(digitada));
+          dados.categoria = existente ? existente.nome : digitada;
         }
         // Guarda o @ sempre no mesmo formato, sem o arroba.
         if (dados.instagram) dados.instagram = dados.instagram.replace(/^@+/, "").trim() || null;
