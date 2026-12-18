@@ -270,20 +270,21 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .numeros li::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 56px; height: 3px; margin-left: -28px; border-radius: 3px 3px 0 0; background: var(--laranja); box-shadow: 0 0 14px rgb(255 122 15 / 0.7); transform: scaleX(var(--subiu, 1)); }
 .numeros li:hover { border-color: rgb(255 122 15 / 0.55); transform: translateY(-4px); }
 
-.depoimentos ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; text-align: left; }
-.depoimentos li { display: flex; flex-direction: column; gap: 16px; padding: 28px 26px; border: 1px solid #2b2926; border-radius: 18px; background: #131211; }
+/* Carrossel que passa sozinho: site.js duplica os cartoes e a fila anda metade
+   dela (mais meio vao) em laco. Para quando o mouse passa por cima. */
+.depoimentos { overflow: hidden; }
+.depoimentos .janela { margin: 32px calc(var(--borda) * -1) 0; overflow: hidden; mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.depoimentos ul { display: flex; gap: 16px; width: max-content; padding: 6px 0; text-align: left; animation: rolar 70s linear infinite; }
+.depoimentos .janela:hover ul { animation-play-state: paused; }
+@keyframes rolar { to { transform: translateX(calc(-50% - 8px)); } }
+.depo-aviso { margin-top: 10px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6f6a64; }
+.depoimentos li { flex: none; width: 340px; display: flex; flex-direction: column; gap: 16px; padding: 28px 26px; border: 1px solid #2b2926; border-radius: 18px; background: #131211; }
 .estrelas { color: #ffb020; font-size: 1.05rem; letter-spacing: 0.15em; }
 .depoimentos blockquote { flex: 1; font-size: 1rem; line-height: 1.55; color: #e6e2dc; }
 .quem { display: flex; align-items: center; gap: 12px; }
 .quem i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgb(255 122 15 / 0.15); color: var(--laranja); font-style: normal; font-weight: 800; }
 .quem b { display: block; }
 .quem small { color: var(--suave); }
-.nota-geral { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 10px 18px; border: 1px solid #2b2926; border-radius: 999px; background: #131211; color: inherit; text-decoration: none; transition: border-color 0.2s; }
-.nota-geral:hover { border-color: var(--laranja); }
-.nota-geral[hidden] { display: none; }
-.nota-geral b { font-size: 1.3rem; }
-.nota-geral small { color: var(--suave); font-size: 0.85rem; }
-.depoimentos ul { margin-top: 28px; }
 
 /* Botao do WhatsApp que acompanha a pagina. */
 .zap-flutua { position: fixed; right: 22px; bottom: 22px; z-index: 45; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #06210f; box-shadow: 0 10px 26px rgb(0 0 0 / 0.5), 0 0 0 0 rgb(37 211 102 / 0.5); animation: chama 2.6s 3s ease-out infinite; transition: transform 0.2s, bottom 0.3s; }
@@ -536,11 +537,11 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
   .fim-esq, .fim-dir { --p: 44px; --canto: 66px; }
 
   .perfis, .produtos { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
-  /* Feedback no celular: carrossel de arrastar pro lado, um cartao e a ponta do proximo. */
-  .depoimentos ul { display: flex; gap: 12px; margin: 24px calc(var(--borda) * -1) 0; padding: 0 var(--borda) 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--borda); scrollbar-width: none; }
-  .depoimentos ul::-webkit-scrollbar { display: none; }
-  .depoimentos li { flex: 0 0 84%; scroll-snap-align: start; padding: 22px 20px; }
-  .nota-geral { flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+  /* Feedback no celular: cartao mais estreito, o laco anda com o vao menor. */
+  .depoimentos .janela { margin-top: 24px; }
+  .depoimentos ul { gap: 12px; animation-duration: 55s; animation-name: rolar-cel; }
+  @keyframes rolar-cel { to { transform: translateX(calc(-50% - 6px)); } }
+  .depoimentos li { width: 280px; padding: 22px 20px; }
   .perfis li { padding: 22px 20px; }
   .perfis svg { width: 42px; height: 42px; margin-bottom: 14px; }
   .painel { padding: 18px 16px; }

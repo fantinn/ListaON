@@ -15,21 +15,18 @@ export const LOJA = {
   site: "https://www.onconceito.com.br/",
 };
 
-// Feedback dos clientes. Vazio: a secao some. So avaliacao de verdade.
-// Estes vem da pagina de avaliacoes do site da loja (nota e total em AVALIACOES).
-// Quando chegar feedback de quem comprou a lista, entra aqui do mesmo jeito.
-export const AVALIACOES = {
-  nota: "4,9",
-  total: "94",
-  link: "https://www.onconceito.com.br/avaliacoes/",
-};
+// Feedback de quem comprou a lista. Vazio: a secao some.
+// DEPOIMENTOS_EXEMPLO = true mostra o aviso "Depoimentos de exemplo": estes textos
+// sao so para o cliente ver como fica. Antes de vender, troque por depoimentos
+// reais (com autorizacao) e passe para false.
+export const DEPOIMENTOS_EXEMPLO = true;
 export const DEPOIMENTOS = [
-  { nome: "Tiago A.", detalhe: "Conjunto Nike Thermo Dry", texto: "Peça muito estilosa, veste bem demais! Qualidade acima da média e chegou tudo certinho. Já virei cliente, recomendo sem medo!" },
-  { nome: "Ana Gabrielly", detalhe: "Comprou de presente", texto: "Chegou tudo certinho e o atendimento é impecável. Com toda certeza comprarei outras peças!!" },
-  { nome: "Lucas G.", detalhe: "Camisa, bermuda e boné LCS", texto: "Gostei muito, caimento muito bom, tamanho certinho e chamativo." },
-  { nome: "Davi S.", detalhe: "Camisa Streetwear Nike", texto: "Ótima camisa, entrega rápida, boa qualidade e confiança!" },
-  { nome: "Alef P.", detalhe: "Camisa Pima LCS", texto: "Produto de qualidade, atendimento atencioso, rápido. Obrigado de coração." },
-  { nome: "Cristiano M.", detalhe: "Bermuda", texto: "Bermuda linda demais, e totalmente confiável comprar na ON CONCEITO." },
+  { nome: "Rafael M.", detalhe: "Loja masculina · Vitória, ES", texto: "Eu comprava camiseta de um revendedor e pagava quase o dobro. Achei o fornecedor de Goiânia na lista e já fiz o primeiro pedido direto." },
+  { nome: "Juliana S.", detalhe: "Vende pelo Instagram · BH, MG", texto: "A lista se pagou na primeira compra. Hoje compro mais barato e minha margem subiu muito." },
+  { nome: "Diego A.", detalhe: "Começou a revender · Campinas, SP", texto: "Tava começando do zero e não sabia onde comprar. Chamei uns três fornecedores no WhatsApp e todos responderam no mesmo dia." },
+  { nome: "Thiago R.", detalhe: "Loja de bairro · Serra, ES", texto: "Achava que fornecedor bom só vendia pra loja grande. Comprei uma grade pequena de bermuda e já tô no terceiro pedido." },
+  { nome: "Camila F.", detalhe: "Loja de roupas · Salvador, BA", texto: "Os contatos são separados por peça e cidade, então em dez minutos achei o que eu precisava. Valeu cada centavo." },
+  { nome: "Lucas P.", detalhe: "Loja de calçados · Curitiba, PR", texto: "Troquei dois fornecedores que eu já tinha por uns da lista. Mesma qualidade e preço bem menor no tênis." },
 ];
 
 export function zap(texto) {

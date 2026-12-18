@@ -1,4 +1,4 @@
-import * as loja from "../loja.js?v=23e2de89";
+import * as loja from "../loja.js?v=dfcc57ff";
 
 // Os import de loja.js levam carimbo (npm run versao). O ?? [] segura quem ainda
 // tem guardada uma copia antiga, sem DEPOIMENTOS.
@@ -75,14 +75,13 @@ if (DEPOIMENTOS.length) {
     $("small", li).textContent = d.detalhe ?? "";
     lista.append(li);
   }
-  const av = loja.AVALIACOES;
-  if (av) {
-    const selo = $(".nota-geral", blocoDepo);
-    selo.href = av.link;
-    $("b", selo).textContent = av.nota;
-    $("small", selo).textContent = `média de ${av.total} avaliações no site da loja`;
-    selo.hidden = false;
+  // Carrossel que passa sozinho: a copia da fila faz o laco fechar sem emenda.
+  for (const li of [...lista.children]) {
+    const copia = li.cloneNode(true);
+    copia.setAttribute("aria-hidden", "true");
+    lista.append(copia);
   }
+  $(".depo-aviso", blocoDepo).hidden = !loja.DEPOIMENTOS_EXEMPLO;
   blocoDepo.hidden = false;
 }
 
@@ -102,7 +101,7 @@ const entradas = new IntersectionObserver((itens) => {
 }, { rootMargin: "0px 0px -8% 0px" });
 
 const GRADES = ".pecas li, .fatos li, .perfis li, .produto, .pontos-fortes li, .numeros li, .depoimentos li";
-for (const alvo of $$(`.lista h2, .lista > .btn, .marcas h2, .marcas ul, .nota, main .selo, main .sub, .publico h2, .inclui h2, .numeros h2, .depoimentos h2, .nota-geral, .loja-texto, .duvidas-cabeca, .duvidas details, ${GRADES}`)) {
+for (const alvo of $$(`.lista h2, .lista > .btn, .marcas h2, .marcas ul, .nota, main .selo, main .sub, .publico h2, .inclui h2, .numeros h2, .depoimentos h2, .depo-aviso, .loja-texto, .duvidas-cabeca, .duvidas details, ${GRADES}`)) {
   if (alvo.closest(".como")) continue;
   const irmaos = [...alvo.parentElement.children];
   if (alvo.matches(GRADES)) alvo.style.setProperty("--atraso", `${(irmaos.indexOf(alvo) % 4) * 0.09}s`);
@@ -115,7 +114,7 @@ for (const alvo of $$(`.lista h2, .lista > .btn, .marcas h2, .marcas ul, .nota, 
 const vigiaLaco = new IntersectionObserver((itens) => {
   for (const e of itens) e.target.classList.toggle("parado", !e.isIntersecting);
 });
-for (const alvo of $$(".hero, .rodape")) vigiaLaco.observe(alvo);
+for (const alvo of $$(".hero, .depoimentos, .rodape")) vigiaLaco.observe(alvo);
 
 // --- Numeros contam de 0 ate o valor quando aparecem -------------------------------
 
