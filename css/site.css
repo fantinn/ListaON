@@ -12,8 +12,7 @@
   --display: "Montserrat", system-ui, sans-serif;
   --corpo: "Montserrat", system-ui, sans-serif;
   --barra: 62px; /* altura do topo */
-  --corre: 32px; /* faixa que corre embaixo dele */
-  --topo: calc(var(--barra) + var(--corre)); /* tudo que fica preso em cima */
+  --topo: var(--barra); /* tudo que fica preso em cima */
   --vao: clamp(56px, 8vw, 104px);
   --borda: max(clamp(18px, 4.5vw, 72px), calc((100vw - 1160px) / 2)); /* no PC o conteudo fica centralizado, com margem larga */
 }
@@ -58,12 +57,6 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .menu a:hover, .entrar:hover { color: var(--laranja); }
 .topo-acoes { display: flex; align-items: center; gap: 20px; font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
 
-/* Faixa laranja que corre embaixo do topo. Anda com transform: so desliza. */
-.corre { position: fixed; inset: var(--barra) 0 auto; z-index: 49; height: var(--corre); overflow: hidden; background: #f06400; color: var(--branco); }
-.corre p { display: flex; width: max-content; height: 100%; animation: corre-texto 26s linear infinite; will-change: transform; }
-.corre span { display: flex; align-items: center; gap: 22px; padding-right: 22px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
-.corre span::after { content: ""; width: 6px; height: 6px; rotate: 45deg; background: var(--preto); }
-@keyframes corre-texto { to { transform: translateX(-50%); } }
 
 /* Selo pequeno acima dos titulos das secoes novas. */
 .selo { display: inline-block; margin-bottom: 16px; padding: 6px 14px; border: 1px solid rgb(255 122 15 / 0.45); border-radius: 999px; background: rgb(255 122 15 / 0.08); color: #ff9a45; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; line-height: 1.2; text-transform: uppercase; }
