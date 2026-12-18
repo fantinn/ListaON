@@ -1,4 +1,9 @@
-import { COMPRAR, LOJA, zap } from "../loja.js";
+import * as loja from "../loja.js";
+
+// loja.js nao tem carimbo de versao: quem ainda tem a copia antiga guardada nao
+// tem DEPOIMENTOS, e um import nomeado quebraria a pagina inteira.
+const { COMPRAR, LOJA, zap } = loja;
+const DEPOIMENTOS = loja.DEPOIMENTOS ?? [];
 
 const $ = (s, em = document) => em.querySelector(s);
 const $$ = (s, em = document) => [...em.querySelectorAll(s)];
@@ -36,6 +41,7 @@ new IntersectionObserver((entradas, vigia) => {
 // --- Passo a passo: o celular acompanha a rolagem ------------------------------
 
 const como = $(".como");
+const PASSOS = $$(".passos li", como).length;
 como.classList.add("vivo");
 let marcado = false;
 
@@ -43,7 +49,7 @@ function andarPassos() {
   marcado = false;
   const { top, height } = como.getBoundingClientRect();
   const p = Math.min(1, Math.max(0, -top / (height - innerHeight)));
-  const posicao = Math.min(p * 3, 2.999);
+  const posicao = Math.min(p * PASSOS, PASSOS - 0.001);
   como.dataset.passo = Math.floor(posicao) + 1;
   como.classList.toggle("feito", posicao % 1 > 0.42);
   como.style.setProperty("--p", p);
@@ -55,6 +61,23 @@ addEventListener("scroll", pedirPasso, { passive: true });
 addEventListener("resize", pedirPasso);
 andarPassos();
 
+// --- Depoimentos: so aparecem quando houver algum em loja.js -------------------
+
+const blocoDepo = $("#depoimentos");
+if (DEPOIMENTOS.length) {
+  const lista = $("ul", blocoDepo);
+  for (const d of DEPOIMENTOS) {
+    const li = document.createElement("li");
+    li.innerHTML = '<p class="estrelas" aria-label="5 estrelas">★★★★★</p><blockquote></blockquote><p class="quem"><i></i><span><b></b><small></small></span></p>';
+    $("blockquote", li).textContent = d.texto;
+    $("i", li).textContent = d.nome.split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+    $("b", li).textContent = d.nome;
+    $("small", li).textContent = d.detalhe ?? "";
+    lista.append(li);
+  }
+  blocoDepo.hidden = false;
+}
+
 // --- Entradas: cada bloco sobe uma vez, quando aparece na tela ------------------
 
 const entradas = new IntersectionObserver((itens) => {
@@ -65,9 +88,11 @@ const entradas = new IntersectionObserver((itens) => {
   }
 }, { rootMargin: "0px 0px -8% 0px" });
 
-for (const alvo of document.querySelectorAll(".lista h2, .pecas li, .lista > .btn, .marcas h2, .marcas ul, .loja-texto, .fatos li, .duvidas-cabeca, .duvidas details")) {
+const GRADES = ".pecas li, .fatos li, .perfis li, .produto, .pontos-fortes li, .numeros li, .depoimentos li";
+for (const alvo of $$(`.lista h2, .lista > .btn, .marcas h2, .marcas ul, .nota, main .selo, main .sub, .publico h2, .inclui h2, .numeros h2, .depoimentos h2, .loja-texto, .duvidas-cabeca, .duvidas details, ${GRADES}`)) {
+  if (alvo.closest(".como")) continue;
   const irmaos = [...alvo.parentElement.children];
-  if (alvo.matches(".pecas li, .fatos li")) alvo.style.setProperty("--atraso", `${(irmaos.indexOf(alvo) % 4) * 0.09}s`);
+  if (alvo.matches(GRADES)) alvo.style.setProperty("--atraso", `${(irmaos.indexOf(alvo) % 4) * 0.09}s`);
   alvo.classList.add("espera");
   entradas.observe(alvo);
 }
@@ -78,3 +103,25 @@ const vigiaLaco = new IntersectionObserver((itens) => {
   for (const e of itens) e.target.classList.toggle("parado", !e.isIntersecting);
 });
 for (const alvo of $$(".hero, .rodape")) vigiaLaco.observe(alvo);
+
+// --- Numeros contam de 0 ate o valor quando aparecem -------------------------------
+
+const formato = (n, casas) => n.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const contador = new IntersectionObserver((itens) => {
+  for (const { isIntersecting, target } of itens) {
+    if (!isIntersecting) continue;
+    contador.unobserve(target);
+    const ate = Number(target.dataset.ate);
+    const casas = Number(target.dataset.casas ?? 0);
+    if (calmo) continue;
+    const inicio = performance.now();
+    const passo = (agora) => {
+      const t = Math.min(1, (agora - inicio) / 1400);
+      target.textContent = formato(ate * (1 - (1 - t) ** 3), casas);
+      if (t < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  }
+}, { threshold: 0.6 });
+for (const alvo of $$("[data-ate]")) contador.observe(alvo);

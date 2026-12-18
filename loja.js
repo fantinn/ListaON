@@ -15,6 +15,11 @@ export const LOJA = {
   site: "https://www.onconceito.com.br/",
 };
 
+// Depoimentos da pagina de venda. Vazio: a secao some. So depoimento de
+// cliente de verdade, com autorizacao. Exemplo:
+//   { nome: "Lucas Andrade", detalhe: "Loja de roupas · Vitória - ES", texto: "Fechei com dois fornecedores na primeira semana." },
+export const DEPOIMENTOS = [];
+
 export function zap(texto) {
   return `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(texto)}`;
 }
