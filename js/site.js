@@ -120,21 +120,32 @@ for (const alvo of $$(".hero, .rodape")) vigiaLaco.observe(alvo);
 // --- Numeros contam de 0 ate o valor quando aparecem -------------------------------
 
 const formato = (n, casas) => n.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
-const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Todos os numeros de um bloco sobem juntos, com a barrinha de cada cartao
+// enchendo ao mesmo tempo. Comecam em zero para ninguem ver o valor final antes.
+// Roda mesmo com "reduzir movimento": so troca o texto, nada se desloca na tela.
+const DURACAO = 2400;
 const contador = new IntersectionObserver((itens) => {
-  for (const { isIntersecting, target } of itens) {
+  for (const { isIntersecting, target: bloco } of itens) {
     if (!isIntersecting) continue;
-    contador.unobserve(target);
-    const ate = Number(target.dataset.ate);
-    const casas = Number(target.dataset.casas ?? 0);
-    if (calmo) continue;
+    contador.unobserve(bloco);
+    const numeros = $$("[data-ate]", bloco).map((el) => ({
+      el, cartao: el.closest("li"), ate: Number(el.dataset.ate), casas: Number(el.dataset.casas ?? 0),
+    }));
     const inicio = performance.now();
     const passo = (agora) => {
-      const t = Math.min(1, (agora - inicio) / 1400);
-      target.textContent = formato(ate * (1 - (1 - t) ** 3), casas);
+      const t = Math.min(1, (agora - inicio) / DURACAO);
+      const k = 1 - (1 - t) ** 3;
+      for (const n of numeros) {
+        n.el.textContent = formato(n.ate * k, n.casas);
+        n.cartao?.style.setProperty("--subiu", k);
+      }
       if (t < 1) requestAnimationFrame(passo);
     };
     requestAnimationFrame(passo);
   }
-}, { threshold: 0.6 });
-for (const alvo of $$("[data-ate]")) contador.observe(alvo);
+}, { rootMargin: "0px 0px -22% 0px" });
+for (const bloco of $$(".numeros ul")) {
+  for (const el of $$("[data-ate]", bloco)) el.textContent = formato(0, Number(el.dataset.casas ?? 0));
+  bloco.style.setProperty("--subiu", 0);
+  contador.observe(bloco);
+}

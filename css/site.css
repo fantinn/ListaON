@@ -262,6 +262,10 @@ h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .numeros b { font: 800 clamp(2.4rem, 4.4vw, 3.6rem)/1 var(--display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .numeros b small { font-size: 0.5em; color: var(--laranja); letter-spacing: -0.02em; }
 .numeros li > span { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--suave); }
+/* Barrinha laranja embaixo de cada numero: enche junto com a contagem (--subiu de 0 a 1). */
+.numeros li { position: relative; overflow: hidden; transition: border-color 0.25s, transform 0.25s; }
+.numeros li::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 56px; height: 3px; margin-left: -28px; border-radius: 3px 3px 0 0; background: var(--laranja); box-shadow: 0 0 14px rgb(255 122 15 / 0.7); transform: scaleX(var(--subiu, 1)); }
+.numeros li:hover { border-color: rgb(255 122 15 / 0.55); transform: translateY(-4px); }
 
 .depoimentos ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; text-align: left; }
 .depoimentos li { display: flex; flex-direction: column; gap: 16px; padding: 28px 26px; border: 1px solid #2b2926; border-radius: 18px; background: #131211; }
