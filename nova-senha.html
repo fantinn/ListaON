@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Criar nova senha | O.N Conceito</title>
+    <link rel="icon" href="img/icone.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/area.css?v=d5060dfc" />
+  </head>
+
+  <!-- Destino do e-mail "recuperar senha" do Supabase: o link chega com o
+       token na URL (#access_token=...&type=recovery), o supabase-js abre a
+       sessao sozinho e aqui a pessoa so escolhe a senha nova. -->
+  <body class="pg-login">
+    <div id="carregando"><i class="fa-solid fa-circle-notch fa-spin" style="margin-right:10px;"></i> Verificando o link...</div>
+
+    <main class="card" id="card" hidden>
+      <div class="brand"><a class="marca" href="./"><img src="img/logo.svg" width="104" height="34" alt="O.N Conceito" /></a></div>
+
+      <h1>Criar nova senha</h1>
+      <p class="subtitle" id="conta"></p>
+
+      <div class="erro" id="erro">
+        <i class="fa-solid fa-triangle-exclamation" style="margin-top:2px;"></i>
+        <span id="erroTexto"></span>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="senha">Nova senha</label>
+          <i class="fa-solid fa-key"></i>
+          <input type="password" id="senha" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required />
+        </div>
+        <div class="field">
+          <label for="senha2">Repita a senha</label>
+          <i class="fa-solid fa-key"></i>
+          <input type="password" id="senha2" autocomplete="new-password" minlength="8" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn" id="botao"><i class="fa-solid fa-check"></i> Salvar e entrar</button>
+      </form>
+    </main>
+
+    <main class="card" id="invalido" hidden>
+      <div class="brand"><a class="marca" href="./"><img src="img/logo.svg" width="104" height="34" alt="O.N Conceito" /></a></div>
+      <h1>Link expirado</h1>
+      <p class="subtitle">Esse link de nova senha não vale mais. Peça um novo ao suporte.</p>
+      <p style="margin-top:18px;"><a href="login.html">Ir para o login</a></p>
+    </main>
+
+    <script type="module">
+      import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/+esm";
+      import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+
+      const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      const erro = document.getElementById("erro");
+      const erroTexto = document.getElementById("erroTexto");
+      const botao = document.getElementById("botao");
+
+      function mostrarErro(texto) {
+        erroTexto.textContent = texto;
+        erro.classList.add("visivel");
+      }
+
+      const { data: { session } } = await supabase.auth.getSession();
+      document.getElementById("carregando").classList.add("oculto");
+      if (!session) {
+        document.getElementById("invalido").hidden = false;
+      } else {
+        document.getElementById("conta").textContent = "Conta: " + session.user.email;
+        document.getElementById("card").hidden = false;
+        // Tira o token da barra de endereco.
+        history.replaceState(null, "", location.pathname);
+      }
+
+      document.getElementById("form").addEventListener("submit", async (evento) => {
+        evento.preventDefault();
+        erro.classList.remove("visivel");
+        const senha = document.getElementById("senha").value;
+        if (senha.length < 8) return mostrarErro("A senha precisa ter pelo menos 8 caracteres.");
+        if (senha !== document.getElementById("senha2").value) return mostrarErro("As duas senhas não são iguais.");
+
+        botao.disabled = true;
+        botao.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Salvando...';
+        const { error } = await supabase.auth.updateUser({ password: senha });
+        if (error) {
+          mostrarErro("Não consegui salvar: " + error.message);
+          botao.disabled = false;
+          botao.innerHTML = '<i class="fa-solid fa-check"></i> Salvar e entrar';
+          return;
+        }
+        window.location.replace("membros.html");
+      });
+    </script>
+  </body>
+</html>

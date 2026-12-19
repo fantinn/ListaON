@@ -3,6 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Link de e-mail do Supabase (recuperar senha, convite, link magico) cai
+         na raiz do site: manda o token para a pagina que sabe usa-lo. -->
+    <script>
+      if (/(^|[#&])(access_token|error_description)=/.test(location.hash)) {
+        location.replace((/type=(recovery|invite)/.test(location.hash) || /error/.test(location.hash) ? "nova-senha.html" : "login.html") + location.hash);
+      }
+    </script>
     <title>Lista de fornecedores | O.N Conceito</title>
     <meta name="description" content="Os fornecedores que abastecem a O.N Conceito, com o WhatsApp de cada um. Compre direto no atacado." />
     <!-- Imagem que aparece ao mandar o link no WhatsApp. Trocar o endereco quando houver dominio. -->
