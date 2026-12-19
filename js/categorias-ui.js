@@ -18,6 +18,7 @@ export function ehBonus(nomeOuCategoria) {
 // da categoria, para continuarem certos quando o admin renomear.
 const PALAVRAS = [
   [/bonus/, "contatos bonus"],
+  [/midia|marketing|trafego|design|anuncio/, "midia"],
   [/polo|grif|marca/, "pecas de grife"],
   [/frio|casac|moleto|jaqueta|inverno/, "pecas de frio"],
   [/time|futebol/, "camisas de time"],
@@ -134,6 +135,13 @@ const DESENHOS = {
     ["path", "M12 8 V21"],
     ["path", "M12 8 C12 8 9 8 8.2 6.3 C7.4 4.7 8.6 3.3 10 3.9 C11.6 4.6 12 8 12 8 Z"],
     ["path", "M12 8 C12 8 15 8 15.8 6.3 C16.6 4.7 15.4 3.3 14 3.9 C12.4 4.6 12 8 12 8 Z"],
+  ],
+  // Megafone: designer, trafego pago, marketing
+  "midia": [
+    ["fill", "M3.5 10 H7.5 L16.5 5 V19 L7.5 14 H3.5 Z"],
+    ["path", "M3.5 10 H7.5 L16.5 5 V19 L7.5 14 H3.5 Z"],
+    ["path", "M6 14 L7.5 20 H10 L9 14.6"],
+    ["path", "M19.5 9.5 C20.6 10.6 20.6 13.4 19.5 14.5"],
   ],
   // Estrela
   "contatos bonus": [
