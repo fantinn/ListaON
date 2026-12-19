@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="css/area.css?v=a364d2a6" />
+    <link rel="stylesheet" href="css/area.css?v=dc7ab563" />
   </head>
 
   <body class="pg-membros">
@@ -86,6 +86,16 @@
             <span class="numero-chip"><b id="heroContatos">0</b> contatos</span>
             <span class="numero-chip"><b id="heroCategorias">0</b> categorias</span>
           </div>
+          <!-- Upsell "Contato do assessor": so aparece para quem comprou. -->
+          <a class="assessor" id="assessor" hidden target="_blank" rel="noopener">
+            <span class="assessor-icone"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></span>
+            <span class="assessor-texto">
+              <small>Seu assessor exclusivo</small>
+              <strong id="assessorNome"></strong>
+              <span id="assessorTelefone"></span>
+            </span>
+            <span class="assessor-zap"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chamar</span>
+          </a>
         </section>
         <div class="busca-area">
           <div class="busca" id="caixaBusca">
@@ -382,6 +392,23 @@
         // alfabetica, mas a lista continua utilizavel.
         console.error("falha ao carregar categorias:", e);
       }
+
+      // Upsell do assessor: a funcao so devolve o contato para quem comprou.
+      // Falha aqui nunca derruba a lista.
+      supabase.rpc("contato_assessor").then(({ data, error }) => {
+        if (error || !data?.length) return;
+        const { nome, telefone } = data[0];
+        const digitos = String(telefone ?? "").replace(/\D/g, "");
+        if (digitos.length < 10) return;
+        const completo = digitos.length <= 11 ? "55" + digitos : digitos;
+        const local = completo.slice(2);
+        const el = document.getElementById("assessor");
+        el.href = "https://wa.me/" + completo + "?text=" + encodeURIComponent("Olá! Comprei a lista de fornecedores da O.N Conceito com o contato do assessor.");
+        document.getElementById("assessorNome").textContent = nome;
+        document.getElementById("assessorTelefone").textContent =
+          "(" + local.slice(0, 2) + ") " + local.slice(2, -4) + "-" + local.slice(-4);
+        el.hidden = false;
+      }).catch((e) => console.error("assessor:", e));
 
       let categoriaAtiva = "";
       // Categoria virtual: os contatos marcados com coracao pelo comprador.

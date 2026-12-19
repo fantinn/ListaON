@@ -49,6 +49,23 @@ test("fornecedor oculto some so para o comprador", async () => {
   await a.from("fornecedores").delete().eq("id", f.id);
 });
 
+test("contato do assessor so sai para quem comprou o upsell", async () => {
+  const anonimo = await cliente().rpc("contato_assessor");
+  assert.ok(anonimo.error || !anonimo.data?.length, "visitante");
+  assert.ok((await cliente().from("extras").select("*")).data?.length !== 1, "tabela fechada");
+
+  const c = await entrar(COMPRADOR.email, COMPRADOR.senha);
+  assert.deepEqual((await c.rpc("contato_assessor")).data, [], "sem upsell");
+  assert.ok(!(await c.from("extras").select("*")).data?.length, "comprador nao le a tabela");
+
+  await venderTeste(s.url, { email: COMPRADOR.email, cpf: "52998224725", codigo: "PPUPSELL1", produto: "Contato do assessor" });
+  const { data } = await c.rpc("contato_assessor");
+  assert.equal(data?.[0]?.telefone, "11900000000", "com upsell");
+
+  const a = await entrar(ADMIN.email, ADMIN.senha);
+  assert.equal((await a.rpc("contato_assessor")).data?.length, 1, "admin");
+});
+
 test("postback sem token certo e recusado", async () => {
   assert.equal((await venderTeste(s.url, { email: "a@a.com", cpf: "12345678901", codigo: "X", token: "errado" })).status, 401);
 });

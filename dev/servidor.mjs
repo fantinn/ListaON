@@ -33,6 +33,9 @@ export async function iniciar(porta = 4310) {
     );
   }
 
+  // Contato do upsell "assessor" (numero de mentira; o real so no banco do ar).
+  await local.db.query("insert into public.extras (chave, nome, telefone) values ('assessor', 'Assessora Teste', '11900000000')");
+
   const servidor = createServer(async (pedido, saida) => {
     try {
       const caminho = new URL(pedido.url, url).pathname;
@@ -68,13 +71,13 @@ export async function iniciar(porta = 4310) {
   return { url, local, fechar: () => new Promise((ok) => servidor.close(ok)) };
 }
 
-export function venderTeste(url, { email, cpf, codigo, status = 2, token = SEGREDOS.PERFECTPAY_TOKEN }) {
+export function venderTeste(url, { email, cpf, codigo, status = 2, token = SEGREDOS.PERFECTPAY_TOKEN, produto = "Lista de fornecedores" }) {
   return fetch(`${url}/functions/v1/perfectpay`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       token, code: codigo, sale_status_enum: status, sale_status_detail: "teste", sale_amount: 497,
-      product: { name: "Lista de fornecedores", code: "PPTESTE" },
+      product: { name: produto, code: "PPTESTE" },
       customer: { email, identification_number: cpf },
     }),
   });

@@ -153,10 +153,13 @@ export async function criarSupabaseLocal(url, segredos) {
     const colunas = (busca.get("select") ?? "*").split(",").map((c) => (c.trim() === "*" ? "*" : nome(c.trim()))).join(", ");
     const prefer = req.headers.get("prefer") ?? "";
     const devolver = prefer.includes("return=representation") ? ` returning ${colunas}` : "";
-    const alvo = `public.${nome(tabela)}`;
+    const alvo = tabela.startsWith("rpc/") ? "" : `public.${nome(tabela)}`;
 
     let sql;
-    if (req.method === "GET" || req.method === "HEAD") {
+    // supabase.rpc("f") chega como POST em rpc/f; aqui so funcoes sem argumento.
+    if (tabela.startsWith("rpc/")) {
+      sql = `select * from public.${nome(tabela.slice(4))}()`;
+    } else if (req.method === "GET" || req.method === "HEAD") {
       sql = `select ${colunas} from ${alvo}${onde()}`;
       if (busca.get("order")) {
         sql += " order by " + busca.get("order").split(",").map((parte) => {
@@ -194,7 +197,7 @@ export async function criarSupabaseLocal(url, segredos) {
           ? json(200, linhas[0])
           : json(406, { code: "PGRST116", message: "JSON object requested, multiple (or no) rows returned", details: `The result contains ${linhas.length} rows` });
       }
-      const escrita = req.method !== "GET" && !devolver;
+      const escrita = req.method !== "GET" && !devolver && !tabela.startsWith("rpc/");
       return escrita ? new Response(null, { status: req.method === "POST" ? 201 : 204 }) : json(200, linhas, faixa);
     } catch (e) {
       return json(e.code === "42501" ? 403 : 400, { code: e.code, message: e.message });
