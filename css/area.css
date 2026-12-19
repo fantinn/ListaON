@@ -320,6 +320,13 @@ mark { background: var(--laranja); color: var(--preto); }
   .linha .info { flex-basis: 100%; }
   .linha:has(.marca-venda) .info { flex-basis: 0; }
   .contagem-cat { display: none; }
+  /* Busca mais baixa no celular: ela fica grudada no topo e come a tela. */
+  .busca-area { padding: 6px 0 8px; }
+  .pg-membros .busca input { padding-block: 8px; padding-right: 44px; border-radius: 10px; }
+  .busca > i { left: 14px; font-size: 0.9rem; }
+  .busca input { padding-left: 38px; }
+  .chips { padding-top: 8px; gap: 6px; }
+  .chip { min-height: 34px; padding: 0 11px; font-size: 0.82rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
