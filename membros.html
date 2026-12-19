@@ -423,11 +423,13 @@
       function ehFantin(f) {
         const nome = normalizar(f.nome).replace(/\s+/g, " ").trim();
         const insta = normalizar(f.instagram).replace(/^@/, "").trim();
-        return nome === "fantin sites" || insta === "fantinsi";
+        return /\bfantin\b/.test(nome) || insta === "fantinsi";
       }
 
-      function naAbaBonus() {
-        return !campoBusca.value.trim() && ehBonus(categoriaAtiva);
+      // Destaque vale dentro da categoria dele (Midia ou Bonus); na busca e
+      // nos favoritos o card aparece igual aos outros.
+      function naAbaDoFantin() {
+        return !campoBusca.value.trim() && !!categoriaAtiva && categoriaAtiva !== FAVORITOS;
       }
 
       const toast = document.getElementById("toast");
@@ -653,9 +655,7 @@
       // pode virar HTML executavel dentro da pagina.
       function montarCard(f, termos = []) {
         const card = document.createElement("article");
-        // Destaque so na aba de Contatos Bonus; na busca e nos favoritos o
-        // card aparece igual aos outros.
-        const fantin = ehFantin(f) && naAbaBonus();
+        const fantin = ehFantin(f) && naAbaDoFantin();
         card.className = "card" + (fantin ? " destaque" : "");
 
         if (fantin) {
@@ -881,10 +881,10 @@
           );
           return termos.every((parte) => alvo.includes(parte));
         });
-        // Fantin Sites no topo da aba de bonus; favoritos logo depois
+        // Fantin no topo da categoria dele; favoritos logo depois
         // (sort estavel: o resto mantem a ordem alfabetica do banco).
-        const bonus = naAbaBonus();
-        const peso = (f) => (bonus && ehFantin(f) ? 0 : favoritos.has(chaveDe(f)) ? 1 : 2);
+        const naAba = naAbaDoFantin();
+        const peso = (f) => (naAba && ehFantin(f) ? 0 : favoritos.has(chaveDe(f)) ? 1 : 2);
         visiveis.sort((a, b) => peso(a) - peso(b));
 
         tituloVista.textContent = buscando
