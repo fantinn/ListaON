@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <script>if (location.protocol === "http:" && /listaon\.com\.br$/.test(location.hostname)) location.replace("https://listaon.com.br" + location.pathname + location.search + location.hash);</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O.N Conceito | Links</title>
+    <meta name="description" content="Loja online, lista de fornecedores, WhatsApp e Instagram da O.N Conceito." />
+    <meta name="theme-color" content="#0d0d0d" />
+    <meta property="og:title" content="O.N Conceito" />
+    <meta property="og:description" content="Loja online, lista de fornecedores, WhatsApp e Instagram." />
+    <meta property="og:url" content="https://listaon.com.br/links" />
+    <meta property="og:image" content="https://listaon.com.br/img/compartilhar.png" />
+    <link rel="icon" href="img/icone.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      /* Pagina de links da bio. Sozinha de proposito: carrega rapido no
+         navegador do Instagram, sem o CSS da pagina de venda. */
+      :root { --laranja: #ff7a0f; --preto: #0d0d0d; --carvao: #1b1a18; --linha: #34312d; --branco: #fff; --suave: #b5b0a9; }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { background: var(--preto); }
+      body {
+        min-height: 100svh; color: var(--branco); font: 500 15px/1.4 "Montserrat", system-ui, sans-serif;
+        background:
+          radial-gradient(120% 60% at 50% -10%, rgb(255 122 15 / 0.28), transparent 60%),
+          radial-gradient(80% 40% at 100% 100%, rgb(255 122 15 / 0.10), transparent 70%),
+          var(--preto);
+        display: flex; justify-content: center; padding: 44px 18px 32px;
+      }
+      main { width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; }
+
+      .avatar {
+        width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center;
+        background: var(--preto); border: 3px solid var(--laranja);
+        box-shadow: 0 0 0 6px rgb(255 122 15 / 0.14), 0 12px 40px rgb(255 122 15 / 0.25);
+        animation: entra 0.5s ease both;
+      }
+      .avatar img { width: 54px; height: 54px; }
+      h1 { margin-top: 16px; font-size: 1.55rem; font-weight: 800; letter-spacing: -0.01em; animation: entra 0.5s 0.05s ease both; }
+      .bio { margin-top: 6px; color: var(--suave); text-align: center; font-size: 0.92rem; animation: entra 0.5s 0.1s ease both; }
+      .selos { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; animation: entra 0.5s 0.15s ease both; }
+      .selos span { padding: 5px 11px; border: 1px solid var(--linha); border-radius: 99px; font-size: 0.76rem; color: var(--suave); background: rgb(255 255 255 / 0.03); }
+      .selos b { color: var(--laranja); }
+
+      .links { list-style: none; width: 100%; display: grid; gap: 12px; margin-top: 28px; }
+      .links li { animation: entra 0.5s ease both; }
+      .links li:nth-child(1) { animation-delay: 0.2s; } .links li:nth-child(2) { animation-delay: 0.26s; }
+      .links li:nth-child(3) { animation-delay: 0.32s; } .links li:nth-child(4) { animation-delay: 0.38s; }
+      .links li:nth-child(5) { animation-delay: 0.44s; }
+
+      .link {
+        position: relative; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 16px 10px 10px;
+        border: 1px solid var(--linha); border-radius: 14px; background: var(--carvao);
+        color: inherit; text-decoration: none; transition: transform 0.15s, border-color 0.15s, background 0.15s;
+      }
+      .link:hover, .link:focus-visible { transform: translateY(-2px); border-color: var(--laranja); }
+      .link:active { transform: scale(0.98); }
+      .link:focus-visible { outline: 2px solid var(--laranja); outline-offset: 3px; }
+      .icone { flex: none; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: rgb(255 122 15 / 0.12); color: var(--laranja); }
+      .icone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .texto { flex: 1; min-width: 0; display: grid; }
+      .texto strong { font-weight: 700; font-size: 1rem; }
+      .texto small { color: var(--suave); font-size: 0.8rem; }
+      .seta { flex: none; color: var(--suave); transition: transform 0.15s, color 0.15s; }
+      .link:hover .seta { transform: translateX(3px); color: var(--laranja); }
+
+      /* Os dois principais: loja (laranja chapado) e lista (com foto). */
+      .link.loja { background: var(--laranja); border-color: var(--laranja); color: var(--preto); }
+      .link.loja .icone { background: var(--preto); color: var(--laranja); }
+      .link.loja small, .link.loja .seta { color: rgb(13 13 13 / 0.72); }
+      .link.loja:hover { background: #ff8a2b; }
+
+      .link.lista { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; border-color: rgb(255 122 15 / 0.55); }
+      .link.lista img { display: block; width: 100%; height: auto; aspect-ratio: 2.4 / 1; object-fit: cover; }
+      .link.lista .linha { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 10px; }
+      .novo {
+        position: absolute; top: 10px; left: 10px; padding: 4px 9px; border-radius: 6px;
+        background: var(--laranja); color: var(--preto); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      }
+
+      footer { margin-top: 34px; color: #77726b; font-size: 0.75rem; text-align: center; }
+      footer a { color: inherit; }
+
+      @keyframes entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="avatar"><img src="img/icone.svg" width="54" height="54" alt="" /></div>
+      <h1>O.N Conceito</h1>
+      <p class="bio">Moda masculina na Serra, ES.<br />Enviamos para o Brasil inteiro.</p>
+      <div class="selos">
+        <span><b>15,9 mil</b> seguidores</span>
+        <span>Seg. a sáb. · 9h às 18h</span>
+      </div>
+
+      <ul class="links">
+        <li>
+          <a class="link loja" href="https://www.onconceito.com.br/">
+            <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1.2 13H3.8z" /><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4" /></svg></span>
+            <span class="texto"><strong>Loja online</strong><small>onconceito.com.br</small></span>
+            <span class="seta" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="link lista" href="https://listaon.com.br/">
+            <img src="img/fornecedores.jpg" width="1100" height="619" alt="" />
+            <span class="novo">Novo</span>
+            <span class="linha">
+              <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" /><circle cx="4" cy="6" r="1" /><circle cx="4" cy="12" r="1" /><circle cx="4" cy="18" r="1" /></svg></span>
+              <span class="texto"><strong>Lista de fornecedores</strong><small>Compre direto de quem abastece a loja</small></span>
+              <span class="seta" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="link" href="https://wa.me/5527999685133?text=Ol%C3%A1!%20Vim%20pelo%20Instagram." target="_blank" rel="noopener">
+            <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.25-4.55A8.6 8.6 0 1 1 8.1 19.3z" /><path d="M8.7 8.1c-.5 3.7 3.5 7.7 7.2 7.2.7-.1 1.1-.9.9-1.6l-2-.9-1 1a6.5 6.5 0 0 1-3.6-3.6l1-1-.9-2c-.7-.2-1.5.2-1.6.9z" /></svg></span>
+            <span class="texto"><strong>WhatsApp</strong><small>Fale com a loja</small></span>
+            <span class="seta" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="link" href="https://www.instagram.com/onconceitoofc1/">
+            <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M16.8 7.2h.01" /></svg></span>
+            <span class="texto"><strong>Instagram</strong><small>@onconceitoofc1</small></span>
+            <span class="seta" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Edvaldo+Lima%2C+107%2C+Serra+-+ES" target="_blank" rel="noopener">
+            <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5c4.5-4.7 7-8.3 7-11.5a7 7 0 0 0-14 0c0 3.2 2.5 6.8 7 11.5z" /><circle cx="12" cy="10" r="2.6" /></svg></span>
+            <span class="texto"><strong>Loja física</strong><small>Av. Edvaldo Lima, 107 · Serra, ES</small></span>
+            <span class="seta" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+
+      <footer>© 2026 O.N Conceito · Site por <a href="https://www.instagram.com/fantinsi/">fantin SI</a></footer>
+    </main>
+  </body>
+</html>
