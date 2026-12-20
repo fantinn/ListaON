@@ -72,11 +72,9 @@
       .link.loja small, .link.loja .seta { color: rgb(13 13 13 / 0.72); }
       .link.loja:hover { background: #ff8a2b; }
 
-      .link.lista { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; border-color: rgb(255 122 15 / 0.55); }
-      .link.lista img { display: block; width: 100%; height: auto; aspect-ratio: 2.4 / 1; object-fit: cover; }
-      .link.lista .linha { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 10px; }
+      .link.lista { border-color: rgb(255 122 15 / 0.55); }
       .novo {
-        position: absolute; top: 10px; left: 10px; padding: 4px 9px; border-radius: 6px;
+        display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 3px 7px; border-radius: 5px;
         background: var(--laranja); color: var(--preto); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
       }
 
@@ -107,13 +105,9 @@
         </li>
         <li>
           <a class="link lista" href="https://listaon.com.br/">
-            <img src="img/fornecedores.jpg" width="1100" height="619" alt="" />
-            <span class="novo">Novo</span>
-            <span class="linha">
-              <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" /><circle cx="4" cy="6" r="1" /><circle cx="4" cy="12" r="1" /><circle cx="4" cy="18" r="1" /></svg></span>
-              <span class="texto"><strong>Lista de fornecedores</strong><small>Compre direto de quem abastece a loja</small></span>
-              <span class="seta" aria-hidden="true">→</span>
-            </span>
+            <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" /><circle cx="4" cy="6" r="1" /><circle cx="4" cy="12" r="1" /><circle cx="4" cy="18" r="1" /></svg></span>
+            <span class="texto"><strong>Lista de fornecedores <span class="novo">Novo</span></strong><small>Compre direto de quem abastece a loja</small></span>
+            <span class="seta" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
