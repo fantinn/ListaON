@@ -82,6 +82,24 @@
             </div>
           </form>
 
+          <form class="painel" id="formSeguidores">
+            <h2><i class="fa-brands fa-instagram" aria-hidden="true"></i> Seguidores do Instagram</h2>
+            <p class="sub" style="margin-bottom:14px;">Número que aparece no site e na página de links. Digite o total, por exemplo <b>16200</b>: no site vira “16,2 mil”.</p>
+            <div class="campos">
+              <div class="campo">
+                <label for="seguidores">Seguidores</label>
+                <input id="seguidores" inputmode="numeric" placeholder="15900" autocomplete="off" />
+              </div>
+              <div class="campo">
+                <label>Vai aparecer assim</label>
+                <p id="previaSeguidores" style="padding:11px 0;font-weight:700;color:var(--laranja);">—</p>
+              </div>
+            </div>
+            <div class="barra-form">
+              <button type="submit" class="btn" id="salvarSeguidores"><i class="fa-solid fa-check"></i> Salvar</button>
+            </div>
+          </form>
+
           <div class="painel">
             <h2>Categorias</h2>
             <p class="sub" style="margin-bottom:14px;">Arraste para mudar a ordem em que aparecem para o comprador. Clique no nome para renomear — o fornecedor continua na mesma categoria. Contatos Bônus fica sempre por último.</p>
@@ -151,6 +169,7 @@
       import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/+esm";
       import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
       import { normalizar, ehBonus, montarIcone } from "./js/categorias-ui.js";
+      import { textoSeguidores } from "./js/seguidores.js";
 
       const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
@@ -223,6 +242,28 @@
 
       estado.hidden = true;
       painelAdmin.hidden = false;
+
+      // Seguidores do Instagram (tabela site_config, leitura publica).
+      const campoSeguidores = document.getElementById("seguidores");
+      const previaSeguidores = document.getElementById("previaSeguidores");
+      const numeroSeguidores = () => parseInt(campoSeguidores.value.replace(/\D/g, ""), 10);
+      const mostrarPrevia = () => {
+        const n = numeroSeguidores();
+        previaSeguidores.textContent = n > 0 ? textoSeguidores(n) + " seguidores" : "—";
+      };
+      campoSeguidores.addEventListener("input", mostrarPrevia);
+      supabase.from("site_config").select("valor").eq("chave", "seguidores").maybeSingle().then(({ data }) => {
+        if (data?.valor) { campoSeguidores.value = data.valor; mostrarPrevia(); }
+      });
+      document.getElementById("formSeguidores").addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const n = numeroSeguidores();
+        if (!(n > 0)) { avisar("Digite o número de seguidores, só números.", false); return; }
+        const { error } = await supabase.from("site_config")
+          .upsert({ chave: "seguidores", valor: String(n), atualizado_em: new Date().toISOString() }, { onConflict: "chave" });
+        if (error) avisar("Não consegui salvar: " + error.message, false);
+        else { campoSeguidores.value = String(n); mostrarPrevia(); avisar("Seguidores atualizados: " + textoSeguidores(n) + ". Já aparece no site.", true); }
+      });
 
       // 3. Carrega tudo, inclusive inativos (a politica de admin permite).
       async function carregar() {

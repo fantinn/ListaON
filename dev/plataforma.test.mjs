@@ -66,6 +66,18 @@ test("contato do assessor so sai para quem comprou o upsell", async () => {
   assert.equal((await a.rpc("contato_assessor")).data?.length, 1, "admin");
 });
 
+test("seguidores: todos leem, so admin muda", async () => {
+  const ler = async (c) => (await c.from("site_config").select("valor").eq("chave", "seguidores")).data?.[0]?.valor;
+  assert.equal(await ler(cliente()), "15900", "visitante le");
+  assert.ok((await cliente().from("site_config").upsert({ chave: "seguidores", valor: "1" }, { onConflict: "chave" })).error, "visitante nao muda");
+  const c = await entrar(COMPRADOR.email, COMPRADOR.senha);
+  assert.ok((await c.from("site_config").upsert({ chave: "seguidores", valor: "1" }, { onConflict: "chave" })).error, "comprador nao muda");
+  const a = await entrar(ADMIN.email, ADMIN.senha);
+  assert.equal((await a.from("site_config").upsert({ chave: "seguidores", valor: "16200" }, { onConflict: "chave" })).error, null, "admin muda");
+  assert.equal(await ler(cliente()), "16200");
+  await a.from("site_config").upsert({ chave: "seguidores", valor: "15900" }, { onConflict: "chave" });
+});
+
 test("postback sem token certo e recusado", async () => {
   assert.equal((await venderTeste(s.url, { email: "a@a.com", cpf: "12345678901", codigo: "X", token: "errado" })).status, 401);
 });
